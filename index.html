@@ -315,6 +315,98 @@
       '立冬':'Start of Winter','小雪':'Minor Snow','大雪':'Major Snow','冬至':'Winter Solstice','小寒':'Minor Cold','大寒':'Major Cold'
     };
 
+    const EN_LAYER_SHORT = { '年柱':'Year', '月柱':'Month', '日柱':'Day', '时柱':'Hour', '大运':'DY', '流年':'LN', '流月':'LM', '流日':'LR', '流时':'LS' };
+
+    const EN_CHECK_META = {
+      '天干合': { name:'Stem 5-Combine', cond:'Any of the 5 stem pairs', plain:'Two stems bind together with cooperation or tug-of-war.' },
+      '天干合化': { name:'Stem Transform', cond:'5-Combine aligned with Month Branch', plain:'Combined stems can transform into a new element when in season.' },
+      '阳干克阳干': { name:'Yang-vs-Yang Control', cond:'Same-polarity Yang stem control', plain:'Direct head-on friction between Yang stems.' },
+      '阴干克阴干': { name:'Yin-vs-Yin Control', cond:'Same-polarity Yin stem control', plain:'Subtle rivalry and internal friction.' },
+      '阴干克阳干': { name:'Yin-vs-Yang Control', cond:'Yin stem controls Yang stem', plain:'Routine institutional or procedural friction.' },
+      '天干四冲': { name:'4-Stem Clash', cond:'Jia-Geng / Yi-Xin / Bing-Ren / Ding-Gui', plain:'Opposite-direction Yang clash with sharp tension.' },
+      '地支刑': { name:'Branch Penalty', cond:'Triple or self penalty', plain:'Recurring friction or detail setbacks.' },
+      '地支冲': { name:'Branch Clash', cond:'6-Clash pairs', plain:'Direct collision; higher volatility and change.' },
+      '地支害': { name:'Branch Harm', cond:'6-Harm pairs', plain:'Hidden obstacles or misunderstandings.' },
+      '地支破': { name:'Branch Break', cond:'6-Break pairs', plain:'Disruption or mid-way reversals.' },
+      '地支三会': { name:'3-Direction Meet', cond:'3 branches of same direction', plain:'Strong directional clustering.' },
+      '地支三合': { name:'3-Harmony Frame', cond:'3 branches forming an element frame', plain:'Coordinated elemental alliance.' },
+      '地支六合': { name:'6-Combine', cond:'Adjacent/paired branch harmony', plain:'Mutual support between two branches.' },
+      '地支暗合': { name:'Hidden Combine', cond:'Covert branch harmony', plain:'Behind-the-scenes alignment or deals.' },
+      '食神生财': { name:'Food Generates Wealth', cond:'Eating God + Wealth', plain:'Steady monetization via craft and reputation.' },
+      '伤官生财': { name:'Output Generates Wealth', cond:'Hurting Officer + Wealth', plain:'Gains via creativity and expression.' },
+      '官印相生': { name:'Officer-Resource Flow', cond:'Direct Officer + Resource', plain:'Rules, platforms, and patrons reinforce each other.' },
+      '杀印相生': { name:'7K-Resource Flow', cond:'7 Killings + Resource', plain:'Pressure converts into execution capacity.' },
+      '食神制杀': { name:'Food Controls 7K', cond:'Eating God + 7 Killings', plain:'Skill and composure tame high pressure.' },
+      '伤官配印': { name:'Output Paired w/ Resource', cond:'Hurting Officer + Resource', plain:'Sharpness balanced by boundaries.' },
+      '财官相生': { name:'Wealth-Officer Flow', cond:'Wealth + Officer/7K', plain:'Resources convert into status or role.' },
+      '比劫生食伤': { name:'Peers Feed Output', cond:'Peer/Rob + Output', plain:'Peers stimulate creation and action.' },
+      '阳刃驾杀': { name:'Blade Mounts 7K', cond:'Yang Blade + 7 Killings', plain:'Capable of commanding high-stakes scenes.' },
+      '财官印三奇': { name:'Wealth-Officer-Resource', cond:'Wealth, Officer & Resource present', plain:'Balanced structural triad.' },
+      '食伤吐秀': { name:'Output Shines', cond:'Strong DM + Output >= 1.5', plain:'Talent stands out visibly.' },
+      '财星制枭': { name:'Wealth Checks Owl', cond:'Wealth + Indirect Resource', plain:'Practical stakes curb over-suspicion.' },
+      '枭神夺食': { name:'Owl Eats Food', cond:'Indirect Resource + Eating God', plain:'Confidence dip or blocked output.' },
+      '伤官见官': { name:'Hurting Officer vs Officer', cond:'Hurting Officer + Direct Officer', plain:'Friction with rules; dispute risk.' },
+      '比劫夺财': { name:'Rob Wealth Drain', cond:'Peer/Rob >= 1.5 + Wealth', plain:'Shared losses or diluted opportunities.' },
+      '贪财坏印': { name:'Wealth Breaks Resource', cond:'Wealth >= 1.5 + Resource', plain:'Chasing gain harms backing or reputation.' },
+      '官杀混杂': { name:'Mixed Officer & 7K', cond:'Direct Officer + 7 Killings', plain:'Conflicting authority or direction.' },
+      '财多身弱': { name:'Heavy Wealth, Weak DM', cond:'Weak DM + Wealth >= 2', plain:'Opportunities exceed carrying capacity.' },
+      '七杀攻身': { name:'7K Attacks DM', cond:'Weak DM + 7 Killings >= 1', plain:'Acute external pressure.' },
+      '比劫争官': { name:'Peers Contest Officer', cond:'Peer/Rob >= 1.5 + Officer', plain:'Fierce competition for promotion/roles.' },
+      '伤官伤尽': { name:'Output Exhausts Officer', cond:'Hurting Officer, no Officer/7K', plain:'Suited to specialized independent tracks.' },
+      '印多为病': { name:'Excess Resource', cond:'Resource >= 2.5', plain:'Over-reliance or procrastination.' },
+      '杀重身轻': { name:'Heavy 7K, Light DM', cond:'Weak DM + 7 Killings >= 1.5', plain:'Sustained strain; needs grounding.' },
+      '财杀两旺': { name:'Wealth & 7K Both Strong', cond:'Wealth >= 1.5 + 7K >= 1.5', plain:'Wide swings in stakes and pressure.' }
+    };
+
+    const EN_DETAIL_PHRASES = {
+      '无礼之刑(子卯)': 'Uncivil Penalty (Zi-Mao)',
+      '无恩之刑(寅巳申)': 'Ungrateful Penalty (Yin-Si-Shen)',
+      '恃势之刑(丑戌未)': 'Bully Penalty (Chou-Xu-Wei)',
+      '寅卯辰三会木': 'Yin-Mao-Chen Wood Meet',
+      '巳午未三会火': 'Si-Wu-Wei Fire Meet',
+      '申酉戌三会金': 'Shen-You-Xu Metal Meet',
+      '亥子丑三会水': 'Hai-Zi-Chou Water Meet',
+      '申子辰三合水': 'Shen-Zi-Chen Water Frame',
+      '亥卯未三合木': 'Hai-Mao-Wei Wood Frame',
+      '寅午戌三合火': 'Yin-Wu-Wu Fire Frame',
+      '巳酉丑三合金': 'Si-You-Chou Metal Frame'
+    };
+
+    function fmtCheckName(name) {
+      if (currentLang !== 'en') return name;
+      return EN_CHECK_META[name]?.name || name;
+    }
+    function fmtCheckCond(name, fallback) {
+      if (currentLang !== 'en') return fallback;
+      return EN_CHECK_META[name]?.cond || fallback;
+    }
+    function fmtCheckPlain(name, fallback) {
+      if (currentLang !== 'en') return fallback;
+      return EN_CHECK_META[name]?.plain || fallback;
+    }
+    function fmtCheckDetail(detail) {
+      if (!detail || detail === '—' || currentLang !== 'en') return detail;
+      return detail.split('、').map(part => {
+        const trimmed = part.trim();
+        if (EN_DETAIL_PHRASES[trimmed]) return EN_DETAIL_PHRASES[trimmed];
+        const selfXing = trimmed.match(/^([子丑寅卯辰巳午未申酉戌亥])自刑$/);
+        if (selfXing) return `${fmtZhi(selfXing[1])} Self-Penalty`;
+        const pillarPair = trimmed.match(/^(年柱|月柱|日柱|时柱|大运|流年|流月|流日|流时)([甲乙丙丁戊己庚辛壬癸])-(年柱|月柱|日柱|时柱|大运|流年|流月|流日|流时)([甲乙丙丁戊己庚辛壬癸])$/);
+        if (pillarPair) {
+          return `${EN_LAYER_SHORT[pillarPair[1]]||pillarPair[1]} ${fmtGan(pillarPair[2])}-${EN_LAYER_SHORT[pillarPair[3]]||pillarPair[3]} ${fmtGan(pillarPair[4])}`;
+        }
+        const ganPair = trimmed.match(/^([甲乙丙丁戊己庚辛壬癸])\/([甲乙丙丁戊己庚辛壬癸])$/);
+        if (ganPair) return `${fmtGan(ganPair[1])}/${fmtGan(ganPair[2])}`;
+        const gzPair = trimmed.match(/^([甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥])([甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥])$/);
+        if (gzPair) {
+          const a = gzPair[1], b = gzPair[2];
+          if (GAN_WX[a] && GAN_WX[b]) return `${fmtGan(a)}-${fmtGan(b)}`;
+          if (ZHI_WX[a] && ZHI_WX[b]) return `${fmtZhi(a)}-${fmtZhi(b)}`;
+        }
+        return trimmed;
+      }).join(', ');
+    }
+
     const I18N = {
       zh: {
         title: '八字排盘工具', year: '年 (公历)', month: '月', day: '日', hour: '时', minute: '分', gender: '性别',
@@ -488,74 +580,24 @@
     };
 
     const SS_PROFILE = {
-      '比肩': {
-        group: '比劫', yinYang: '同性', liuqin: '同辈、兄弟姐妹、朋友同行', combo: '喜 比劫生食伤 · 忌 比劫夺财', tip: '宜合作分工，防合伙散财与固执。',
-        en: { group: 'Peer', yinYang: 'Same Polarity', liuqin: 'Peers, siblings, allies', combo: 'Fav: Peer→Output · Avoid: Peer drains Wealth', tip: 'Collaborate with clear roles; guard against shared losses & rigidity.' }
-      },
-      '劫财': {
-        group: '比劫', yinYang: '异性', liuqin: '异性同辈、竞争对手、合伙人', combo: '喜 劫财护身 · 忌 劫财见财', tip: '宜借势破局，防冲动消费与人情透支。',
-        en: { group: 'Peer', yinYang: 'Opposite Polarity', liuqin: 'Opposite-polarity peers, rivals, partners', combo: 'Fav: Shielding DM · Avoid: Robbing Wealth', tip: 'Leverage momentum for breakthroughs; watch impulse spending.' }
-      },
-      '食神': {
-        group: '食伤', yinYang: '同性', liuqin: '女命女儿、晚辈下属、门生', combo: '喜 食神生财/制杀 · 忌 枭神夺食', tip: '宜稳步输出与专业积累，防拖延。',
-        en: { group: 'Output', yinYang: 'Same Polarity', liuqin: 'Daughters (F), juniors, students', combo: 'Fav: Output→Wealth / Controls 7K · Avoid: Owl', tip: 'Build steady craft & reputation; avoid procrastination.' }
-      },
-      '伤官': {
-        group: '食伤', yinYang: '异性', liuqin: '女命儿子、晚辈、叛逆下属', combo: '喜 伤官配印/生财 · 忌 伤官见官', tip: '宜走创新与独立路线，防顶撞规则。',
-        en: { group: 'Output', yinYang: 'Opposite Polarity', liuqin: 'Sons (F), juniors, outspoken staff', combo: 'Fav: Resource / Wealth · Avoid: vs Officer', tip: 'Favor innovation & autonomy; temper friction with authority.' }
-      },
-      '偏财': {
-        group: '财星', yinYang: '同性', liuqin: '男命父亲、情人/浪漫桃花', combo: '喜 食伤生偏财 · 忌 群比争财', tip: '宜抓周期与资源整合，防投机过度。',
-        en: { group: 'Wealth', yinYang: 'Same Polarity', liuqin: 'Father (M), romance/windfall ties', combo: 'Fav: Output→Wealth · Avoid: Peer rivalry', tip: 'Capture cycles & integrate resources; avoid over-speculation.' }
-      },
-      '正财': {
-        group: '财星', yinYang: '异性', liuqin: '男命正妻、女命理财与父亲', combo: '喜 财官相生 · 忌 劫财夺财/财坏印', tip: '宜长期经营与预算管理，防过度保守。',
-        en: { group: 'Wealth', yinYang: 'Opposite Polarity', liuqin: 'Spouse (M), budgeting & father (F)', combo: 'Fav: Wealth→Officer · Avoid: Rob/Breaks Res.', tip: 'Focus on steady operations & budgets; avoid over-hesitation.' }
-      },
-      '七杀': {
-        group: '官杀', yinYang: '同性', liuqin: '女命偏缘/强势伴侣、严苛上司', combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身', tip: '宜借印或食神转化压力，防过劳。',
-        en: { group: 'Officer', yinYang: 'Same Polarity', liuqin: 'Assertive partner, strict superiors', combo: 'Fav: Controlled / Resource · Avoid: Overload', tip: 'Channel pressure via craft or mentors; prevent burnout.' }
-      },
-      '正官': {
-        group: '官杀', yinYang: '异性', liuqin: '女命正夫、直属领导/官方', combo: '喜 官印相生 · 忌 伤官见官/官杀混杂', tip: '宜守规矩与走正道，防患得患失。',
-        en: { group: 'Officer', yinYang: 'Opposite Polarity', liuqin: 'Husband (F), direct manager, institutions', combo: 'Fav: Officer+Resource · Avoid: Hurting Officer', tip: 'Follow governance & structured paths; avoid overthinking.' }
-      },
-      '偏印': {
-        group: '印星', yinYang: '同性', liuqin: '继母/偏门长辈、冷门导师', combo: '喜 杀印相生/财制枭 · 忌 枭神夺食', tip: '宜做研究与风控，防多疑与内耗。',
-        en: { group: 'Resource', yinYang: 'Same Polarity', liuqin: 'Stepmother, niche mentors, specialists', combo: 'Fav: 7K+Resource / Wealth · Avoid: Eats Food', tip: 'Suit research & risk control; guard against over-suspicion.' }
-      },
-      '正印': {
-        group: '印星', yinYang: '异性', liuqin: '母亲、贵人长辈、恩师', combo: '喜 官印相生/伤官配印 · 忌 贪财坏印', tip: '宜借平台与学习蓄力，防依赖过重。',
-        en: { group: 'Resource', yinYang: 'Opposite Polarity', liuqin: 'Mother, benefactors, teachers', combo: 'Fav: Officer+Resource · Avoid: Wealth breaks', tip: 'Build on platforms & study; avoid over-dependency.' }
-      }
+      '比肩': { group: '比劫', yinYang: '同性', liuqin: '同辈、兄弟姐妹、朋友同行', combo: '喜 比劫生食伤 · 忌 比劫夺财', tip: '宜合作分工，防合伙散财与固执。', en: { group: 'Peer', yinYang: 'Same Polarity', liuqin: 'Peers, siblings, allies', combo: 'Fav: Peer→Output · Avoid: Peer drains Wealth', tip: 'Collaborate with clear roles; guard against shared losses & rigidity.' } },
+      '劫财': { group: '比劫', yinYang: '异性', liuqin: '异性同辈、竞争对手、合伙人', combo: '喜 劫财护身 · 忌 劫财见财', tip: '宜借势破局，防冲动消费与人情透支。', en: { group: 'Peer', yinYang: 'Opposite Polarity', liuqin: 'Opposite-polarity peers, rivals, partners', combo: 'Fav: Shielding DM · Avoid: Robbing Wealth', tip: 'Leverage momentum for breakthroughs; watch impulse spending.' } },
+      '食神': { group: '食伤', yinYang: '同性', liuqin: '女命女儿、晚辈下属、门生', combo: '喜 食神生财/制杀 · 忌 枭神夺食', tip: '宜稳步输出与专业积累，防拖延。', en: { group: 'Output', yinYang: 'Same Polarity', liuqin: 'Daughters (F), juniors, students', combo: 'Fav: Output→Wealth / Controls 7K · Avoid: Owl', tip: 'Build steady craft & reputation; avoid procrastination.' } },
+      '伤官': { group: '食伤', yinYang: '异性', liuqin: '女命儿子、晚辈、叛逆下属', combo: '喜 伤官配印/生财 · 忌 伤官见官', tip: '宜走创新与独立路线，防顶撞规则。', en: { group: 'Output', yinYang: 'Opposite Polarity', liuqin: 'Sons (F), juniors, outspoken staff', combo: 'Fav: Resource / Wealth · Avoid: vs Officer', tip: 'Favor innovation & autonomy; temper friction with authority.' } },
+      '偏财': { group: '财星', yinYang: '同性', liuqin: '男命父亲、情人/浪漫桃花', combo: '喜 食伤生偏财 · 忌 群比争财', tip: '宜抓周期与资源整合，防投机过度。', en: { group: 'Wealth', yinYang: 'Same Polarity', liuqin: 'Father (M), romance/windfall ties', combo: 'Fav: Output→Wealth · Avoid: Peer rivalry', tip: 'Capture cycles & integrate resources; avoid over-speculation.' } },
+      '正财': { group: '财星', yinYang: '异性', liuqin: '男命正妻、女命理财与父亲', combo: '喜 财官相生 · 忌 劫财夺财/财坏印', tip: '宜长期经营与预算管理，防过度保守。', en: { group: 'Wealth', yinYang: 'Opposite Polarity', liuqin: 'Spouse (M), budgeting & father (F)', combo: 'Fav: Wealth→Officer · Avoid: Rob/Breaks Res.', tip: 'Focus on steady operations & budgets; avoid over-hesitation.' } },
+      '七杀': { group: '官杀', yinYang: '同性', liuqin: '女命偏缘/强势伴侣、严苛上司', combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身', tip: '宜借印或食神转化压力，防过劳。', en: { group: 'Officer', yinYang: 'Same Polarity', liuqin: 'Assertive partner, strict superiors', combo: 'Fav: Controlled / Resource · Avoid: Overload', tip: 'Channel pressure via craft or mentors; prevent burnout.' } },
+      '正官': { group: '官杀', yinYang: '异性', liuqin: '女命正夫、直属领导/官方', combo: '喜 官印相生 · 忌 伤官见官/官杀混杂', tip: '宜守规矩与走正道，防患得患失。', en: { group: 'Officer', yinYang: 'Opposite Polarity', liuqin: 'Husband (F), direct manager, institutions', combo: 'Fav: Officer+Resource · Avoid: Hurting Officer', tip: 'Follow governance & structured paths; avoid overthinking.' } },
+      '偏印': { group: '印星', yinYang: '同性', liuqin: '继母/偏门长辈、冷门导师', combo: '喜 杀印相生/财制枭 · 忌 枭神夺食', tip: '宜做研究与风控，防多疑与内耗。', en: { group: 'Resource', yinYang: 'Same Polarity', liuqin: 'Stepmother, niche mentors, specialists', combo: 'Fav: 7K+Resource / Wealth · Avoid: Eats Food', tip: 'Suit research & risk control; guard against over-suspicion.' } },
+      '正印': { group: '印星', yinYang: '异性', liuqin: '母亲、贵人长辈、恩师', combo: '喜 官印相生/伤官配印 · 忌 贪财坏印', tip: '宜借平台与学习蓄力，防依赖过重。', en: { group: 'Resource', yinYang: 'Opposite Polarity', liuqin: 'Mother, benefactors, teachers', combo: 'Fav: Officer+Resource · Avoid: Wealth breaks', tip: 'Build on platforms & study; avoid over-dependency.' } }
     };
 
     const WX_PROFILE = {
-      '木': {
-        numbers: '3、8', zang: '肝', biaoli: '胆', industry: '林业、园艺、文化教育、出版、环保',
-        strong: '强建议：宜泄秀疏通，防急躁与肝气郁结。', balanced: '平建议：保持作息规律，顺势发挥成长力。', weak: '弱建议：宜补水生木与舒展筋骨。',
-        en: { numbers: '3, 8', zang: 'Liver', biaoli: 'Gallbladder', industry: 'Forestry, education, publishing, eco', strong: 'Strong: Favor output & release; avoid impatience/stagnation.', balanced: 'Balanced: Keep steady routines & grow naturally.', weak: 'Weak: Support with Water & mobility.' }
-      },
-      '火': {
-        numbers: '2、7', zang: '心', biaoli: '小肠', industry: '能源、照明、电子、传媒、直播',
-        strong: '强建议：宜引火归元与降燥，防心浮气躁。', balanced: '平建议：维持适度社交，避免长期熬夜。', weak: '弱建议：宜借木生火或适度光照运动。',
-        en: { numbers: '2, 7', zang: 'Heart', biaoli: 'Small Intestine', industry: 'Energy, lighting, media, live-stream', strong: 'Strong: Ground heat & cool excess; avoid restlessness.', balanced: 'Balanced: Moderate social pace; protect sleep.', weak: 'Weak: Support with Wood & daylight activity.' }
-      },
-      '土': {
-        numbers: '5、0', zang: '脾', biaoli: '胃', industry: '房地产、建筑、仓储、陶瓷、统筹',
-        strong: '强建议：宜疏土流通，防思虑过重与滞胀。', balanced: '平建议：稳健守成、按时三餐。', weak: '弱建议：宜补火生土、护脾胃。',
-        en: { numbers: '5, 0', zang: 'Spleen', biaoli: 'Stomach', industry: 'Real estate, construction, logistics, ops', strong: 'Strong: Encourage flow; avoid overthinking & heaviness.', balanced: 'Balanced: Stay steady & eat on schedule.', weak: 'Weak: Support with Fire & digestion care.' }
-      },
-      '金': {
-        numbers: '4、9', zang: '肺', biaoli: '大肠', industry: '金融、证券、珠宝、机械、审计',
-        strong: '强建议：宜润燥泄锐，防过刚易折。', balanced: '平建议：保持边界感与执行力。', weak: '弱建议：宜借土生金、注意保暖润肺。',
-        en: { numbers: '4, 9', zang: 'Lungs', biaoli: 'Large Intestine', industry: 'Finance, jewelry, machinery, audit', strong: 'Strong: Moisturize & soften sharpness; avoid rigidity.', balanced: 'Balanced: Keep clear boundaries & execution.', weak: 'Weak: Support with Earth & respiratory care.' }
-      },
-      '水': {
-        numbers: '1、6', zang: '肾', biaoli: '膀胱', industry: '航运、水务、冷链、软件数据、咨询',
-        strong: '强建议：宜温阳化气与导流，防寒湿偏重。', balanced: '平建议：顺应蓄力与复盘节奏。', weak: '弱建议：宜补金生水、重视睡眠。',
-        en: { numbers: '1, 6', zang: 'Kidneys', biaoli: 'Bladder', industry: 'Shipping, data/software, consulting', strong: 'Strong: Warm & channel flow; avoid cold/dampness.', balanced: 'Balanced: Pace accumulation & reflection.', weak: 'Weak: Support with Metal & rest.' }
-      }
+      '木': { numbers: '3、8', zang: '肝', biaoli: '胆', industry: '林业、园艺、文化教育、出版、环保', strong: '强建议：宜泄秀疏通，防急躁与肝气郁结。', balanced: '平建议：保持作息规律，顺势发挥成长力。', weak: '弱建议：宜补水生木与舒展筋骨。', en: { numbers: '3, 8', zang: 'Liver', biaoli: 'Gallbladder', industry: 'Forestry, education, publishing, eco', strong: 'Strong: Favor output & release; avoid impatience/stagnation.', balanced: 'Balanced: Keep steady routines & grow naturally.', weak: 'Weak: Support with Water & mobility.' } },
+      '火': { numbers: '2、7', zang: '心', biaoli: '小肠', industry: '能源、照明、电子、传媒、直播', strong: '强建议：宜引火归元与降燥，防心浮气躁。', balanced: '平建议：维持适度社交，避免长期熬夜。', weak: '弱建议：宜借木生火或适度光照运动。', en: { numbers: '2, 7', zang: 'Heart', biaoli: 'Small Intestine', industry: 'Energy, lighting, media, live-stream', strong: 'Strong: Ground heat & cool excess; avoid restlessness.', balanced: 'Balanced: Moderate social pace; protect sleep.', weak: 'Weak: Support with Wood & daylight activity.' } },
+      '土': { numbers: '5、0', zang: '脾', biaoli: '胃', industry: '房地产、建筑、仓储、陶瓷、统筹', strong: '强建议：宜疏土流通，防思虑过重与滞胀。', balanced: '平建议：稳健守成、按时三餐。', weak: '弱建议：宜补火生土、护脾胃。', en: { numbers: '5, 0', zang: 'Spleen', biaoli: 'Stomach', industry: 'Real estate, construction, logistics, ops', strong: 'Strong: Encourage flow; avoid overthinking & heaviness.', balanced: 'Balanced: Stay steady & eat on schedule.', weak: 'Weak: Support with Fire & digestion care.' } },
+      '金': { numbers: '4、9', zang: '肺', biaoli: '大肠', industry: '金融、证券、珠宝、机械、审计', strong: '强建议：宜润燥泄锐，防过刚易折。', balanced: '平建议：保持边界感与执行力。', weak: '弱建议：宜借土生金、注意保暖润肺。', en: { numbers: '4, 9', zang: 'Lungs', biaoli: 'Large Intestine', industry: 'Finance, jewelry, machinery, audit', strong: 'Strong: Moisturize & soften sharpness; avoid rigidity.', balanced: 'Balanced: Keep clear boundaries & execution.', weak: 'Weak: Support with Earth & respiratory care.' } },
+      '水': { numbers: '1、6', zang: '肾', biaoli: '膀胱', industry: '航运、水务、冷链、软件数据、咨询', strong: '强建议：宜温阳化气与导流，防寒湿偏重。', balanced: '平建议：顺应蓄力与复盘节奏。', weak: '弱建议：宜补金生水、重视睡眠。', en: { numbers: '1, 6', zang: 'Kidneys', biaoli: 'Bladder', industry: 'Shipping, data/software, consulting', strong: 'Strong: Warm & channel flow; avoid cold/dampness.', balanced: 'Balanced: Pace accumulation & reflection.', weak: 'Weak: Support with Metal & rest.' } }
     };
 
     const ZHI_CHONG = { '子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳' };
@@ -580,9 +622,9 @@
     const DYN_PILLAR_WEIGHT = { '大运': 1.0, '流年': 0.95, '流月': 0.85, '流日': 0.75, '流时': 0.65 };
 
     const MODE_WEIGHT = {
-      only: { mult: 1.0, label: '原局基准 1.0x' }, dy: { mult: 1.15, label: '叠加大运 1.15x' },
-      ln: { mult: 1.25, label: '叠加流年 1.25x' }, lm: { mult: 1.35, label: '叠加流月 1.35x' },
-      lr: { mult: 1.45, label: '叠加流日 1.45x' }, ls: { mult: 1.55, label: '叠加流时 1.55x' }
+      only: { mult: 1.0, label: '原局基准 1.0x', enLabel: 'Natal Base 1.0x' }, dy: { mult: 1.15, label: '叠加大运 1.15x', enLabel: '+DY 1.15x' },
+      ln: { mult: 1.25, label: '叠加流年 1.25x', enLabel: '+LN 1.25x' }, lm: { mult: 1.35, label: '叠加流月 1.35x', enLabel: '+LM 1.35x' },
+      lr: { mult: 1.45, label: '叠加流日 1.45x', enLabel: '+LR 1.45x' }, ls: { mult: 1.55, label: '叠加流时 1.55x', enLabel: '+LS 1.55x' }
     };
 
     const ITEM_META = {
@@ -1243,14 +1285,7 @@
       const fallbackRole={key:'xian',label:isEn?'Neutral':'闲神'};
       grid.innerHTML=rows.map(r=>{
         const p=WX_PROFILE[r.wx],ep=p.en||p,lvl=getEnergyLevel(r.total,avg),role=rm[r.wx]||fallbackRole,delta=fmtNum(r.total-(baseMap[r.wx]||0));
-        const numbers=isEn?ep.numbers:p.numbers;
-        const zang=isEn?ep.zang:p.zang;
-        const biaoli=isEn?ep.biaoli:p.biaoli;
-        const industry=isEn?ep.industry:p.industry;
-        const strongTxt=isEn?ep.strong:p.strong;
-        const balancedTxt=isEn?ep.balanced:p.balanced;
-        const weakTxt=isEn?ep.weak:p.weak;
-        return `<div class="wx-info-card wx-${r.wx}"><div class="wx-info-head"><div class="wx-info-name el-${r.wx}">${fmtWx(r.wx)}</div><div class="wx-badge-group"><span class="wx-role-badge role-${role.key}">${role.label}</span><span class="wx-badge ${lvl.key}">${lvl.label}</span></div></div><div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${delta>0?'+'+delta:delta}</div><div class="wx-meta-kv"><div><span>${isEn?'No.':'号码'}：</span>${numbers}</div><div><span>${isEn?'Organ':'五脏'}：</span>${zang}（${biaoli}）</div><div><span>${isEn?'Sector':'行业'}：</span>${industry}</div></div><div class="wx-adv-list"><div class="wx-adv-item ${lvl.key==='strong'?'active':''}">${strongTxt}</div><div class="wx-adv-item ${lvl.key==='balanced'?'active':''}">${balancedTxt}</div><div class="wx-adv-item ${lvl.key==='weak'?'active':''}">${weakTxt}</div></div></div>`;
+        return `<div class="wx-info-card wx-${r.wx}"><div class="wx-info-head"><div class="wx-info-name el-${r.wx}">${fmtWx(r.wx)}</div><div class="wx-badge-group"><span class="wx-role-badge role-${role.key}">${role.label}</span><span class="wx-badge ${lvl.key}">${lvl.label}</span></div></div><div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${delta>0?'+'+delta:delta}</div><div class="wx-meta-kv"><div><span>${isEn?'No.':'号码'}：</span>${isEn?ep.numbers:p.numbers}</div><div><span>${isEn?'Organ':'五脏'}：</span>${isEn?ep.zang:p.zang}（${isEn?ep.biaoli:p.biaoli}）</div><div><span>${isEn?'Sector':'行业'}：</span>${isEn?ep.industry:p.industry}</div></div><div class="wx-adv-list"><div class="wx-adv-item ${lvl.key==='strong'?'active':''}">${isEn?ep.strong:p.strong}</div><div class="wx-adv-item ${lvl.key==='balanced'?'active':''}">${isEn?ep.balanced:p.balanced}</div><div class="wx-adv-item ${lvl.key==='weak'?'active':''}">${isEn?ep.weak:p.weak}</div></div></div>`;
       }).join('');
     }
     function renderWxSection(scope){
@@ -1284,23 +1319,18 @@
       document.getElementById(`${scope}SsInfoGrid`).innerHTML=rows.map(r=>{
         const p=SS_PROFILE[r.ss],ep=p.en||p,d=fmtNum(r.total-(baseMap[r.ss]||0));
         const lvlTxt=r.total>=avg*1.4?(isEn?'Strong':'偏旺'):(r.total<=0.3?(isEn?'Weak':'偏弱'):(isEn?'Mid':'适中'));
-        const liuqin=isEn?ep.liuqin:p.liuqin;
-        const combo=isEn?ep.combo:p.combo;
-        const tip=isEn?ep.tip:p.tip;
-        return `<div class="ss-card"><div class="ss-card-head"><div class="ss-card-name">${fmtSs(r.ss)}</div><span class="ss-role-tag">${lvlTxt}</span></div><div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${d>0?'+'+d:d}<span class="ss-src-tag">[${fmtSrcTag(r.srcTag)}]</span></div><div class="ss-meta-kv"><div><span>${isEn?'Kin':'六亲'}：</span>${liuqin}</div><div><span>${isEn?'Combo':'组合'}：</span>${combo}</div></div><div class="ss-tip">${tip}</div></div>`;
+        return `<div class="ss-card"><div class="ss-card-head"><div class="ss-card-name">${fmtSs(r.ss)}</div><span class="ss-role-tag">${lvlTxt}</span></div><div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${d>0?'+'+d:d}<span class="ss-src-tag">[${fmtSrcTag(r.srcTag)}]</span></div><div class="ss-meta-kv"><div><span>${isEn?'Kin':'六亲'}：</span>${isEn?ep.liuqin:p.liuqin}</div><div><span>${isEn?'Combo':'组合'}：</span>${isEn?ep.combo:p.combo}</div></div><div class="ss-tip">${isEn?ep.tip:p.tip}</div></div>`;
       }).join('');
       document.getElementById(`${scope}SsTableBody`).innerHTML=rows.map(r=>{
         const p=SS_PROFILE[r.ss],ep=p.en||p,d=fmtNum(r.total-(baseMap[r.ss]||0));
-        const grp=isEn?ep.group:p.group;
-        const yy=isEn?ep.yinYang:p.yinYang;
-        return `<tr><td><strong>${fmtSs(r.ss)}</strong></td><td>${grp}</td><td>${yy}</td><td>${fmtNum(r.gan)}</td><td>${fmtNum(r.zhiMain)}</td><td>${fmtNum(r.cg)}</td><td>${fmtNum(r.bonus)}</td><td><strong>${fmtNum(r.total)}</strong></td><td>${d>0?'+'+d:d}</td></tr>`;
+        return `<tr><td><strong>${fmtSs(r.ss)}</strong></td><td>${isEn?ep.group:p.group}</td><td>${isEn?ep.yinYang:p.yinYang}</td><td>${fmtNum(r.gan)}</td><td>${fmtNum(r.zhiMain)}</td><td>${fmtNum(r.cg)}</td><td>${fmtNum(r.bonus)}</td><td><strong>${fmtNum(r.total)}</strong></td><td>${d>0?'+'+d:d}</td></tr>`;
       }).join('');
       document.getElementById(`${scope}SsNotes`).textContent=notes.length?`${isEn?'Bonus':'合化折算'}：${notes.join('；')}`:(isEn?'No bonus in scope.':'当前范围无合化折算加分。');
     }
     function renderAllWxSections(){['yj','dy','ln','lm','lr','ls'].forEach(renderWxSection);}
     function renderAllSsSections(){['yj','dy','ln','lm','lr','ls'].forEach(renderSsSection);}
 
-    function mountCheckCards(){const L=t();['yj','dy','ln','lm','lr','ls'].forEach(scope=>{const h=document.getElementById(`checkCard_${scope}`);if(!h)return;const btns=SCOPE_BUTTONS[scope]||[];const seg=btns.length>1?`<div class="seg-group">${btns.map((b,i)=>`<button type="button" class="seg-btn ${i===0?'active':''}" data-mode="${b.key}" onclick="setScopeMode('${scope}','${b.key}')">${currentLang==='en'?b.en:b.zh}</button>`).join('')}</div>`:'';h.innerHTML=`<div class="card"><div class="section-header"><h3 id="${scope}CheckTitle">${L.scopeTitles[scope]}</h3><div class="toolbar-actions">${seg}<span id="${scope}RelCount" style="font-size:12.5px;color:#6c7a89;"></span><div class="filter-dropdown" data-scope="${scope}"><button type="button" class="mode-btn active" id="${scope}OnlyHitMenuBtn" onclick="toggleFilterMenu('${scope}')">${currentLang==='en'?'Filter ▾':'只看命中：折叠 ▾'}</button><div class="filter-popover" id="${scope}FilterPopover" style="display:none;"><button type="button" class="filter-opt" id="${scope}OptOnlyHitOn" onclick="setOnlyHitMode('${scope}',true)">${currentLang==='en'?'Hits Only':'ON（只看命中）'}</button><button type="button" class="filter-opt" id="${scope}OptOnlyHitOff" onclick="setOnlyHitMode('${scope}',false)">${currentLang==='en'?'Show All':'OFF（显示全部）'}</button><button type="button" class="filter-opt active" id="${scope}OptFoldAll" onclick="collapseAllGroups('${scope}')">${currentLang==='en'?'Fold All':'折叠（全部折叠分组）'}</button></div></div></div></div><div class="score-strip"><div class="score-box"><div class="score-label">${currentLang==='en'?'Total Score':'综合打分'}</div><div class="score-val score-neu" id="${scope}ScoreTotal">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Positive':'吉格/流通加分'}</div><div class="score-val score-pos" id="${scope}ScorePos">+0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Penalty':'刑冲/凶格扣分'}</div><div class="score-val score-neg" id="${scope}ScoreNeg">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Rating':'结构评级'}</div><div class="score-val score-neu" id="${scope}ScoreGrade">—</div></div></div><table class="data-table"><thead><tr><th style="width:145px;">${currentLang==='en'?'Item':'检测项'}</th><th style="width:72px;text-align:center;">${currentLang==='en'?'Hit':'结果'}</th><th style="width:82px;text-align:center;">${currentLang==='en'?'Pts':'得分'}</th><th style="width:220px;">${currentLang==='en'?'Matches':'命中详情'}</th><th style="width:230px;">${currentLang==='en'?'Rule':'命中条件'}</th><th>${currentLang==='en'?'Note':'白话解释'}</th></tr></thead><tbody id="${scope}CheckTableBody"></tbody></table><div class="summary-note" id="${scope}RelNote"></div></div>`;});}
+    function mountCheckCards(){const L=t();['yj','dy','ln','lm','lr','ls'].forEach(scope=>{const h=document.getElementById(`checkCard_${scope}`);if(!h)return;const btns=SCOPE_BUTTONS[scope]||[];const seg=btns.length>1?`<div class="seg-group">${btns.map((b,i)=>`<button type="button" class="seg-btn ${i===0?'active':''}" data-mode="${b.key}" onclick="setScopeMode('${scope}','${b.key}')">${currentLang==='en'?b.en:b.zh}</button>`).join('')}</div>`:'';h.innerHTML=`<div class="card"><div class="section-header"><h3 id="${scope}CheckTitle">${L.scopeTitles[scope]}</h3><div class="toolbar-actions">${seg}<span id="${scope}RelCount" style="font-size:12.5px;color:#6c7a89;"></span><div class="filter-dropdown" data-scope="${scope}"><button type="button" class="mode-btn active" id="${scope}OnlyHitMenuBtn" onclick="toggleFilterMenu('${scope}')">${currentLang==='en'?'Filter ▾':'只看命中：折叠 ▾'}</button><div class="filter-popover" id="${scope}FilterPopover" style="display:none;"><button type="button" class="filter-opt" id="${scope}OptOnlyHitOn" onclick="setOnlyHitMode('${scope}',true)">${currentLang==='en'?'Hits Only':'ON（只看命中）'}</button><button type="button" class="filter-opt" id="${scope}OptOnlyHitOff" onclick="setOnlyHitMode('${scope}',false)">${currentLang==='en'?'Show All':'OFF（显示全部）'}</button><button type="button" class="filter-opt active" id="${scope}OptFoldAll" onclick="collapseAllGroups('${scope}')">${currentLang==='en'?'Fold All':'折叠（全部折叠分组）'}</button></div></div></div></div><div class="score-strip"><div class="score-box"><div class="score-label">${currentLang==='en'?'Total Score':'综合打分'}</div><div class="score-val score-neu" id="${scope}ScoreTotal">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Positive':'吉格/流通加分'}</div><div class="score-val score-pos" id="${scope}ScorePos">+0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Penalty':'刑冲/凶格扣分'}</div><div class="score-val score-neg" id="${scope}ScoreNeg">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Rating':'结构评级'}</div><div class="score-val score-neu" id="${scope}ScoreGrade">—</div></div></div><table class="data-table"><thead><tr><th style="width:165px;">${currentLang==='en'?'Item':'检测项'}</th><th style="width:72px;text-align:center;">${currentLang==='en'?'Hit':'结果'}</th><th style="width:82px;text-align:center;">${currentLang==='en'?'Pts':'得分'}</th><th style="width:230px;">${currentLang==='en'?'Matches':'命中详情'}</th><th style="width:240px;">${currentLang==='en'?'Rule':'命中条件'}</th><th>${currentLang==='en'?'Note':'白话解释'}</th></tr></thead><tbody id="${scope}CheckTableBody"></tbody></table><div class="summary-note" id="${scope}RelNote"></div></div>`;});}
     function getShiShen(dg,og){const dW=GAN_WX[dg],oW=GAN_WX[og];if(!dW||!oW)return'';const s=GAN_YY[dg]===GAN_YY[og];if(oW===dW)return s?'比肩':'劫财';if(WX_GEN[dW]===oW)return s?'食神':'伤官';if(WX_KE[dW]===oW)return s?'偏财':'正财';if(WX_KE[oW]===dW)return s?'七杀':'正官';if(WX_SHENG[dW]===oW)return s?'偏印':'正印';return'';}
     function colorGz(gz){const safe=(gz&&gz.length>=2)?gz:'甲子',g=safe[0],z=safe[1];return `<span class="el-${GAN_WX[g]||''}">${fmtGan(g)}</span><span class="el-${ZHI_WX[z]||''}">${fmtZhi(z)}</span>`;}
     function fmtYmd(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;}
@@ -1319,9 +1349,8 @@
       return null;
     }
 
-    // 锚定：2026-12-28 = 丙子（60甲子索引 12）
     const DAY_ANCHOR_UTC = Date.UTC(2026, 11, 28);
-    const DAY_ANCHOR_IDX = 12; // 丙子
+    const DAY_ANCHOR_IDX = 12;
     function calcRealDayGanZhi(y,m,d){
       const diff = Math.round((Date.UTC(y,m-1,d) - DAY_ANCHOR_UTC) / 86400000);
       const idx = (((DAY_ANCHOR_IDX + diff) % 60) + 60) % 60;
@@ -1352,7 +1381,13 @@
     document.addEventListener('click',e=>{['yj','dy','ln','lm','lr','ls'].forEach(s=>{const st=tableState[s];if(!st||!st.menuOpen)return;const dd=document.querySelector(`.filter-dropdown[data-scope="${s}"]`);if(dd&&!dd.contains(e.target)){st.menuOpen=false;document.getElementById(`${s}FilterPopover`).style.display='none';}});});
     function toggleTabTable(k){if(k==='dy'){dyTableCollapsed=!dyTableCollapsed;renderDaYun();}if(k==='ln'){lnTableCollapsed=!lnTableCollapsed;renderLiuNian();}if(k==='lm'){lmTableCollapsed=!lmTableCollapsed;renderLiuMonth();}if(k==='lr'){lrTableCollapsed=!lrTableCollapsed;renderLiuDay();}if(k==='ls'){lsTableCollapsed=!lsTableCollapsed;renderLiuHour();}}
     function applyTableCollapseUI(b,w,c){const L=t();document.getElementById(b).textContent=c?L.open:L.fold;document.getElementById(w).style.display=c?'none':'block';}
-    function buildScopedPillars(scope){const mode=tableState[scope].mode,levels=mode==='only'?['only']:SCOPE_META[scope].levels.slice(0,SCOPE_META[scope].levels.indexOf(mode)+1),list=buildPillarsByLevels(levels),labels=[t().layerNames[0]],map={dy:['大运',daYuns[selDy]],ln:['流年',liuNians[selLn]],lm:['流月',liuMonths[selLm]],lr:['流日',liuDays[selLr]],ls:['流时',liuHours[selLs]]};levels.forEach((lv,idx)=>{if(lv!=='only'&&map[lv]&&map[lv][1]?.gz)labels.push(`${t().layerNames[idx]||map[lv][0]} ${fmtGz(map[lv][1].gz)}`);});return{pillars:list,modeLabel:labels.join(' + ')};}
+    function buildScopedPillars(scope){
+      const L=t(),mode=tableState[scope].mode,levels=mode==='only'?['only']:SCOPE_META[scope].levels.slice(0,SCOPE_META[scope].levels.indexOf(mode)+1),list=buildPillarsByLevels(levels);
+      const labels=[L.layerNames[0]];
+      const map={dy:[L.layerNames[1],daYuns[selDy]],ln:[L.layerNames[2],liuNians[selLn]],lm:[L.layerNames[3],liuMonths[selLm]],lr:[L.layerNames[4],liuDays[selLr]],ls:[L.layerNames[5],liuHours[selLs]]};
+      levels.forEach(lv=>{if(lv!=='only'&&map[lv]&&map[lv][1]?.gz)labels.push(`${map[lv][0]} ${fmtGz(map[lv][1].gz)}`);});
+      return{pillars:list,modeLabel:labels.join(' + ')};
+    }
     function scanGanRelations(pillars){const mz=pillars[1]?.zhi||'',ganHe=[],ganHeHua=[],ganHeBan=[],yyKe=[],yinKe=[],yinyangKe=[],ganChong=[];let adjBonus=0;for(let i=0;i<pillars.length;i++)for(let j=i+1;j<pillars.length;j++){const a=pillars[i],b=pillars[j],adj=(j-i===1),pair=a.gan+b.gan,rev=b.gan+a.gan,h=GAN_WUHE_META[pair]||GAN_WUHE_META[rev];if(h){const d=`${a.title}${a.gan}-${b.title}${b.gan}`;ganHe.push(d);if(h.ling.includes(mz))ganHeHua.push(d);else ganHeBan.push(d);}if(GAN_KE_YANG_YANG[a.gan]===b.gan||GAN_KE_YANG_YANG[b.gan]===a.gan)yyKe.push(`${a.gan}/${b.gan}`);if(GAN_KE_YIN_YIN[a.gan]===b.gan||GAN_KE_YIN_YIN[b.gan]===a.gan)yinKe.push(`${a.gan}/${b.gan}`);if(GAN_KE_YIN_YANG[a.gan]===b.gan||GAN_KE_YIN_YANG[b.gan]===a.gan)yinyangKe.push(`${a.gan}/${b.gan}`);if(GAN_CHONG_4[pair]||GAN_CHONG_4[rev]){ganChong.push(`${a.gan}${b.gan}`);if(adj)adjBonus-=3;}}return{ganHe,ganHeHua,ganHeBan,yyKe:[...new Set(yyKe)],yinKe:[...new Set(yinKe)],yinyangKe:[...new Set(yinyangKe)],ganChong,adjBonus};}
     function scoreGradeFromTotal(tVal){return currentLang==='en'?(tVal>=30?'Favorable':(tVal>=6?'Steady':(tVal>=-15?'Mixed':'Caution'))):(tVal>=30?'偏吉·流通顺畅':(tVal>=6?'小吉·平稳可用':(tVal>=-15?'中性·有喜有忧':'偏紧·宜借运调候')));}
     function evaluateChecksForPillars(pillars){const ganRel=scanGanRelations(pillars),zhiSet=new Set(pillars.map(p=>p.zhi)),xing=[],chong=[],hai=[],po=[],liuHe=[],anHe=[];for(let i=0;i<pillars.length;i++)for(let j=i+1;j<pillars.length;j++){const a=pillars[i],b=pillars[j];if(ZHI_CHONG[a.zhi]===b.zhi)chong.push(`${a.zhi}${b.zhi}`);if(ZHI_HAI[a.zhi]===b.zhi)hai.push(`${a.zhi}${b.zhi}`);if(ZHI_PO[a.zhi]===b.zhi)po.push(`${a.zhi}${b.zhi}`);if(ZHI_LIU[a.zhi]===b.zhi)liuHe.push(`${a.zhi}${b.zhi}`);if(ZHI_ANHE[a.zhi]===b.zhi)anHe.push(`${a.zhi}${b.zhi}`);if(a.zhi===b.zhi&&ZI_XING.includes(a.zhi))xing.push(`${a.zhi}自刑`);XING_GROUPS.forEach(xg=>xg.pairs.forEach(([x1,x2])=>{if((a.zhi===x1&&b.zhi===x2)||(a.zhi===x2&&b.zhi===x1))xing.push(xg.name);}));}const sanHui=SAN_HUI.filter(g=>g.zhi.every(z=>zhiSet.has(z))).map(g=>g.name),sanHe=SAN_HE.filter(g=>zhiSet.has(g.sheng)&&zhiSet.has(g.wang)&&zhiSet.has(g.mu)).map(g=>g.name);const ssCnt=makeSsBucket();pillars.forEach((p,idx)=>{const pSs=p.ss||getShiShen(dayGan,p.gan);if(idx!==2&&pSs&&ssCnt[pSs]!==undefined)ssCnt[pSs]++;(ZHI_CANGGAN[p.zhi]||[]).forEach(cg=>{const s=getShiShen(dayGan,cg);if(ssCnt[s]!==undefined)ssCnt[s]+=0.5;});});const has=s=>(ssCnt[s]||0)>0,cnt=s=>ssCnt[s]||0,biJie=cnt('比肩')+cnt('劫财'),yin=cnt('正印')+cnt('偏印'),cai=cnt('正财')+cnt('偏财'),guanSha=cnt('正官')+cnt('七杀'),shiShang=cnt('食神')+cnt('伤官'),selfStrong=(biJie+yin)>=3.5,selfWeak=!selfStrong,hasYangRen=zhiSet.has(YANG_REN[dayGan]);
@@ -1363,7 +1398,7 @@
       ];
       return{groups,ganRel,selfStrong,biJie,yin};
     }
-    function renderCheckTable(scope){const L=t(),st=tableState[scope],weight=MODE_WEIGHT[st.mode]||MODE_WEIGHT.only,{pillars,modeLabel}=buildScopedPillars(scope),{groups,ganRel,selfStrong,biJie,yin}=evaluateChecksForPillars(pillars);document.getElementById(`${scope}CheckTitle`).textContent=`${L.scopeTitles[scope]}（${modeLabel}）`;let totalItems=0,hitCount=0,posScore=0,negScore=0,html='';groups.forEach(g=>{let gHits=0,gPts=0;const enriched=g.items.map(r=>{const meta=ITEM_META[r.name]||{pts:0,cond:'—',plain:''};let pts=0;if(r.ok){gHits++;let raw=meta.pts;if(r.name==='天干四冲'&&ganRel.adjBonus<0)raw+=ganRel.adjBonus;pts=Math.round(raw*weight.mult);if(pts>=0)posScore+=pts;else negScore+=pts;gPts+=pts;}return{...r,pts,cond:meta.cond,plain:meta.plain};});totalItems+=g.items.length;hitCount+=gHits;const isC=!!st.collapsed[g.gid];html+=`<tr class="cat-row" onclick="toggleGroup('${scope}','${g.gid}')"><td colspan="6"><span class="cat-arrow">${isC?'▸':'▾'}</span>${g.title} · ${gHits}/${g.items.length} · ${gPts>0?'+'+gPts:gPts}</td></tr>`;if(!isC){const fl=st.onlyHit?enriched.filter(x=>x.ok):enriched;if(!fl.length)html+=`<tr><td colspan="6" style="color:#7f8c8d;text-align:center;">—</td></tr>`;else fl.forEach(r=>{const pc=r.pts>0?'pts-pos':(r.pts<0?'pts-neg':'pts-zero');html+=`<tr><td><strong>${r.name}</strong></td><td style="text-align:center;"><span class="${r.ok?'badge-yes':'badge-no'}">${r.ok?(currentLang==='en'?'Yes':'有'):(currentLang==='en'?'No':'没有')}</span></td><td style="text-align:center;" class="${pc}">${r.ok?(r.pts>0?'+'+r.pts:r.pts):'0'}</td><td>${r.detail}</td><td class="cond-text">${r.cond}</td><td class="plain-text">${r.plain}</td></tr>`;});}});const ts=posScore+negScore;document.getElementById(`${scope}ScoreTotal`).textContent=ts>0?`+${ts}`:`${ts}`;document.getElementById(`${scope}ScorePos`).textContent=`+${posScore}`;document.getElementById(`${scope}ScoreNeg`).textContent=`${negScore}`;document.getElementById(`${scope}ScoreGrade`).textContent=scoreGradeFromTotal(ts);document.getElementById(`${scope}CheckTableBody`).innerHTML=html;syncTableControlsUI(scope);document.getElementById(`${scope}RelCount`).textContent=`${hitCount}/${totalItems}`;document.getElementById(`${scope}RelNote`).textContent=`${modeLabel} (${weight.label}) · ${selfStrong?(currentLang==='en'?'Strong':'偏旺'):(currentLang==='en'?'Weak':'偏弱')} (${(biJie+yin).toFixed(1)})`;}
+    function renderCheckTable(scope){const L=t(),st=tableState[scope],weight=MODE_WEIGHT[st.mode]||MODE_WEIGHT.only,{pillars,modeLabel}=buildScopedPillars(scope),{groups,ganRel,selfStrong,biJie,yin}=evaluateChecksForPillars(pillars);document.getElementById(`${scope}CheckTitle`).textContent=`${L.scopeTitles[scope]}（${modeLabel}）`;let totalItems=0,hitCount=0,posScore=0,negScore=0,html='';groups.forEach(g=>{let gHits=0,gPts=0;const enriched=g.items.map(r=>{const meta=ITEM_META[r.name]||{pts:0,cond:'—',plain:''};let pts=0;if(r.ok){gHits++;let raw=meta.pts;if(r.name==='天干四冲'&&ganRel.adjBonus<0)raw+=ganRel.adjBonus;pts=Math.round(raw*weight.mult);if(pts>=0)posScore+=pts;else negScore+=pts;gPts+=pts;}return{...r,pts,cond:fmtCheckCond(r.name,meta.cond),plain:fmtCheckPlain(r.name,meta.plain),dispName:fmtCheckName(r.name),dispDetail:fmtCheckDetail(r.detail)};});totalItems+=g.items.length;hitCount+=gHits;const isC=!!st.collapsed[g.gid];html+=`<tr class="cat-row" onclick="toggleGroup('${scope}','${g.gid}')"><td colspan="6"><span class="cat-arrow">${isC?'▸':'▾'}</span>${g.title} · ${gHits}/${g.items.length} · ${gPts>0?'+'+gPts:gPts}</td></tr>`;if(!isC){const fl=st.onlyHit?enriched.filter(x=>x.ok):enriched;if(!fl.length)html+=`<tr><td colspan="6" style="color:#7f8c8d;text-align:center;">—</td></tr>`;else fl.forEach(r=>{const pc=r.pts>0?'pts-pos':(r.pts<0?'pts-neg':'pts-zero');html+=`<tr><td><strong>${r.dispName}</strong></td><td style="text-align:center;"><span class="${r.ok?'badge-yes':'badge-no'}">${r.ok?(currentLang==='en'?'Yes':'有'):(currentLang==='en'?'No':'没有')}</span></td><td style="text-align:center;" class="${pc}">${r.ok?(r.pts>0?'+'+r.pts:r.pts):'0'}</td><td>${r.dispDetail}</td><td class="cond-text">${r.cond}</td><td class="plain-text">${r.plain}</td></tr>`;});}});const ts=posScore+negScore;document.getElementById(`${scope}ScoreTotal`).textContent=ts>0?`+${ts}`:`${ts}`;document.getElementById(`${scope}ScorePos`).textContent=`+${posScore}`;document.getElementById(`${scope}ScoreNeg`).textContent=`${negScore}`;document.getElementById(`${scope}ScoreGrade`).textContent=scoreGradeFromTotal(ts);document.getElementById(`${scope}CheckTableBody`).innerHTML=html;syncTableControlsUI(scope);document.getElementById(`${scope}RelCount`).textContent=`${hitCount}/${totalItems}`;const wLabel=currentLang==='en'?weight.enLabel:weight.label;document.getElementById(`${scope}RelNote`).textContent=`${modeLabel} (${wLabel}) · ${selfStrong?(currentLang==='en'?'Strong':'偏旺'):(currentLang==='en'?'Weak':'偏弱')} (${(biJie+yin).toFixed(1)})`;}
     function renderAllCheckTables(){['yj','dy','ln','lm','lr','ls'].forEach(renderCheckTable);}
     function renderYuanju(lunar){const L=t();document.getElementById('basicInfo').innerHTML=`<strong>${L.lunarLbl}:</strong> ${lunar?lunar.toString():'—'} | <strong>${L.dayMasterLbl}:</strong> <span class="el-${GAN_WX[dayGan]}">${fmtGan(dayGan)} (${fmtWx(GAN_WX[dayGan])})</span> | <strong>${L.genderLbl}:</strong> ${Number(currentGender)===1?L.maleShort:L.femaleShort}`;document.getElementById('baziGrid').innerHTML=currentPillars.map(p=>`<div class="pillar"><div class="pillar-title">${L.pillarTitles[p.title]||p.title}</div><div class="shishen-main">${fmtSs(p.ss)}</div><div class="gan el-${GAN_WX[p.gan]}">${fmtGan(p.gan)}</div><div class="zhi el-${ZHI_WX[p.zhi]}">${fmtZhi(p.zhi)}</div><div class="meta-row">${p.naYin||''}</div></div>`).join('');renderWxSection('yj');renderSsSection('yj');renderCheckTable('yj');}
 
@@ -1555,12 +1590,11 @@
 
     function initSelects(){const mSel=document.getElementById('monthInput'),dSel=document.getElementById('dayInput');mSel.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');mSel.value='12';const fill=()=>{const y=Number(document.getElementById('yearInput').value)||1988,m=Number(mSel.value)||12,max=new Date(y,m,0).getDate(),prev=Number(dSel.value)||25;dSel.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');dSel.value=String(Math.min(prev,max));};fill();mSel.onchange=fill;document.getElementById('yearInput').onchange=fill;}
 
-    // 跨年冬至修正 + 2026-12-28=丙子 锚定联动补丁
     (() => {
       const GAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
       const ZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
       const ANCHOR_UTC = Date.UTC(2026, 11, 28);
-      const ANCHOR_IDX = 12; // 丙子
+      const ANCHOR_IDX = 12;
 
       function toUtcDay(y, m, d) { return Date.UTC(Number(y), Number(m) - 1, Number(d)); }
       function realDayGanZhi(y, m, d) {
@@ -1673,6 +1707,7 @@
       applyStaticI18n();mountTrendCards();mountWxCards();mountSsCards();mountCheckCards();initSelects();switchGlossary('jieqi');recalculateAll();
     });
   </script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02cb9841277c46e2a65225e1ba9aba94"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02cb9841277c46e2a65225e1ba9aba94"}'></script>
 </body>
 </html>
+```[cite: 1]
