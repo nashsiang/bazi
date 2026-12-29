@@ -86,7 +86,7 @@
     .mini-btn.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
     .chart-list { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
     .bar-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
-    .bar-label { width: 42px; font-weight: 700; } .bar-label.ss-lbl { width: 68px; color: #6c3483; }
+    .bar-label { width: 42px; font-weight: 700; } .bar-label.ss-lbl { width: 116px; color: #6c3483; }
     .bar-track { flex: 1; height: 11px; background: #edf2f7; border-radius: 6px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 6px; }
     .bar-count { width: 68px; text-align: right; font-size: 11.5px; color: var(--muted); }
@@ -488,24 +488,74 @@
     };
 
     const SS_PROFILE = {
-      '比肩': { group: '比劫', yinYang: '同性', liuqin: '同辈、兄弟姐妹、朋友同行', combo: '喜 比劫生食伤 · 忌 比劫夺财', tip: '宜合作分工，防合伙散财与固执。' },
-      '劫财': { group: '比劫', yinYang: '异性', liuqin: '异性同辈、竞争对手、合伙人', combo: '喜 劫财护身 · 忌 劫财见财', tip: '宜借势破局，防冲动消费与人情透支。' },
-      '食神': { group: '食伤', yinYang: '同性', liuqin: '女命女儿、晚辈下属、门生', combo: '喜 食神生财/制杀 · 忌 枭神夺食', tip: '宜稳步输出与专业积累，防拖延。' },
-      '伤官': { group: '食伤', yinYang: '异性', liuqin: '女命儿子、晚辈、叛逆下属', combo: '喜 伤官配印/生财 · 忌 伤官见官', tip: '宜走创新与独立路线，防顶撞规则。' },
-      '偏财': { group: '财星', yinYang: '同性', liuqin: '男命父亲、情人/浪漫桃花', combo: '喜 食伤生偏财 · 忌 群比争财', tip: '宜抓周期与资源整合，防投机过度。' },
-      '正财': { group: '财星', yinYang: '异性', liuqin: '男命正妻、女命理财与父亲', combo: '喜 财官相生 · 忌 劫财夺财/财坏印', tip: '宜长期经营与预算管理，防过度保守。' },
-      '七杀': { group: '官杀', yinYang: '同性', liuqin: '女命偏缘/强势伴侣、严苛上司', combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身', tip: '宜借印或食神转化压力，防过劳。' },
-      '正官': { group: '官杀', yinYang: '异性', liuqin: '女命正夫、直属领导/官方', combo: '喜 官印相生 · 忌 伤官见官/官杀混杂', tip: '宜守规矩与走正道，防患得患失。' },
-      '偏印': { group: '印星', yinYang: '同性', liuqin: '继母/偏门长辈、冷门导师', combo: '喜 杀印相生/财制枭 · 忌 枭神夺食', tip: '宜做研究与风控，防多疑与内耗。' },
-      '正印': { group: '印星', yinYang: '异性', liuqin: '母亲、贵人长辈、恩师', combo: '喜 官印相生/伤官配印 · 忌 贪财坏印', tip: '宜借平台与学习蓄力，防依赖过重。' }
+      '比肩': {
+        group: '比劫', yinYang: '同性', liuqin: '同辈、兄弟姐妹、朋友同行', combo: '喜 比劫生食伤 · 忌 比劫夺财', tip: '宜合作分工，防合伙散财与固执。',
+        en: { group: 'Peer', yinYang: 'Same Polarity', liuqin: 'Peers, siblings, allies', combo: 'Fav: Peer→Output · Avoid: Peer drains Wealth', tip: 'Collaborate with clear roles; guard against shared losses & rigidity.' }
+      },
+      '劫财': {
+        group: '比劫', yinYang: '异性', liuqin: '异性同辈、竞争对手、合伙人', combo: '喜 劫财护身 · 忌 劫财见财', tip: '宜借势破局，防冲动消费与人情透支。',
+        en: { group: 'Peer', yinYang: 'Opposite Polarity', liuqin: 'Opposite-polarity peers, rivals, partners', combo: 'Fav: Shielding DM · Avoid: Robbing Wealth', tip: 'Leverage momentum for breakthroughs; watch impulse spending.' }
+      },
+      '食神': {
+        group: '食伤', yinYang: '同性', liuqin: '女命女儿、晚辈下属、门生', combo: '喜 食神生财/制杀 · 忌 枭神夺食', tip: '宜稳步输出与专业积累，防拖延。',
+        en: { group: 'Output', yinYang: 'Same Polarity', liuqin: 'Daughters (F), juniors, students', combo: 'Fav: Output→Wealth / Controls 7K · Avoid: Owl', tip: 'Build steady craft & reputation; avoid procrastination.' }
+      },
+      '伤官': {
+        group: '食伤', yinYang: '异性', liuqin: '女命儿子、晚辈、叛逆下属', combo: '喜 伤官配印/生财 · 忌 伤官见官', tip: '宜走创新与独立路线，防顶撞规则。',
+        en: { group: 'Output', yinYang: 'Opposite Polarity', liuqin: 'Sons (F), juniors, outspoken staff', combo: 'Fav: Resource / Wealth · Avoid: vs Officer', tip: 'Favor innovation & autonomy; temper friction with authority.' }
+      },
+      '偏财': {
+        group: '财星', yinYang: '同性', liuqin: '男命父亲、情人/浪漫桃花', combo: '喜 食伤生偏财 · 忌 群比争财', tip: '宜抓周期与资源整合，防投机过度。',
+        en: { group: 'Wealth', yinYang: 'Same Polarity', liuqin: 'Father (M), romance/windfall ties', combo: 'Fav: Output→Wealth · Avoid: Peer rivalry', tip: 'Capture cycles & integrate resources; avoid over-speculation.' }
+      },
+      '正财': {
+        group: '财星', yinYang: '异性', liuqin: '男命正妻、女命理财与父亲', combo: '喜 财官相生 · 忌 劫财夺财/财坏印', tip: '宜长期经营与预算管理，防过度保守。',
+        en: { group: 'Wealth', yinYang: 'Opposite Polarity', liuqin: 'Spouse (M), budgeting & father (F)', combo: 'Fav: Wealth→Officer · Avoid: Rob/Breaks Res.', tip: 'Focus on steady operations & budgets; avoid over-hesitation.' }
+      },
+      '七杀': {
+        group: '官杀', yinYang: '同性', liuqin: '女命偏缘/强势伴侣、严苛上司', combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身', tip: '宜借印或食神转化压力，防过劳。',
+        en: { group: 'Officer', yinYang: 'Same Polarity', liuqin: 'Assertive partner, strict superiors', combo: 'Fav: Controlled / Resource · Avoid: Overload', tip: 'Channel pressure via craft or mentors; prevent burnout.' }
+      },
+      '正官': {
+        group: '官杀', yinYang: '异性', liuqin: '女命正夫、直属领导/官方', combo: '喜 官印相生 · 忌 伤官见官/官杀混杂', tip: '宜守规矩与走正道，防患得患失。',
+        en: { group: 'Officer', yinYang: 'Opposite Polarity', liuqin: 'Husband (F), direct manager, institutions', combo: 'Fav: Officer+Resource · Avoid: Hurting Officer', tip: 'Follow governance & structured paths; avoid overthinking.' }
+      },
+      '偏印': {
+        group: '印星', yinYang: '同性', liuqin: '继母/偏门长辈、冷门导师', combo: '喜 杀印相生/财制枭 · 忌 枭神夺食', tip: '宜做研究与风控，防多疑与内耗。',
+        en: { group: 'Resource', yinYang: 'Same Polarity', liuqin: 'Stepmother, niche mentors, specialists', combo: 'Fav: 7K+Resource / Wealth · Avoid: Eats Food', tip: 'Suit research & risk control; guard against over-suspicion.' }
+      },
+      '正印': {
+        group: '印星', yinYang: '异性', liuqin: '母亲、贵人长辈、恩师', combo: '喜 官印相生/伤官配印 · 忌 贪财坏印', tip: '宜借平台与学习蓄力，防依赖过重。',
+        en: { group: 'Resource', yinYang: 'Opposite Polarity', liuqin: 'Mother, benefactors, teachers', combo: 'Fav: Officer+Resource · Avoid: Wealth breaks', tip: 'Build on platforms & study; avoid over-dependency.' }
+      }
     };
 
     const WX_PROFILE = {
-      '木': { numbers: '3、8', zang: '肝', biaoli: '胆', industry: '林业、园艺、文化教育、出版、环保', strong: '强建议：宜泄秀疏通，防急躁与肝气郁结。', balanced: '平建议：保持作息规律，顺势发挥成长力。', weak: '弱建议：宜补水生木与舒展筋骨。' },
-      '火': { numbers: '2、7', zang: '心', biaoli: '小肠', industry: '能源、照明、电子、传媒、直播', strong: '强建议：宜引火归元与降燥，防心浮气躁。', balanced: '平建议：维持适度社交，避免长期熬夜。', weak: '弱建议：宜借木生火或适度光照运动。' },
-      '土': { numbers: '5、0', zang: '脾', biaoli: '胃', industry: '房地产、建筑、仓储、陶瓷、统筹', strong: '强建议：宜疏土流通，防思虑过重与滞胀。', balanced: '平建议：稳健守成、按时三餐。', weak: '弱建议：宜补火生土、护脾胃。' },
-      '金': { numbers: '4、9', zang: '肺', biaoli: '大肠', industry: '金融、证券、珠宝、机械、审计', strong: '强建议：宜润燥泄锐，防过刚易折。', balanced: '平建议：保持边界感与执行力。', weak: '弱建议：宜借土生金、注意保暖润肺。' },
-      '水': { numbers: '1、6', zang: '肾', biaoli: '膀胱', industry: '航运、水务、冷链、软件数据、咨询', strong: '强建议：宜温阳化气与导流，防寒湿偏重。', balanced: '平建议：顺应蓄力与复盘节奏。', weak: '弱建议：宜补金生水、重视睡眠。' }
+      '木': {
+        numbers: '3、8', zang: '肝', biaoli: '胆', industry: '林业、园艺、文化教育、出版、环保',
+        strong: '强建议：宜泄秀疏通，防急躁与肝气郁结。', balanced: '平建议：保持作息规律，顺势发挥成长力。', weak: '弱建议：宜补水生木与舒展筋骨。',
+        en: { numbers: '3, 8', zang: 'Liver', biaoli: 'Gallbladder', industry: 'Forestry, education, publishing, eco', strong: 'Strong: Favor output & release; avoid impatience/stagnation.', balanced: 'Balanced: Keep steady routines & grow naturally.', weak: 'Weak: Support with Water & mobility.' }
+      },
+      '火': {
+        numbers: '2、7', zang: '心', biaoli: '小肠', industry: '能源、照明、电子、传媒、直播',
+        strong: '强建议：宜引火归元与降燥，防心浮气躁。', balanced: '平建议：维持适度社交，避免长期熬夜。', weak: '弱建议：宜借木生火或适度光照运动。',
+        en: { numbers: '2, 7', zang: 'Heart', biaoli: 'Small Intestine', industry: 'Energy, lighting, media, live-stream', strong: 'Strong: Ground heat & cool excess; avoid restlessness.', balanced: 'Balanced: Moderate social pace; protect sleep.', weak: 'Weak: Support with Wood & daylight activity.' }
+      },
+      '土': {
+        numbers: '5、0', zang: '脾', biaoli: '胃', industry: '房地产、建筑、仓储、陶瓷、统筹',
+        strong: '强建议：宜疏土流通，防思虑过重与滞胀。', balanced: '平建议：稳健守成、按时三餐。', weak: '弱建议：宜补火生土、护脾胃。',
+        en: { numbers: '5, 0', zang: 'Spleen', biaoli: 'Stomach', industry: 'Real estate, construction, logistics, ops', strong: 'Strong: Encourage flow; avoid overthinking & heaviness.', balanced: 'Balanced: Stay steady & eat on schedule.', weak: 'Weak: Support with Fire & digestion care.' }
+      },
+      '金': {
+        numbers: '4、9', zang: '肺', biaoli: '大肠', industry: '金融、证券、珠宝、机械、审计',
+        strong: '强建议：宜润燥泄锐，防过刚易折。', balanced: '平建议：保持边界感与执行力。', weak: '弱建议：宜借土生金、注意保暖润肺。',
+        en: { numbers: '4, 9', zang: 'Lungs', biaoli: 'Large Intestine', industry: 'Finance, jewelry, machinery, audit', strong: 'Strong: Moisturize & soften sharpness; avoid rigidity.', balanced: 'Balanced: Keep clear boundaries & execution.', weak: 'Weak: Support with Earth & respiratory care.' }
+      },
+      '水': {
+        numbers: '1、6', zang: '肾', biaoli: '膀胱', industry: '航运、水务、冷链、软件数据、咨询',
+        strong: '强建议：宜温阳化气与导流，防寒湿偏重。', balanced: '平建议：顺应蓄力与复盘节奏。', weak: '弱建议：宜补金生水、重视睡眠。',
+        en: { numbers: '1, 6', zang: 'Kidneys', biaoli: 'Bladder', industry: 'Shipping, data/software, consulting', strong: 'Strong: Warm & channel flow; avoid cold/dampness.', balanced: 'Balanced: Pace accumulation & reflection.', weak: 'Weak: Support with Metal & rest.' }
+      }
     };
 
     const ZHI_CHONG = { '子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳' };
@@ -642,6 +692,18 @@
     const fmtSs  = (s) => currentLang === 'en' ? (EN_SS[s] || s) : s;
     const fmtGz  = (gz) => (gz && gz.length >= 2) ? (currentLang === 'en' ? `${fmtGan(gz[0])}-${fmtZhi(gz[1])}` : gz) : '甲子';
     const fmtTerm = (name) => currentLang === 'en' ? (EN_TERMS[name] || name) : name;
+    const fmtSrcTag = (tag) => {
+      if (currentLang !== 'en') return tag;
+      return ({ '透+藏':'Both', '透干':'Stem', '暗藏':'Hidden', '—':'—' })[tag] || tag;
+    };
+    const fmtWxNoteItem = (item) => {
+      if (currentLang !== 'en') return item;
+      const m = item.match(/^([甲乙丙丁戊己庚辛壬癸]{2})→([木火土金水])\(([^)]+)\)$/);
+      if (m) return `${fmtGan(m[1][0])}-${fmtGan(m[1][1])}→${fmtWx(m[2])}(${m[3]})`;
+      const m2 = item.match(/^([甲乙丙丁戊己庚辛壬癸]{2})\(([^)]+)\)$/);
+      if (m2) return `${fmtGan(m2[1][0])}-${fmtGan(m2[1][1])}(${m2[2]})`;
+      return item;
+    };
     const getWeekdayText = (y, m, d) => {
       const wd = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).getUTCDay();
       return currentLang === 'en' ? WEEKDAY_EN[wd] : WEEKDAY_ZH[wd];
@@ -1160,8 +1222,8 @@
     function hideBarTip() { const tip = document.getElementById('globalBarTip'); if (tip) tip.style.display = 'none'; }
     function renderAllTrends() { ['dy','ln','lm','lr','ls'].forEach(renderTrendSection); }
 
-    function mountWxCards() { const L = t(); ['yj','dy','ln','lm','lr','ls'].forEach(s => { const h = document.getElementById(`wxCard_${s}`); if(!h)return; const n = L.scopeCount[s]; h.innerHTML=`<div class="card"><div class="section-header"><h3>${currentLang==='en'?'Five Elements':'五行分布'} (${n})</h3><div class="toolbar-actions"><button type="button" class="mini-btn" id="${s}WxInfoBtn" onclick="toggleWxPart('${s}','info')">${wxSectionState[s].info?L.open:L.fold} ${currentLang==='en'?'Profiles':'档案'}</button><button type="button" class="mini-btn" id="${s}WxTblBtn" onclick="toggleWxPart('${s}','tbl')">${wxSectionState[s].tbl?L.open:L.fold} ${currentLang==='en'?'Table':'汇总表'}</button></div></div><div class="wx-charts-grid"><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${n}</span><button type="button" class="mini-btn" id="${s}WxC1Btn" onclick="toggleWxPart('${s}','c1')">${wxSectionState[s].c1?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart1" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${n}+Hidden</span><button type="button" class="mini-btn" id="${s}WxC2Btn" onclick="toggleWxPart('${s}','c2')">${wxSectionState[s].c2?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart2" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${n}+Hidden+Combine</span><button type="button" class="mini-btn" id="${s}WxC3Btn" onclick="toggleWxPart('${s}','c3')">${wxSectionState[s].c3?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart3" style="display:none;"></div></div></div><div class="wx-info-wrap" id="${s}WxInfoWrap" style="display:none;"><div class="wx-info-grid" id="${s}WxInfoGrid"></div></div><div id="${s}WxTableWrap" style="margin-top:12px;display:none;"><div class="table-scroll"><table class="data-table"><thead><tr><th>${currentLang==='en'?'Element':'五行'}</th><th>${currentLang==='en'?'Stem':'天干'}</th><th>${currentLang==='en'?'Combine':'合化'}</th><th>${currentLang==='en'?'Branch':'地支'}</th><th>${currentLang==='en'?'Hidden':'藏干'}</th><th>${currentLang==='en'?'Total':'总合'}</th><th>Δ</th></tr></thead><tbody id="${s}WxTableBody"></tbody></table></div><div class="summary-note" id="${s}WxNotes"></div></div></div>`; }); }
-    function mountSsCards() { const L = t(); ['yj','dy','ln','lm','lr','ls'].forEach(s => { const h = document.getElementById(`ssCard_${s}`); if(!h)return; const n = L.scopeCount[s]; h.innerHTML=`<div class="card"><div class="section-header"><h3>${currentLang==='en'?'Ten Gods':'十神分布'} (${n})</h3><div class="toolbar-actions"><button type="button" class="mini-btn" id="${s}SsInfoBtn" onclick="toggleSsPart('${s}','info')">${ssSectionState[s].info?L.open:L.fold} ${currentLang==='en'?'Cards':'十神卡'}</button><button type="button" class="mini-btn" id="${s}SsTblBtn" onclick="toggleSsPart('${s}','tbl')">${ssSectionState[s].tbl?L.open:L.fold} ${currentLang==='en'?'Table':'十神表'}</button></div></div><div class="wx-charts-grid"><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${n}·Main</span><button type="button" class="mini-btn" id="${s}SsC1Btn" onclick="toggleSsPart('${s}','c1')">${ssSectionState[s].c1?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart1" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${n}·Hidden</span><button type="button" class="mini-btn" id="${s}SsC2Btn" onclick="toggleSsPart('${s}','c2')">${ssSectionState[s].c2?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart2" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${n}·Combine</span><button type="button" class="mini-btn" id="${s}SsC3Btn" onclick="toggleSsPart('${s}','c3')">${ssSectionState[s].c3?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart3" style="display:none;"></div></div></div><div class="ss-cards-grid" id="${s}SsInfoGrid" style="display:none;"></div><div id="${s}SsTableWrap" style="margin-top:12px;display:none;"><div class="table-scroll"><table class="data-table"><thead><tr><th>${currentLang==='en'?'God':'十神'}</th><th>${currentLang==='en'?'Group':'大类'}</th><th>${currentLang==='en'?'Polarity':'阴阳'}</th><th>${currentLang==='en'?'Stem':'柱干'}</th><th>${currentLang==='en'?'Main':'支本气'}</th><th>${currentLang==='en'?'Hidden':'藏干'}</th><th>${currentLang==='en'?'Bonus':'合化'}</th><th>${currentLang==='en'?'Total':'总合'}</th><th>Δ</th></tr></thead><tbody id="${s}SsTableBody"></tbody></table></div><div class="summary-note" id="${s}SsNotes"></div></div></div>`; }); }
+    function mountWxCards() { const L = t(); ['yj','dy','ln','lm','lr','ls'].forEach(s => { const h = document.getElementById(`wxCard_${s}`); if(!h)return; const n = L.scopeCount[s]; const c1Lbl = currentLang==='en'?`${n} Base`:`${n}基础`; const c2Lbl = currentLang==='en'?`${n}+Hidden`:`${n}+藏干`; const c3Lbl = currentLang==='en'?`${n}+Hidden+Combine`:`${n}+藏干+合化`; h.innerHTML=`<div class="card"><div class="section-header"><h3>${currentLang==='en'?'Five Elements':'五行分布'} (${n})</h3><div class="toolbar-actions"><button type="button" class="mini-btn" id="${s}WxInfoBtn" onclick="toggleWxPart('${s}','info')">${wxSectionState[s].info?L.open:L.fold} ${currentLang==='en'?'Profiles':'档案'}</button><button type="button" class="mini-btn" id="${s}WxTblBtn" onclick="toggleWxPart('${s}','tbl')">${wxSectionState[s].tbl?L.open:L.fold} ${currentLang==='en'?'Table':'汇总表'}</button></div></div><div class="wx-charts-grid"><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c1Lbl}</span><button type="button" class="mini-btn" id="${s}WxC1Btn" onclick="toggleWxPart('${s}','c1')">${wxSectionState[s].c1?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart1" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c2Lbl}</span><button type="button" class="mini-btn" id="${s}WxC2Btn" onclick="toggleWxPart('${s}','c2')">${wxSectionState[s].c2?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart2" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c3Lbl}</span><button type="button" class="mini-btn" id="${s}WxC3Btn" onclick="toggleWxPart('${s}','c3')">${wxSectionState[s].c3?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart3" style="display:none;"></div></div></div><div class="wx-info-wrap" id="${s}WxInfoWrap" style="display:none;"><div class="wx-info-grid" id="${s}WxInfoGrid"></div></div><div id="${s}WxTableWrap" style="margin-top:12px;display:none;"><div class="table-scroll"><table class="data-table"><thead><tr><th>${currentLang==='en'?'Element':'五行'}</th><th>${currentLang==='en'?'Stem':'天干'}</th><th>${currentLang==='en'?'Combine':'合化'}</th><th>${currentLang==='en'?'Branch':'地支'}</th><th>${currentLang==='en'?'Hidden':'藏干'}</th><th>${currentLang==='en'?'Total':'总合'}</th><th>Δ</th></tr></thead><tbody id="${s}WxTableBody"></tbody></table></div><div class="summary-note" id="${s}WxNotes"></div></div></div>`; }); }
+    function mountSsCards() { const L = t(); ['yj','dy','ln','lm','lr','ls'].forEach(s => { const h = document.getElementById(`ssCard_${s}`); if(!h)return; const n = L.scopeCount[s]; const c1Lbl = currentLang==='en'?`${n}·Main`:`${n}·主气`; const c2Lbl = currentLang==='en'?`${n}·Hidden`:`${n}·藏干`; const c3Lbl = currentLang==='en'?`${n}·Combine`:`${n}·合化`; h.innerHTML=`<div class="card"><div class="section-header"><h3>${currentLang==='en'?'Ten Gods':'十神分布'} (${n})</h3><div class="toolbar-actions"><button type="button" class="mini-btn" id="${s}SsInfoBtn" onclick="toggleSsPart('${s}','info')">${ssSectionState[s].info?L.open:L.fold} ${currentLang==='en'?'Cards':'十神卡'}</button><button type="button" class="mini-btn" id="${s}SsTblBtn" onclick="toggleSsPart('${s}','tbl')">${ssSectionState[s].tbl?L.open:L.fold} ${currentLang==='en'?'Table':'十神表'}</button></div></div><div class="wx-charts-grid"><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c1Lbl}</span><button type="button" class="mini-btn" id="${s}SsC1Btn" onclick="toggleSsPart('${s}','c1')">${ssSectionState[s].c1?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart1" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c2Lbl}</span><button type="button" class="mini-btn" id="${s}SsC2Btn" onclick="toggleSsPart('${s}','c2')">${ssSectionState[s].c2?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart2" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c3Lbl}</span><button type="button" class="mini-btn" id="${s}SsC3Btn" onclick="toggleSsPart('${s}','c3')">${ssSectionState[s].c3?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart3" style="display:none;"></div></div></div><div class="ss-cards-grid" id="${s}SsInfoGrid" style="display:none;"></div><div id="${s}SsTableWrap" style="margin-top:12px;display:none;"><div class="table-scroll"><table class="data-table"><thead><tr><th>${currentLang==='en'?'God':'十神'}</th><th>${currentLang==='en'?'Group':'大类'}</th><th>${currentLang==='en'?'Polarity':'阴阳'}</th><th>${currentLang==='en'?'Stem':'柱干'}</th><th>${currentLang==='en'?'Main':'支本气'}</th><th>${currentLang==='en'?'Hidden':'藏干'}</th><th>${currentLang==='en'?'Bonus':'合化'}</th><th>${currentLang==='en'?'Total':'总合'}</th><th>Δ</th></tr></thead><tbody id="${s}SsTableBody"></tbody></table></div><div class="summary-note" id="${s}SsNotes"></div></div></div>`; }); }
     function toggleWxPart(s,p){wxSectionState[s][p]=!wxSectionState[s][p];renderWxSection(s);}
     function toggleSsPart(s,p){ssSectionState[s][p]=!ssSectionState[s][p];renderSsSection(s);}
     function buildPillarsByLevels(levels){const list=currentPillars.slice();const map={dy:['大运',daYuns[selDy]],ln:['流年',liuNians[selLn]],lm:['流月',liuMonths[selLm]],lr:['流日',liuDays[selLr]],ls:['流时',liuHours[selLs]]};levels.forEach(lv=>{if(lv==='only'||!map[lv])return;const[t,it]=map[lv];if(it&&it.gz&&it.gz.length>=2)list.push({title:t,gan:it.gz[0],zhi:it.gz[1],ss:getShiShen(dayGan,it.gz[0])});});return list;}
@@ -1174,9 +1236,67 @@
     function fmtNum(n){return Number((n||0).toFixed(1));}
     function getEnergyLevel(score,avg){if(score>=avg*1.25+0.8)return{key:'strong',label:currentLang==='en'?'Strong':'强'};if(score<=avg*0.72-0.5)return{key:'weak',label:currentLang==='en'?'Weak':'弱'};return{key:'balanced',label:currentLang==='en'?'Balanced':'平'};}
     function computeWxRoles(dg,rows){const sw=GAN_WX[dg]||'木',sm={};rows.forEach(r=>sm[r.wx]=r.total);const yin=WX_SHENG[sw],bi=sw,ss=WX_GEN[sw],cai=WX_KE[sw],guan=WX_ORDER.find(w=>WX_KE[w]===sw)||'金';const isStrong=((sm[sw]||0)+(sm[yin]||0))>=(rows.reduce((a,r)=>a+r.total,0)||1)*0.44;const byAsc=a=>a.slice().sort((x,y)=>(sm[x]||0)-(sm[y]||0)),byDesc=a=>a.slice().sort((x,y)=>(sm[y]||0)-(sm[x]||0));let xi=isStrong?byAsc([ss,cai,guan])[0]:byDesc([yin,bi])[0],ji=isStrong?byDesc([bi,yin])[0]:byDesc([guan,cai,ss])[0];const fu=(WX_SHENG[xi]&&WX_SHENG[xi]!==xi&&WX_SHENG[xi]!==ji)?WX_SHENG[xi]:(WX_ORDER.find(w=>w!==xi&&w!==ji)||'土');const rm={};WX_ORDER.forEach(w=>rm[w]=w===xi?{key:'xi',label:currentLang==='en'?'Favorable':'喜神'}:w===fu?{key:'fu',label:currentLang==='en'?'Support':'辅神'}:w===ji?{key:'ji',label:currentLang==='en'?'Unfavorable':'忌神'}:{key:'xian',label:currentLang==='en'?'Neutral':'闲神'});return rm;}
-    function renderWxInfoCards(scope,rows,baseMap){const grid=document.getElementById(`${scope}WxInfoGrid`);if(!grid)return;const avg=rows.reduce((a,r)=>a+r.total,0)/Math.max(rows.length,1),rm=computeWxRoles(dayGan,rows);grid.innerHTML=rows.map(r=>{const p=WX_PROFILE[r.wx],lvl=getEnergyLevel(r.total,avg),role=rm[r.wx]||{key:'xian',label:'闲神'},delta=fmtNum(r.total-(baseMap[r.wx]||0));return `<div class="wx-info-card wx-${r.wx}"><div class="wx-info-head"><div class="wx-info-name el-${r.wx}">${fmtWx(r.wx)}</div><div class="wx-badge-group"><span class="wx-role-badge role-${role.key}">${role.label}</span><span class="wx-badge ${lvl.key}">${lvl.label}</span></div></div><div class="wx-info-score">${currentLang==='en'?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${delta>0?'+'+delta:delta}</div><div class="wx-meta-kv"><div><span>${currentLang==='en'?'No.':'号码'}：</span>${p.numbers}</div><div><span>${currentLang==='en'?'Organ':'五脏'}：</span>${p.zang}（${p.biaoli}）</div><div><span>${currentLang==='en'?'Sector':'行业'}：</span>${p.industry}</div></div><div class="wx-adv-list"><div class="wx-adv-item ${lvl.key==='strong'?'active':''}">${p.strong}</div><div class="wx-adv-item ${lvl.key==='balanced'?'active':''}">${p.balanced}</div><div class="wx-adv-item ${lvl.key==='weak'?'active':''}">${p.weak}</div></div></div>`;}).join('');}
-    function renderWxSection(scope){const st=wxSectionState[scope],baseRes=computeWxBreakdown(currentPillars),baseMap={};baseRes.rows.forEach(r=>baseMap[r.wx]=r.total);const pillars=buildPillarsByLevels(SCOPE_META[scope].levels),{chart1,chart2,chart3,rows,notes}=computeWxBreakdown(pillars);document.getElementById(`${scope}WxChart1`).style.display=st.c1?'none':'flex';document.getElementById(`${scope}WxChart2`).style.display=st.c2?'none':'flex';document.getElementById(`${scope}WxChart3`).style.display=st.c3?'none':'flex';document.getElementById(`${scope}WxInfoWrap`).style.display=st.info?'none':'block';document.getElementById(`${scope}WxTableWrap`).style.display=st.tbl?'none':'block';renderBarRows(`${scope}WxChart1`,chart1,Math.max(...WX_ORDER.map(w=>chart1[w]),1),WX_ORDER,false);renderBarRows(`${scope}WxChart2`,chart2,Math.max(...WX_ORDER.map(w=>chart2[w]),1),WX_ORDER,false);renderBarRows(`${scope}WxChart3`,chart3,Math.max(...WX_ORDER.map(w=>chart3[w]),1),WX_ORDER,false);renderWxInfoCards(scope,rows,baseMap);document.getElementById(`${scope}WxTableBody`).innerHTML=rows.map(r=>{const d=fmtNum(r.total-(baseMap[r.wx]||0));return `<tr><td><strong class="el-${r.wx}">${fmtWx(r.wx)}</strong></td><td>${fmtNum(r.gan)}</td><td>${fmtNum(r.ganHeHua)}</td><td>${fmtNum(r.zhi)}</td><td>${fmtNum(r.canggan)}</td><td><strong>${fmtNum(r.total)}</strong></td><td>${d>0?'+'+d:d}</td></tr>`;}).join('');document.getElementById(`${scope}WxNotes`).textContent=notes.length?`${currentLang==='en'?'Combines':'合化明细'}：${notes.join('；')}`:(currentLang==='en'?'No combine bonus in scope.':'当前范围未命中合化加分。');}
-    function renderSsSection(scope){const st=ssSectionState[scope],baseRes=computeSsBreakdown(currentPillars),baseMap={};baseRes.rows.forEach(r=>baseMap[r.ss]=r.total);const pillars=buildPillarsByLevels(SCOPE_META[scope].levels),{chart1,chart2,chart3,rows,notes}=computeSsBreakdown(pillars);document.getElementById(`${scope}SsChart1`).style.display=st.c1?'none':'flex';document.getElementById(`${scope}SsChart2`).style.display=st.c2?'none':'flex';document.getElementById(`${scope}SsChart3`).style.display=st.c3?'none':'flex';document.getElementById(`${scope}SsInfoGrid`).style.display=st.info?'none':'grid';document.getElementById(`${scope}SsTableWrap`).style.display=st.tbl?'none':'block';renderBarRows(`${scope}SsChart1`,chart1,Math.max(...SS_ORDER.map(s=>chart1[s]),1),SS_ORDER,true);renderBarRows(`${scope}SsChart2`,chart2,Math.max(...SS_ORDER.map(s=>chart2[s]),1),SS_ORDER,true);renderBarRows(`${scope}SsChart3`,chart3,Math.max(...SS_ORDER.map(s=>chart3[s]),1),SS_ORDER,true);const avg=rows.reduce((a,r)=>a+r.total,0)/Math.max(rows.length,1);document.getElementById(`${scope}SsInfoGrid`).innerHTML=rows.map(r=>{const p=SS_PROFILE[r.ss],d=fmtNum(r.total-(baseMap[r.ss]||0));return `<div class="ss-card"><div class="ss-card-head"><div class="ss-card-name">${fmtSs(r.ss)}</div><span class="ss-role-tag">${r.total>=avg*1.4?(currentLang==='en'?'Strong':'偏旺'):(r.total<=0.3?(currentLang==='en'?'Weak':'偏弱'):(currentLang==='en'?'Mid':'适中'))}</span></div><div class="wx-info-score">${currentLang==='en'?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${d>0?'+'+d:d}<span class="ss-src-tag">[${r.srcTag}]</span></div><div class="ss-meta-kv"><div><span>${currentLang==='en'?'Kin':'六亲'}：</span>${p.liuqin}</div><div><span>${currentLang==='en'?'Combo':'组合'}：</span>${p.combo}</div></div><div class="ss-tip">${p.tip}</div></div>`;}).join('');document.getElementById(`${scope}SsTableBody`).innerHTML=rows.map(r=>{const p=SS_PROFILE[r.ss],d=fmtNum(r.total-(baseMap[r.ss]||0));return `<tr><td><strong>${fmtSs(r.ss)}</strong></td><td>${p.group}</td><td>${p.yinYang}</td><td>${fmtNum(r.gan)}</td><td>${fmtNum(r.zhiMain)}</td><td>${fmtNum(r.cg)}</td><td>${fmtNum(r.bonus)}</td><td><strong>${fmtNum(r.total)}</strong></td><td>${d>0?'+'+d:d}</td></tr>`;}).join('');document.getElementById(`${scope}SsNotes`).textContent=notes.length?`${currentLang==='en'?'Bonus':'合化折算'}：${notes.join('；')}`:(currentLang==='en'?'No bonus in scope.':'当前范围无合化折算加分。');}
+    function renderWxInfoCards(scope,rows,baseMap){
+      const grid=document.getElementById(`${scope}WxInfoGrid`);if(!grid)return;
+      const avg=rows.reduce((a,r)=>a+r.total,0)/Math.max(rows.length,1),rm=computeWxRoles(dayGan,rows);
+      const isEn=currentLang==='en';
+      const fallbackRole={key:'xian',label:isEn?'Neutral':'闲神'};
+      grid.innerHTML=rows.map(r=>{
+        const p=WX_PROFILE[r.wx],ep=p.en||p,lvl=getEnergyLevel(r.total,avg),role=rm[r.wx]||fallbackRole,delta=fmtNum(r.total-(baseMap[r.wx]||0));
+        const numbers=isEn?ep.numbers:p.numbers;
+        const zang=isEn?ep.zang:p.zang;
+        const biaoli=isEn?ep.biaoli:p.biaoli;
+        const industry=isEn?ep.industry:p.industry;
+        const strongTxt=isEn?ep.strong:p.strong;
+        const balancedTxt=isEn?ep.balanced:p.balanced;
+        const weakTxt=isEn?ep.weak:p.weak;
+        return `<div class="wx-info-card wx-${r.wx}"><div class="wx-info-head"><div class="wx-info-name el-${r.wx}">${fmtWx(r.wx)}</div><div class="wx-badge-group"><span class="wx-role-badge role-${role.key}">${role.label}</span><span class="wx-badge ${lvl.key}">${lvl.label}</span></div></div><div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${delta>0?'+'+delta:delta}</div><div class="wx-meta-kv"><div><span>${isEn?'No.':'号码'}：</span>${numbers}</div><div><span>${isEn?'Organ':'五脏'}：</span>${zang}（${biaoli}）</div><div><span>${isEn?'Sector':'行业'}：</span>${industry}</div></div><div class="wx-adv-list"><div class="wx-adv-item ${lvl.key==='strong'?'active':''}">${strongTxt}</div><div class="wx-adv-item ${lvl.key==='balanced'?'active':''}">${balancedTxt}</div><div class="wx-adv-item ${lvl.key==='weak'?'active':''}">${weakTxt}</div></div></div>`;
+      }).join('');
+    }
+    function renderWxSection(scope){
+      const st=wxSectionState[scope],baseRes=computeWxBreakdown(currentPillars),baseMap={};baseRes.rows.forEach(r=>baseMap[r.wx]=r.total);
+      const pillars=buildPillarsByLevels(SCOPE_META[scope].levels),{chart1,chart2,chart3,rows,notes}=computeWxBreakdown(pillars);
+      document.getElementById(`${scope}WxChart1`).style.display=st.c1?'none':'flex';
+      document.getElementById(`${scope}WxChart2`).style.display=st.c2?'none':'flex';
+      document.getElementById(`${scope}WxChart3`).style.display=st.c3?'none':'flex';
+      document.getElementById(`${scope}WxInfoWrap`).style.display=st.info?'none':'block';
+      document.getElementById(`${scope}WxTableWrap`).style.display=st.tbl?'none':'block';
+      renderBarRows(`${scope}WxChart1`,chart1,Math.max(...WX_ORDER.map(w=>chart1[w]),1),WX_ORDER,false);
+      renderBarRows(`${scope}WxChart2`,chart2,Math.max(...WX_ORDER.map(w=>chart2[w]),1),WX_ORDER,false);
+      renderBarRows(`${scope}WxChart3`,chart3,Math.max(...WX_ORDER.map(w=>chart3[w]),1),WX_ORDER,false);
+      renderWxInfoCards(scope,rows,baseMap);
+      document.getElementById(`${scope}WxTableBody`).innerHTML=rows.map(r=>{const d=fmtNum(r.total-(baseMap[r.wx]||0));return `<tr><td><strong class="el-${r.wx}">${fmtWx(r.wx)}</strong></td><td>${fmtNum(r.gan)}</td><td>${fmtNum(r.ganHeHua)}</td><td>${fmtNum(r.zhi)}</td><td>${fmtNum(r.canggan)}</td><td><strong>${fmtNum(r.total)}</strong></td><td>${d>0?'+'+d:d}</td></tr>`;}).join('');
+      const formattedNotes=notes.map(fmtWxNoteItem);
+      document.getElementById(`${scope}WxNotes`).textContent=formattedNotes.length?`${currentLang==='en'?'Combines':'合化明细'}：${formattedNotes.join('；')}`:(currentLang==='en'?'No combine bonus in scope.':'当前范围未命中合化加分。');
+    }
+    function renderSsSection(scope){
+      const st=ssSectionState[scope],baseRes=computeSsBreakdown(currentPillars),baseMap={};baseRes.rows.forEach(r=>baseMap[r.ss]=r.total);
+      const pillars=buildPillarsByLevels(SCOPE_META[scope].levels),{chart1,chart2,chart3,rows,notes}=computeSsBreakdown(pillars);
+      document.getElementById(`${scope}SsChart1`).style.display=st.c1?'none':'flex';
+      document.getElementById(`${scope}SsChart2`).style.display=st.c2?'none':'flex';
+      document.getElementById(`${scope}SsChart3`).style.display=st.c3?'none':'flex';
+      document.getElementById(`${scope}SsInfoGrid`).style.display=st.info?'none':'grid';
+      document.getElementById(`${scope}SsTableWrap`).style.display=st.tbl?'none':'block';
+      renderBarRows(`${scope}SsChart1`,chart1,Math.max(...SS_ORDER.map(s=>chart1[s]),1),SS_ORDER,true);
+      renderBarRows(`${scope}SsChart2`,chart2,Math.max(...SS_ORDER.map(s=>chart2[s]),1),SS_ORDER,true);
+      renderBarRows(`${scope}SsChart3`,chart3,Math.max(...SS_ORDER.map(s=>chart3[s]),1),SS_ORDER,true);
+      const avg=rows.reduce((a,r)=>a+r.total,0)/Math.max(rows.length,1),isEn=currentLang==='en';
+      document.getElementById(`${scope}SsInfoGrid`).innerHTML=rows.map(r=>{
+        const p=SS_PROFILE[r.ss],ep=p.en||p,d=fmtNum(r.total-(baseMap[r.ss]||0));
+        const lvlTxt=r.total>=avg*1.4?(isEn?'Strong':'偏旺'):(r.total<=0.3?(isEn?'Weak':'偏弱'):(isEn?'Mid':'适中'));
+        const liuqin=isEn?ep.liuqin:p.liuqin;
+        const combo=isEn?ep.combo:p.combo;
+        const tip=isEn?ep.tip:p.tip;
+        return `<div class="ss-card"><div class="ss-card-head"><div class="ss-card-name">${fmtSs(r.ss)}</div><span class="ss-role-tag">${lvlTxt}</span></div><div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${d>0?'+'+d:d}<span class="ss-src-tag">[${fmtSrcTag(r.srcTag)}]</span></div><div class="ss-meta-kv"><div><span>${isEn?'Kin':'六亲'}：</span>${liuqin}</div><div><span>${isEn?'Combo':'组合'}：</span>${combo}</div></div><div class="ss-tip">${tip}</div></div>`;
+      }).join('');
+      document.getElementById(`${scope}SsTableBody`).innerHTML=rows.map(r=>{
+        const p=SS_PROFILE[r.ss],ep=p.en||p,d=fmtNum(r.total-(baseMap[r.ss]||0));
+        const grp=isEn?ep.group:p.group;
+        const yy=isEn?ep.yinYang:p.yinYang;
+        return `<tr><td><strong>${fmtSs(r.ss)}</strong></td><td>${grp}</td><td>${yy}</td><td>${fmtNum(r.gan)}</td><td>${fmtNum(r.zhiMain)}</td><td>${fmtNum(r.cg)}</td><td>${fmtNum(r.bonus)}</td><td><strong>${fmtNum(r.total)}</strong></td><td>${d>0?'+'+d:d}</td></tr>`;
+      }).join('');
+      document.getElementById(`${scope}SsNotes`).textContent=notes.length?`${isEn?'Bonus':'合化折算'}：${notes.join('；')}`:(isEn?'No bonus in scope.':'当前范围无合化折算加分。');
+    }
     function renderAllWxSections(){['yj','dy','ln','lm','lr','ls'].forEach(renderWxSection);}
     function renderAllSsSections(){['yj','dy','ln','lm','lr','ls'].forEach(renderSsSection);}
 
