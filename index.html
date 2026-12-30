@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>八字排盘工具（40维度加权分层 + 中英文切换）</title>
+  <title>八字人生运势分析系统｜40项人生维度</title>
   <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.js"></script>
   <style>
     :root {
@@ -317,7 +317,7 @@
     const EN_GAN = { '甲':'Jia','乙':'Yi','丙':'Bing','丁':'Ding','戊':'Wu','己':'Ji','庚':'Geng','辛':'Xin','壬':'Ren','癸':'Gui' };
     const EN_ZHI = { '子':'Zi','丑':'Chou','寅':'Yin','卯':'Mao','辰':'Chen','巳':'Si','午':'Wu','未':'Wei','申':'Shen','酉':'You','戌':'Xu','亥':'Hai' };
     const EN_WX  = { '木':'Wood','火':'Fire','土':'Earth','金':'Metal','水':'Water' };
-    const EN_SS  = { '比肩':'Friend','劫财':'Rob Wealth','食神':'Eating God','伤官':'Hurting Officer','偏财':'Indirect Wealth','正财':'Direct Wealth','七杀':'7 Killings','正官':'Direct Officer','偏印':'Indirect Resource','正印':'Direct Resource','日主':'Day Master' };
+    const EN_SS  = { '比肩':'Peer','劫财':'Rob Wealth','食神':'Eating God','伤官':'Hurting Officer','偏财':'Indirect Wealth','正财':'Direct Wealth','七杀':'Seven Seven Killings','正官':'Direct Officer','偏印':'Indirect Resource','正印':'Direct Resource','日主':'Day Master' };
     const EN_SHICHEN = ['Zi (Rat)','Chou (Ox)','Yin (Tiger)','Mao (Rabbit)','Chen (Dragon)','Si (Snake)','Wu (Horse)','Wei (Goat)','Shen (Monkey)','You (Rooster)','Xu (Dog)','Hai (Pig)'];
     const EN_TERMS = {
       '立春':'Start of Spring','雨水':'Rain Water','惊蛰':'Awakening of Insects','春分':'Spring Equinox','清明':'Pure Brightness','谷雨':'Grain Rain',
@@ -346,27 +346,27 @@
       '食神生财': { name:'Food Generates Wealth', cond:'Eating God + Wealth', plain:'Steady monetization via craft and reputation.' },
       '伤官生财': { name:'Output Generates Wealth', cond:'Hurting Officer + Wealth', plain:'Gains via creativity and expression.' },
       '官印相生': { name:'Officer-Resource Flow', cond:'Direct Officer + Resource', plain:'Rules, platforms, and patrons reinforce each other.' },
-      '杀印相生': { name:'7K-Resource Flow', cond:'7 Killings + Resource', plain:'Pressure converts into execution capacity.' },
-      '食神制杀': { name:'Food Controls 7K', cond:'Eating God + 7 Killings', plain:'Skill and composure tame high pressure.' },
+      '杀印相生': { name:'Seven Seven Killings–Resource Flow', cond:'Seven Seven Killings + Resource', plain:'Pressure converts into execution capacity.' },
+      '食神制杀': { name:'Eating God Controls Seven Seven Killings', cond:'Eating God + Seven Seven Killings', plain:'Skill and composure tame high pressure.' },
       '伤官配印': { name:'Output Paired w/ Resource', cond:'Hurting Officer + Resource', plain:'Sharpness balanced by boundaries.' },
-      '财官相生': { name:'Wealth-Officer Flow', cond:'Wealth + Officer/7K', plain:'Resources convert into status or role.' },
+      '财官相生': { name:'Wealth-Officer Flow', cond:'Wealth + Officer/Seven Seven Killings', plain:'Resources convert into status or role.' },
       '比劫生食伤': { name:'Peers Feed Output', cond:'Peer/Rob + Output', plain:'Peers stimulate creation and action.' },
-      '阳刃驾杀': { name:'Blade Mounts 7K', cond:'Yang Blade + 7 Killings', plain:'Capable of commanding high-stakes scenes.' },
+      '阳刃驾杀': { name:'Blade Mounts Seven Seven Killings', cond:'Yang Blade + Seven Seven Killings', plain:'Capable of commanding high-stakes scenes.' },
       '财官印三奇': { name:'Wealth-Officer-Resource', cond:'Wealth, Officer & Resource present', plain:'Balanced structural triad.' },
       '食伤吐秀': { name:'Output Shines', cond:'Strong DM + Output >= 1.5', plain:'Talent stands out visibly.' },
-      '财星制枭': { name:'Wealth Checks Owl', cond:'Wealth + Indirect Resource', plain:'Practical stakes curb over-suspicion.' },
-      '枭神夺食': { name:'Owl Eats Food', cond:'Indirect Resource + Eating God', plain:'Confidence dip or blocked output.' },
+      '财星制枭': { name:'Wealth Checks Indirect Resource', cond:'Wealth + Indirect Resource', plain:'Practical stakes curb over-suspicion.' },
+      '枭神夺食': { name:'Indirect Resource suppresses Eating God', cond:'Indirect Resource + Eating God', plain:'Confidence dip or blocked output.' },
       '伤官见官': { name:'Hurting Officer vs Officer', cond:'Hurting Officer + Direct Officer', plain:'Friction with rules; dispute risk.' },
       '比劫夺财': { name:'Rob Wealth Drain', cond:'Peer/Rob >= 1.5 + Wealth', plain:'Shared losses or diluted opportunities.' },
       '贪财坏印': { name:'Wealth Breaks Resource', cond:'Wealth >= 1.5 + Resource', plain:'Chasing gain harms backing or reputation.' },
-      '官杀混杂': { name:'Mixed Officer & 7K', cond:'Direct Officer + 7 Killings', plain:'Conflicting authority or direction.' },
+      '官杀混杂': { name:'Mixed Officer & Seven Seven Killings', cond:'Direct Officer + Seven Seven Killings', plain:'Conflicting authority or direction.' },
       '财多身弱': { name:'Heavy Wealth, Weak DM', cond:'Weak DM + Wealth >= 2', plain:'Opportunities exceed carrying capacity.' },
-      '七杀攻身': { name:'7K Attacks DM', cond:'Weak DM + 7 Killings >= 1', plain:'Acute external pressure.' },
+      '七杀攻身': { name:'Seven Seven Killings Pressures Day Master', cond:'Weak DM + Seven Seven Killings >= 1', plain:'Acute external pressure.' },
       '比劫争官': { name:'Peers Contest Officer', cond:'Peer/Rob >= 1.5 + Officer', plain:'Fierce competition for promotion/roles.' },
-      '伤官伤尽': { name:'Output Exhausts Officer', cond:'Hurting Officer, no Officer/7K', plain:'Suited to specialized independent tracks.' },
+      '伤官伤尽': { name:'Hurting Officer Exhausts Officer', cond:'Hurting Officer, no Officer/Seven Seven Killings', plain:'Suited to specialized independent tracks.' },
       '印多为病': { name:'Excess Resource', cond:'Resource >= 2.5', plain:'Over-reliance or procrastination.' },
-      '杀重身轻': { name:'Heavy 7K, Light DM', cond:'Weak DM + 7 Killings >= 1.5', plain:'Sustained strain; needs grounding.' },
-      '财杀两旺': { name:'Wealth & 7K Both Strong', cond:'Wealth >= 1.5 + 7K >= 1.5', plain:'Wide swings in stakes and pressure.' }
+      '杀重身轻': { name:'Heavy Seven Seven Killings, Weak Day Master', cond:'Weak DM + Seven Seven Killings >= 1.5', plain:'Sustained strain; needs grounding.' },
+      '财杀两旺': { name:'Wealth & Seven Seven Killings Both Strong', cond:'Wealth >= 1.5 + Seven Seven Killings >= 1.5', plain:'Wide swings in stakes and pressure.' }
     };
 
     const EN_DETAIL_PHRASES = {
@@ -454,23 +454,23 @@
         pillarTitles: { '年柱':'年柱','月柱':'月柱','日柱':'日柱','时柱':'时柱' }
       },
       en: {
-        title: 'BaZi Chart & Trend Analyzer', year: 'Year', month: 'Month', day: 'Day', hour: 'Hour', minute: 'Min', gender: 'Gender',
+        title: 'BaZi Life & Fortune Analyzer', year: 'Year', month: 'Month', day: 'Day', hour: 'Hour', minute: 'Min', gender: 'Gender',
         male: 'Male', female: 'Female', calc: 'Calculate', maleShort: 'Male', femaleShort: 'Female',
         lunarLbl: 'Lunar', dayMasterLbl: 'Day Master', genderLbl: 'Gender',
-        tabs: { yuanju:'Natal Chart', dayun:'Luck Pillars', liunian:'Annual', liuyue:'Monthly (24 Terms)', liuri:'Daily', liushi:'Hourly', glossary:'Glossary' },
+        tabs: { yuanju:'Natal Chart', dayun:'10-Year Luck', liunian:'Annual Fortune', liuyue:'Monthly Fortune (24 Solar Terms)', liuri:'Daily Fortune', liushi:'Hourly Fortune', glossary:'BaZi Glossary' },
         open: 'Open', fold: 'Fold', openFormula: 'Show Formula', foldFormula: 'Hide Formula',
-        dyTitle: 'Luck Pillars (Da Yun)', dyToLn: 'Annual →', lnTitle: 'Annual Pillars (Liu Nian)', lnToLm: '24 Terms →',
-        lmTitle: 'Monthly Pillars · 24 Solar Terms', lmToLr: 'Daily →', lrPrefix: 'Daily Pillars · ', lrBack: '← Solar Terms',
-        lsTitle: 'Hourly Pillars (Liu Shi)', glossaryTitle: 'Glossary',
-        gJieqi: '24 Solar Terms', gHechong: 'Combines & Clashes', gShishen: 'Ten Gods & Start Age',
+        dyTitle: '10-Year Luck Pillars (Da Yun)', dyToLn: 'Annual →', lnTitle: 'Annual Fortune (Liu Nian)', lnToLm: '24 Terms →',
+        lmTitle: 'Monthly Fortune · 24 Solar Terms', lmToLr: 'Daily →', lrPrefix: 'Daily Fortune · ', lrBack: '← Solar Terms',
+        lsTitle: 'Hourly Fortune (Liu Shi)', glossaryTitle: 'BaZi Terminology Guide',
+        gJieqi: '24 Solar Terms', gHechong: 'Combinations, Clashes & Penalties', gShishen: 'Ten Gods & Luck Start Age',
         gText: {
-          jieqi: '24 solar terms consist of 12 Jie and 12 Qi; monthly bar charts align to the 12 Jie.',
-          hechong: 'Stem combinations/clashes and branch harmonies, clashes, harms, and punishments.',
-          shishen: 'Ten Gods are derived from Day Stem against each pillar stem and hidden stems.'
+          jieqi: 'The 24 Solar Terms comprise 12 Jie (month markers) and 12 Qi (mid-month markers). Monthly chart calculations align with the 12 Jie.',
+          hechong: 'This section identifies Heavenly Stem combinations and clashes, plus Earthly Branch combinations, clashes, harms, breaks, and punishments.',
+          shishen: 'The Ten Gods are determined by comparing the Day Master with the Heavenly Stems and hidden stems in each pillar.'
         },
-        clashDay: 'Clash Day', steady: 'Steady',
+        clashDay: 'Day Branch Clash', steady: 'Steady',
         legend: ['Normal','Selected','Favorable','Alert/Neg'],
-        weightedNote: 'Unbounded weighted sum',
+        weightedNote: 'Weighted total (not capped to a 0–100 scale)',
         scopeCount: { yj:'4P', dy:'5P', ln:'6P', lm:'7P', lr:'8P', ls:'9P' },
         scopeTitles: {
           yj:'Natal Combines & Clashes · Matrix', dy:'Luck Pillar Combines & Clashes · Matrix',
@@ -503,103 +503,206 @@
     const LAYER_WEIGHTS = { '原局': 0.35, '大运': 0.6, '流年': 0.8, '流月': 1.0, '流日': 1.2, '流时': 1.5 };
 
     const WEALTH_DIMS = [
-      { key: 'fixedAsset',     zh: '固定资产', en: 'Fixed Assets' },
-      { key: 'liquidCash',     zh: '流动资金', en: 'Liquid Cash' },
-      { key: 'lottery',        zh: '彩票运', en: 'Lottery Luck' },
-      { key: 'lossIndex',      zh: '破财指数', en: 'Loss Index' },
-      { key: 'sideHustle',     zh: '副业运', en: 'Side Hustle' },
-      { key: 'salaryRaise',    zh: '职场加薪', en: 'Salary Raise' },
-      { key: 'debtLoad',       zh: '杠杆承受力', en: 'Leverage Capacity' },
-      { key: 'benefactor',     zh: '贵人带财运', en: 'Benefactor Wealth' },
-      { key: 'careerPromote',  zh: '职场晋升运', en: 'Promotion Luck' },
-      { key: 'startup',        zh: '创业开拓运', en: 'Startup Venture' },
-      { key: 'ipMonetize',     zh: '专业/IP变现运', en: 'IP Monetization' },
-      { key: 'jobChange',      zh: '跳槽变动运', en: 'Job Move' },
-      { key: 'workplaceRel',   zh: '职场人际运', en: 'Workplace Harmony' },
-      { key: 'competeBreak',   zh: '竞争突围指数', en: 'Competitive Edge' },
-      { key: 'burnout',        zh: '事业倦怠预警', en: 'Burnout Alert' },
-      { key: 'trueLove',       zh: '正缘结婚运', en: 'Marriage Match' },
-      { key: 'romanceAttract', zh: '异性缘指数', en: 'Romance Appeal' },
-      { key: 'marriageStab',   zh: '婚姻稳定度', en: 'Marriage Stability' },
-      { key: 'badRomance',     zh: '烂桃花预警指数', en: 'Toxic Romance Alert' },
-      { key: 'loveFriction',   zh: '感情摩擦指数', en: 'Relationship Friction' },
-      { key: 'partnerBoost',   zh: '伴侣助力运', en: 'Partner Support' },
-      { key: 'fertility',      zh: '备孕添丁运', en: 'Fertility Luck' },
-      { key: 'parentChild',    zh: '亲子亲密度', en: 'Parent-Child Bond' },
-      { key: 'childTalent',    zh: '子女成才运', en: 'Child Talent' },
-      { key: 'childSafety',    zh: '子女平安指数', en: 'Child Safety' },
-      { key: 'childLeave',     zh: '子女离家变动分', en: 'Child Departure' },
-      { key: 'examPass',       zh: '大考通关运', en: 'Exam Success' },
-      { key: 'researchTech',   zh: '科研/技术深造运', en: 'R&D / Tech Depth' },
-      { key: 'artSport',       zh: '艺体特长运', en: 'Arts & Sports' },
-      { key: 'studyAbroad',    zh: '留学/异地求学运', en: 'Study Abroad' },
-      { key: 'studyFriction',  zh: '学习内耗/失误预警', en: 'Study Error Alert' },
-      { key: 'bodyHealth',     zh: '整体体质运', en: 'Vitality & Health' },
-      { key: 'traumaWarn',     zh: '外伤/手术预警', en: 'Trauma / Surgery Alert' },
-      { key: 'stomachWarn',    zh: '肠胃代谢预警', en: 'Digestive Alert' },
+      { key: 'fixedAsset', zh: '固定资产运', en: 'Asset Growth Index' },
+      { key: 'liquidCash', zh: '流动财运', en: 'Cash Flow Index' },
+      { key: 'lottery', zh: '彩票中奖运', en: 'Lottery Luck Index' },
+      { key: 'lossIndex', zh: '破财风险指数', en: 'Financial Loss Index' },
+      { key: 'sideHustle', zh: '副业财运', en: 'Side Income Index' },
+      { key: 'salaryRaise', zh: '职场加薪运', en: 'Salary Growth Index' },
+      { key: 'debtLoad', zh: '财务杠杆承受力', en: 'Leverage Capacity Index' },
+      { key: 'benefactor', zh: '贵人带财运', en: 'Wealth Through Benefactors Index' },
+      { key: 'careerPromote', zh: '职场晋升运', en: 'Career Advancement Index' },
+      { key: 'startup', zh: '创业开拓运', en: 'Entrepreneurship Index' },
+      { key: 'ipMonetize', zh: '专业知识变现运', en: 'Knowledge Monetization Index' },
+      { key: 'jobChange', zh: '跳槽转职运', en: 'Career Transition Index' },
+      { key: 'workplaceRel', zh: '职场人际运', en: 'Workplace Harmony Index' },
+      { key: 'competeBreak', zh: '竞争突围指数', en: 'Competitive Edge Index' },
+      { key: 'burnout', zh: '事业倦怠预警', en: 'Career Burnout Alert' },
+      { key: 'trueLove', zh: '正缘婚姻运', en: 'Marriage Prospects Index' },
+      { key: 'romanceAttract', zh: '异性缘魅力指数', en: 'Romantic Appeal Index' },
+      { key: 'marriageStab', zh: '婚姻稳定指数', en: 'Marital Stability Index' },
+      { key: 'badRomance', zh: '烂桃花预警', en: 'Toxic Romance Alert' },
+      { key: 'loveFriction', zh: '感情摩擦指数', en: 'Relationship Friction Index' },
+      { key: 'partnerBoost', zh: '伴侣助力运', en: 'Partner Support Index' },
+      { key: 'fertility', zh: '添丁生育运', en: 'Fertility Prospects Index' },
+      { key: 'parentChild', zh: '亲子亲密指数', en: 'Parent-Child Bond Index' },
+      { key: 'childTalent', zh: '子女成长发展运', en: 'Children’s Development Index' },
+      { key: 'childSafety', zh: '子女安康指数', en: 'Children’s Wellbeing Index' },
+      { key: 'childLeave', zh: '子女离家变动运', en: 'Children’s Independence Index' },
+      { key: 'examPass', zh: '大考应试运', en: 'Exam Success Index' },
+      { key: 'researchTech', zh: '科研技术深造运', en: 'Research & Technical Advancement Index' },
+      { key: 'artSport', zh: '艺体特长发展运', en: 'Arts & Sports Talent Index' },
+      { key: 'studyAbroad', zh: '留学异地求学运', en: 'Overseas Study Prospects Index' },
+      { key: 'studyFriction', zh: '学业内耗与失误预警', en: 'Academic Strain Alert' },
+      { key: 'bodyHealth', zh: '整体健康体质指数', en: 'Vitality & Health Index' },
+      { key: 'traumaWarn', zh: '外伤与手术风险预警', en: 'Injury & Surgery Alert' },
+      { key: 'stomachWarn', zh: '肠胃与代谢预警', en: 'Digestive & Metabolic Alert' },
       { key: 'mentalFriction', zh: '心理内耗预警', en: 'Mental Strain Alert' },
-      { key: 'blessingEnjoy',  zh: '清福享受运', en: 'Leisure & Comfort' },
-      { key: 'nobleBackup',    zh: '贵人兜底运', en: 'Patron Backstop' },
-      { key: 'reputation',     zh: '人缘口碑运', en: 'Reputation' },
-      { key: 'spiritRich',     zh: '精神富足度', en: 'Inner Fulfillment' },
-      { key: 'lateFortune',    zh: '根基与晚景福报', en: 'Foundation & Later Life' }
+      { key: 'blessingEnjoy', zh: '清福享受运', en: 'Comfort & Enjoyment Index' },
+      { key: 'nobleBackup', zh: '贵人扶持运', en: 'Benefactor Support Index' },
+      { key: 'reputation', zh: '人缘口碑指数', en: 'Social Reputation Index' },
+      { key: 'spiritRich', zh: '精神富足指数', en: 'Inner Fulfillment Index' },
+      { key: 'lateFortune', zh: '根基与晚年福报', en: 'Foundation & Later-Life Fortune Index' }
     ];
 
     const REVERSE_DIMS = new Set(['lossIndex', 'burnout', 'badRomance', 'loveFriction', 'studyFriction', 'traumaWarn', 'stomachWarn', 'mentalFriction']);
 
     const WEALTH_FORMULA_TEXTS = {
-      fixedAsset: { zh: '固定资产 = 正财 + 正印 + 身强承载 + 财库合/冲开 - 劫财夺财 - 偏财过旺无正财。', en: 'Fixed Assets = Direct Wealth + Direct Resource + Strength + Treasury Combine/Clash - Rob Wealth - Excess Indirect Wealth.' },
-      liquidCash: { zh: '流动资金 = 偏财 + 食伤生财 + 承载力 + 驿马动财 - 比劫夺财 - 财多身弱。', en: 'Liquid Cash = Indirect Wealth + Output-to-Wealth + Capacity + Travel Star - Peer Drain - Weak Self w/ Heavy Wealth.' },
-      lottery: { zh: '彩票运 = 偏财有根 + 财库逢冲 + 食伤生偏财 + 贵人/禄神 - 劫财夺财 - 财多身弱。', en: 'Lottery Luck = Rooted Indirect Wealth + Treasury Clash + Output Wealth + Noble/Lu - Rob Wealth.' },
-      lossIndex: { zh: '破财指数 = 劫财耗损 + 比劫夺财 + 财多身弱 + 财库冲忌 - 食伤通关 - 正印护身。', en: 'Loss Index = Rob Wealth + Peer Drain + Weak Self + Treasury Clash - Output Relief - Resource Shield.' },
-      sideHustle: { zh: '副业运 = 食伤变现 + 偏财外快 + 合财 - 正官过旺 - 偏印夺食。', en: 'Side Hustle = Output Monetization + Indirect Wealth + Combines - Overbearing Officer - Owl Eats Food.' },
-      salaryRaise: { zh: '职场加薪 = 正财 + 正官 + 官印相生 + 食神生财 - 伤官见官 - 比劫争官。', en: 'Salary Raise = Direct Wealth + Direct Officer + Officer-Resource + Food-to-Wealth - Hurting Officer vs Officer.' },
-      debtLoad: { zh: '杠杆承受力 = 抗压底气 + 杀印相生 + 食神制杀 - 七杀攻身 - 财多身弱。', en: 'Leverage Capacity = Resilience + Killings-Resource + Food Controls Killings - Unchecked Killings.' },
-      benefactor: { zh: '贵人带财运 = 天干五合 + 三合/六合 + 贵人同财 - 冲克日支 - 刑冲害破。', en: 'Benefactor Wealth = Stem Combines + Branch Harmonies + Noble Wealth - Day Clash/Harms.' },
-      careerPromote: { zh: '职场晋升运 = 正官 + 官印相生 + 财生官 - 伤官见官 - 比劫争官。', en: 'Promotion Luck = Direct Officer + Officer-Resource + Wealth-to-Officer - Hurting Officer vs Officer.' },
-      startup: { zh: '创业开拓运 = 七杀 + 食神制杀/杀印相生 + 身强 + 偏财 - 七杀攻身 - 身弱财杀。', en: 'Startup Venture = 7 Killings + Controls/Resource + Strength + Indirect Wealth - Overload.' },
-      ipMonetize: { zh: '专业/IP变现运 = 食伤泄秀 + 食伤生财 + 食伤配印 - 偏印夺食。', en: 'IP Monetization = Output Expression + Output-to-Wealth + Output w/ Resource - Owl Eats Food.' },
-      jobChange: { zh: '跳槽变动运 = 伤官 + 驿马星 + 月/日逢冲 - 印官过重无冲。', en: 'Job Move = Hurting Officer + Horse Star + Month/Day Clash - Static Resource/Officer.' },
-      workplaceRel: { zh: '职场人际运 = 正印 + 食神 + 喜用比肩 - 劫财 - 伤官见官。', en: 'Workplace Harmony = Direct Resource + Eating God + Favorable Peer - Rob Wealth.' },
-      competeBreak: { zh: '竞争突围指数 = 食神制杀 + 阳刃/比肩 + 印星化杀 - 七杀无制 - 劫财克财。', en: 'Competitive Edge = Food Controls Killings + Blade/Peer + Resource Resolves Killings - Drain.' },
-      burnout: { zh: '事业倦怠指数 = 偏印过旺/枭神夺食 + 官杀混杂 + 身弱官杀重 - 食伤生财。', en: 'Burnout Alert = Excess Owl + Mixed Officer/Killings + Weak Self under Pressure - Output Relief.' },
-      trueLove: { zh: '男命·正缘运 = 正财 + 日支六合/三合 + 红鸾/天喜 + 身强 - 比劫夺财；女命·正缘运 = 正官 + 财生官 + 合局 + 红鸾/天喜 - 伤官见官。', en: 'Male: Direct Wealth + Day Harmony + Red Phoenix/Joy - Rob Wealth. Female: Direct Officer + Wealth-to-Officer + Harmony - Hurting Officer.' },
-      romanceAttract: { zh: '男命·浪漫桃花 = 偏财 + 食伤 + 四桃花；女命·浪漫桃花 = 七杀 + 食伤 + 四桃花。', en: 'Male: Indirect Wealth + Output + Peach Blossoms. Female: 7 Killings + Output + Peach Blossoms.' },
-      marriageStab: { zh: '婚姻稳定度 = 日支坐喜用 + 鸳鸯合 + 五行流通 - 日支冲刑 - 克配偶星。', en: 'Marriage Stability = Favorable Day Branch + Mandarin Duck Combine + Flow - Day Clash/Penalty.' },
-      badRomance: { zh: '烂桃花预警 = 正偏财混杂(男)/官杀混杂(女) + 桃花坐杀/劫/枭 + 财多身弱/杀无制。', en: 'Toxic Romance Alert = Mixed Wealth/Officer + Tainted Peach Blossoms + Imbalance.' },
-      loveFriction: { zh: '感情摩擦 = 比劫夺财(男)/伤官见官(女) + 偏印过旺 + 刑害 - 食神通关。', en: 'Relationship Friction = Rob Wealth/Hurting Officer + Owl Strain + Harms - Food Relief.' },
-      partnerBoost: { zh: '伴侣助力运 = 日支第一喜用 + 配偶星生助 + 合局成化 - 日支受冲克。', en: 'Partner Support = Favorable Day Branch + Spouse Support + Harmony - Day Clash.' },
-      fertility: { zh: '备孕添丁运 = [女:食伤 / 男:官杀+财生] + 时柱合 + 红鸾/天喜 + 旺地 - 夺食 - 时冲。', en: 'Fertility Luck = [F:Output / M:Officer+Wealth] + Hour Combine + Joy Stars - Owl/Hour Clash.' },
-      parentChild: { zh: '亲子亲密度 = 食神 + 流通 + 时柱喜用 - 偏印说教 - 伤官见官。', en: 'Parent-Child Bond = Eating God + Flow + Favorable Hour - Owl Lecturing - Friction.' },
-      childTalent: { zh: '子女成才运 = 时柱喜用 + [女:配印/生财 / 男:制杀/杀印] + 文昌/贵人 - 时冲。', en: 'Child Talent = Favorable Hour + [F:Resource/Wealth / M:Control/Resource] + Wenchang/Noble.' },
-      childSafety: { zh: '子女平安指数 = 食神 + 印/比护卫 - 七杀冲克 - 枭神夺食 - 时冲。', en: 'Child Safety = Eating God + Resource/Peer Shield - Unchecked Killings/Owl.' },
-      childLeave: { zh: '子女离家变动分 = 时支冲 + 驿马 + 伤官 - 时日合局。', en: 'Child Departure = Hour Clash + Horse Star + Hurting Officer - Hour-Day Combine.' },
-      examPass: { zh: '大考通关运 = 正印 + 官印相生 + 食伤配印 - 贪财坏印 - 比劫争官。', en: 'Exam Success = Direct Resource + Officer-Resource + Output-Resource - Wealth Breaks Resource.' },
-      researchTech: { zh: '科研/技术深造运 = 偏印 + 杀印相生 + 伤官 - 偏印夺食无制。', en: 'R&D / Tech Depth = Indirect Resource + Killings-Resource + Hurting Officer - Unchecked Owl.' },
-      artSport: { zh: '艺体特长运 = 食神 + 伤官 + 阳刃/比肩 - 正印过重。', en: 'Arts & Sports = Eating God + Hurting Officer + Blade/Peer - Rigid Resource.' },
-      studyAbroad: { zh: '留学/异地求学运 = 印星 + 驿马 + 伤官/偏财 + 年月冲。', en: 'Study Abroad = Resource + Horse Star + Output/Indirect Wealth + Year/Month Clash.' },
-      studyFriction: { zh: '学习内耗/失误预警 = 贪财坏印 + 枭神夺食 + 伤官见官 - 正印护身。', en: 'Study Error Alert = Wealth Breaks Resource + Owl Eats Food + Hurting Officer.' },
-      bodyHealth: { zh: '整体体质运 = 五行中和 + 正印 + 食神 + 根气 - 七杀攻身 - 财多身弱。', en: 'Vitality & Health = Balance + Direct Resource + Eating God + Root - Overload.' },
-      traumaWarn: { zh: '外伤/手术预警 = 七杀无制 + 阳刃逢冲 + 三刑 + 伤官见官 - 制杀/化杀。', en: 'Trauma / Surgery Alert = Unchecked Killings + Blade Clash + Triple Penalty.' },
-      stomachWarn: { zh: '肠胃代谢预警 = 枭神夺食 + 食神过旺 + 木土交战 - 火土相生。', en: 'Digestive Alert = Owl Eats Food + Excess Food + Wood-Earth Clash.' },
-      mentalFriction: { zh: '心理内耗预警 = 偏印过旺 + 子午冲 + 自刑 - 食神泄秀 - 正印护身。', en: 'Mental Strain Alert = Excess Owl + Zi-Wu Clash + Self-Penalty.' },
-      blessingEnjoy: { zh: '清福享受运 = 食神 + 正印 + 食神生财 - 杀攻身 - 夺食。', en: 'Leisure & Comfort = Eating God + Direct Resource + Output Wealth.' },
-      nobleBackup: { zh: '贵人兜底运 = 印星 + 天乙贵人 + 五行通关 - 日支冲克。', en: 'Patron Backstop = Resource + Noble Star + Flow Relief.' },
-      reputation: { zh: '人缘口碑运 = 食神 + 合局 + 偏财 - 伤官见官 - 劫财。', en: 'Reputation = Eating God + Combines + Indirect Wealth - Friction.' },
-      spiritRich: { zh: '精神富足度 = 正印 + 食神泄秀 + 中和 - 偏印过旺 - 自刑。', en: 'Inner Fulfillment = Direct Resource + Expression + Balance.' },
-      lateFortune: { zh: '根基与晚景福报 = 年柱根基 + 时柱晚景 + 顺生流通 - 时柱冲克。', en: 'Foundation & Later Life = Year Root + Hour Later Life + Flow.' }
+      fixedAsset: { zh: '固定资产运 = 正财 + 正印 + 日主承载力 + 财库逢合/冲开 - 劫财夺财 - 偏财过旺而缺乏制衡。', en: 'Asset Growth = Direct Wealth + Direct Resource + Day Master capacity + favorable Wealth Treasury interactions − Rob Wealth − excessive, unbalanced Indirect Wealth.' },
+      liquidCash: { zh: '流动财运 = 偏财 + 食伤生财 + 日主承载力 + 驿马动财 - 比劫夺财 - 财多身弱。', en: 'Cash Flow = Indirect Wealth + Output generating Wealth + Day Master capacity + movement-related opportunities − Peer/Rob Wealth drain − excessive Wealth for a weak Day Master.' },
+      lottery: { zh: '彩票中奖运 = 偏财有根 + 财库逢冲 + 食伤生偏财 + 贵人/禄神助力 - 劫财夺财 - 财多身弱。', en: 'Lottery Luck = rooted Indirect Wealth + Wealth Treasury activation + Output generating Wealth + Nobleman/Lu support − Rob Wealth − excessive Wealth for a weak Day Master.' },
+      lossIndex: { zh: '破财风险 = 劫财耗损 + 比劫夺财 + 财多身弱 + 忌神冲动财库 - 食伤通关 - 正印护身。', en: 'Financial Loss Risk = Rob Wealth and Peer drain + excessive Wealth for a weak Day Master + unfavorable clashes to the Wealth Treasury − supportive Output − Direct Resource protection.' },
+      sideHustle: { zh: '副业财运 = 食伤输出变现 + 偏财外快 + 合局助力 - 正官过旺的限制 - 偏印夺食。', en: 'Side Income = monetizable Output + Indirect Wealth opportunities + supportive combinations − excessive Direct Officer constraints − Indirect Resource suppressing Output.' },
+      salaryRaise: { zh: '职场加薪运 = 正财 + 正官 + 官印相生 + 食神生财 - 伤官见官 - 比劫争官。', en: 'Salary Growth = Direct Wealth + Direct Officer + Officer–Resource support + Eating God generating Wealth − Hurting Officer clashing with Officer − competition from Peer stars.' },
+      debtLoad: { zh: '财务杠杆承受力 = 日主抗压能力 + 杀印相生 + 食神制杀 - 七杀攻身 - 财多身弱。', en: 'Leverage Capacity = Day Master resilience + Seven Seven Killings supported by Resource + Eating God controlling Seven Seven Killings − excessive pressure from Seven Seven Killings − excessive Wealth for a weak Day Master.' },
+      benefactor: { zh: '贵人带财运 = 天干五合 + 地支三合/六合 + 贵人星与财星呼应 - 冲克日支 - 刑冲害破。', en: 'Wealth Through Benefactors = harmonious Stem combinations + Branch harmonies + links between Nobleman and Wealth stars − clashes to the Day Branch − punishments, clashes, harms, and breaks.' },
+      careerPromote: { zh: '职场晋升运 = 正官 + 官印相生 + 财生官 - 伤官见官 - 比劫争官。', en: 'Career Advancement = Direct Officer + Officer–Resource support + Wealth generating Officer − Hurting Officer clashing with Officer − competition from Peer stars.' },
+      startup: { zh: '创业开拓运 = 七杀 + 食神制杀/杀印相生 + 日主承载力 + 偏财 - 七杀攻身 - 身弱财杀并重。', en: 'Entrepreneurship = Seven Seven Killings + Eating God controlling Seven Seven Killings or Resource supporting Seven Seven Killings + Day Master capacity + Indirect Wealth − uncontrolled pressure − excessive Wealth and pressure for a weak Day Master.' },
+      ipMonetize: { zh: '专业知识变现运 = 食伤泄秀 + 食伤生财 + 食伤配印 - 偏印夺食。', en: 'Knowledge Monetization = expressive Output + Output generating Wealth + Output supported by Resource − Indirect Resource suppressing Output.' },
+      jobChange: { zh: '跳槽转职运 = 伤官 + 驿马星 + 月柱/日支逢冲 - 印星与官星过重且缺乏变动信号。', en: 'Career Transition = Hurting Officer + Traveling Horse + clashes involving the Month Pillar or Day Branch − overly restrictive Resource/Officer patterns without change indicators.' },
+      workplaceRel: { zh: '职场人际运 = 正印 + 食神 + 喜用比肩 - 劫财 - 伤官见官。', en: 'Workplace Harmony = Direct Resource + Eating God + favorable Peer support − disruptive Rob Wealth − Hurting Officer clashing with Officer.' },
+      competeBreak: { zh: '竞争突围指数 = 食神制杀 + 阳刃/比肩 + 印星化杀 - 七杀无制 - 劫财克财。', en: 'Competitive Edge = Eating God controlling Seven Seven Killings + supportive Yang Blade/Peer + Resource transforming pressure − uncontrolled Seven Seven Killings − Rob Wealth undermining Wealth.' },
+      burnout: { zh: '事业倦怠预警 = 偏印过旺/枭神夺食 + 官杀混杂 + 身弱官杀重 - 食伤疏导。', en: 'Career Burnout Alert = excessive Indirect Resource suppressing Output + mixed Officer and Seven Seven Killings + a weak Day Master under heavy pressure − supportive Output and release.' },
+      trueLove: { zh: '正缘婚姻运 = 男命看正财、女命看正官，并参考日支合局、红鸾/天喜及整体平衡；同时留意比劫或伤官带来的干扰。', en: 'Marriage Prospects = For a traditional male chart, assess Direct Wealth; for a traditional female chart, assess Direct Officer. Also consider Day Branch harmony, Romance/Joy stars, overall balance, and potential disruption from Peer or Hurting Officer patterns.' },
+      romanceAttract: { zh: '异性缘魅力 = 桃花星 + 食伤表达力 + 男命偏财/女命七杀，并结合整体格局判断。', en: 'Romantic Appeal = Peach Blossom indicators + expressive Output + Indirect Wealth in traditional male-chart readings or Seven Seven Killings in traditional female-chart readings, interpreted in the context of the whole chart.' },
+      marriageStab: { zh: '婚姻稳定指数 = 日支得喜用 + 配偶星有助 + 鸳鸯合/合局 + 五行流通 - 日支受冲刑 - 配偶星受克。', en: 'Marital Stability = supportive Day Branch + well-supported Spouse Star + harmonious combinations + balanced elemental flow − clashes or punishments to the Day Branch − damage to the Spouse Star.' },
+      badRomance: { zh: '烂桃花预警 = 财星/官杀混杂 + 桃花坐忌神或受刑冲 + 财多身弱/七杀无制。', en: 'Toxic Romance Alert = mixed Wealth or Officer stars + Peach Blossom indicators affected by unfavorable stars or clashes + excessive Wealth for a weak Day Master or uncontrolled Seven Seven Killings.' },
+      loveFriction: { zh: '感情摩擦指数 = 比劫夺财（传统男命）/伤官见官（传统女命） + 偏印过旺 + 刑害 - 食神通关。', en: 'Relationship Friction = Peer/Rob Wealth conflict in traditional male-chart readings or Hurting Officer–Officer conflict in traditional female-chart readings + excessive Indirect Resource + punishments/harms − supportive Eating God.' },
+      partnerBoost: { zh: '伴侣助力运 = 日支为喜用 + 配偶星生助 + 合局成化 - 日支受冲克。', en: 'Partner Support = favorable Day Branch + supportive Spouse Star + harmonious combinations − clashes or control affecting the Day Branch.' },
+      fertility: { zh: '添丁生育运 = 子女星与时柱状态 + 红鸾/天喜 + 合局与旺地 - 夺食 - 时柱受冲。', en: 'Family Expansion Themes = traditional Child Star indicators and Hour Pillar condition + Romance/Joy stars + supportive combinations − Output suppression − clashes to the Hour Pillar.' },
+      parentChild: { zh: '亲子亲密指数 = 食神 + 五行流通 + 时柱喜用 - 偏印过旺 - 伤官见官。', en: 'Parent–Child Bond = Eating God + balanced elemental flow + supportive Hour Pillar − excessive Indirect Resource − disruptive Hurting Officer–Officer patterns.' },
+      childTalent: { zh: '子女成长发展运 = 时柱喜用 + 子女星状态 + 文昌/贵人助力 - 时柱受冲。', en: 'Children’s Development = supportive Hour Pillar + Child Star indicators + Wenchang/Nobleman support − clashes to the Hour Pillar.' },
+      childSafety: { zh: '子女安康指数 = 食神 + 印星/比劫护卫 - 七杀冲克 - 枭神夺食 - 时柱受冲。', en: 'Children’s Wellbeing = Eating God + protective Resource/Peer indicators − adverse Seven Seven Killings − Indirect Resource suppressing Output − clashes to the Hour Pillar.' },
+      childLeave: { zh: '子女离家变动运 = 时支逢冲 + 驿马 + 伤官 - 时日合局。', en: 'Children’s Independence = clashes to the Hour Branch + Traveling Horse + Hurting Officer − supportive Hour–Day combinations.' },
+      examPass: { zh: '大考应试运 = 正印 + 官印相生 + 食伤配印 - 贪财坏印 - 比劫争官。', en: 'Exam Success = Direct Resource + Officer–Resource support + Output supported by Resource − Wealth undermining Resource − Peer competition affecting recognition.' },
+      researchTech: { zh: '科研技术深造运 = 偏印 + 杀印相生 + 伤官 - 偏印过旺而无制。', en: 'Research & Technical Advancement = Indirect Resource + Seven Seven Killings supported by Resource + Hurting Officer − excessive, unbalanced Indirect Resource.' },
+      artSport: { zh: '艺体特长发展运 = 食神 + 伤官 + 阳刃/比肩 - 正印过重。', en: 'Arts & Sports Talent = Eating God + Hurting Officer + supportive Yang Blade/Peer − excessive Direct Resource.' },
+      studyAbroad: { zh: '留学异地求学运 = 印星 + 驿马 + 伤官/偏财 + 年柱或月柱变动信号。', en: 'Overseas Study Prospects = Resource stars + Traveling Horse + Hurting Officer/Indirect Wealth + change indicators involving the Year or Month Pillar.' },
+      studyFriction: { zh: '学业内耗与失误预警 = 贪财坏印 + 枭神夺食 + 伤官见官 - 正印护身。', en: 'Academic Strain Alert = Wealth undermining Resource + Indirect Resource suppressing Output + Hurting Officer clashing with Officer − protective Direct Resource.' },
+      bodyHealth: { zh: '整体健康体质 = 五行中和 + 正印 + 食神 + 根气 - 七杀攻身 - 财多身弱。', en: 'Vitality & Health = balanced Five Elements + Direct Resource + Eating God + strong roots − excessive Seven Seven Killings pressure − excessive Wealth for a weak Day Master.' },
+      traumaWarn: { zh: '外伤与手术风险预警 = 七杀无制 + 阳刃逢冲 + 三刑 + 伤官见官 - 制杀/化杀。', en: 'Injury & Surgery Alert = uncontrolled Seven Seven Killings + clashes involving Yang Blade + Triple Punishment + Hurting Officer–Officer conflict − indicators that control or transform pressure.' },
+      stomachWarn: { zh: '肠胃与代谢预警 = 枭神夺食 + 食神过旺 + 木土交战 - 火土相生。', en: 'Digestive & Metabolic Alert = Indirect Resource suppressing Eating God + excessive Eating God + Wood–Earth conflict − supportive Fire–Earth interaction.' },
+      mentalFriction: { zh: '心理内耗预警 = 偏印过旺 + 子午冲 + 自刑 - 食神泄秀 - 正印护身。', en: 'Mental Strain Alert = excessive Indirect Resource + Zi–Wu clash + self-punishment − expressive Eating God − protective Direct Resource.' },
+      blessingEnjoy: { zh: '清福享受运 = 食神 + 正印 + 食神生财 - 七杀攻身 - 枭神夺食。', en: 'Comfort & Enjoyment = Eating God + Direct Resource + Eating God generating Wealth − excessive Seven Seven Killings pressure − Indirect Resource suppressing Output.' },
+      nobleBackup: { zh: '贵人扶持运 = 印星 + 天乙贵人 + 五行通关 - 日支受冲克。', en: 'Benefactor Support = Resource stars + Heavenly Nobleman + harmonizing elemental flow − clashes or control affecting the Day Branch.' },
+      reputation: { zh: '人缘口碑指数 = 食神 + 合局 + 偏财 - 伤官见官 - 劫财。', en: 'Social Reputation = Eating God + harmonious combinations + Indirect Wealth − Hurting Officer–Officer conflict − disruptive Rob Wealth.' },
+      spiritRich: { zh: '精神富足指数 = 正印 + 食神泄秀 + 五行中和 - 偏印过旺 - 自刑。', en: 'Inner Fulfillment = Direct Resource + expressive Output + elemental balance − excessive Indirect Resource − self-punishment.' },
+      lateFortune: { zh: '根基与晚年福报 = 年柱根基 + 时柱晚景 + 五行顺生流通 - 时柱受冲克。', en: 'Foundation & Later-Life Fortune = Year Pillar foundations + Hour Pillar later-life themes + supportive elemental flow − clashes or control affecting the Hour Pillar.' }
+    };
+
+    const SS_ADVICE = {
+      '比肩': {
+        strong: '强建议：宜合作分工与带队，防固执己见与合伙散财。',
+        balanced: '平建议：保持适度社交与同辈互动，稳步推进协作。',
+        weak: '弱建议：宜借同辈助力与行动力，注意补充底气。',
+        en: {
+          strong: 'Strong: Favor delegation & team leads; avoid rigidity & shared losses.',
+          balanced: 'Balanced: Keep healthy peer ties & steady collaboration.',
+          weak: 'Weak: Lean on allies & momentum; build confidence.'
+        }
+      },
+      '劫财': {
+        strong: '强建议：宜借势破局与控预算，防冲动消费与争抢。',
+        balanced: '平建议：控制人情与冲动支出，守住现金边界。',
+        weak: '弱建议：宜强化护身与风控，避免盲目跟风下注。',
+        en: {
+          strong: 'Strong: Use momentum with strict budgets; avoid impulse & rivalry.',
+          balanced: 'Balanced: Cap social/impulse spending & protect cash.',
+          weak: 'Weak: Strengthen boundaries & risk control; avoid chasing.'
+        }
+      },
+      '食神': {
+        strong: '强建议：宜发挥才华与输出变现，防贪吃懒散与拖延。',
+        balanced: '平建议：维持创作与生活节奏，稳步积累口碑。',
+        weak: '弱建议：宜防枭神夺食与焦虑，先做小步输出。',
+        en: {
+          strong: 'Strong: Channel output & craft into value; avoid sloth & delay.',
+          balanced: 'Balanced: Keep steady creative/life rhythm & reputation.',
+          weak: 'Weak: Guard against Indirect Resource interference; ship small outputs.'
+        }
+      },
+      '伤官': {
+        strong: '强建议：宜走创新/专业/独立路线，防顶撞规则与口舌。',
+        balanced: '平建议：表达留余地，用作品与专业证明实力。',
+        weak: '弱建议：宜配印星收敛锋芒，避免情绪化决策。',
+        en: {
+          strong: 'Strong: Favor innovation & autonomy; avoid friction with rules.',
+          balanced: 'Balanced: Leave room in speech; let craft speak.',
+          weak: 'Weak: Pair with Resource to temper edge; avoid rash moves.'
+        }
+      },
+      '偏财': {
+        strong: '强建议：宜抓周期与资源整合，防过度投机与分散。',
+        balanced: '平建议：适度配置浮动机会，见好就收。',
+        weak: '弱建议：宜先稳主业与现金流，谨慎加杠杆。',
+        en: {
+          strong: 'Strong: Capture cycles & integrate resources; avoid over-leverage.',
+          balanced: 'Balanced: Take measured opportunities & lock gains.',
+          weak: 'Weak: Prioritize core income & cash flow; limit leverage.'
+        }
+      },
+      '正财': {
+        strong: '强建议：宜长期经营、攒资产与做预算，防过度保守。',
+        balanced: '平建议：按计划储蓄与复盘，稳健增长。',
+        weak: '弱建议：宜防比劫夺财，先守住本金与合同细节。',
+        en: {
+          strong: 'Strong: Focus on long-term assets & budgets; avoid over-caution.',
+          balanced: 'Balanced: Stick to savings plans & steady reviews.',
+          weak: 'Weak: Guard against peer drain; protect principal & terms.'
+        }
+      },
+      '七杀': {
+        strong: '强建议：宜担当攻坚与立威，防高压过劳与急躁。',
+        balanced: '平建议：以规则与执行化压力，保持决断力。',
+        weak: '弱建议：宜借印星化杀或食神制杀，防身心透支。',
+        en: {
+          strong: 'Strong: Take on high-stakes execution; avoid burnout & haste.',
+          balanced: 'Balanced: Convert pressure via discipline & clarity.',
+          weak: 'Weak: Use Resource or Eating God to buffer; protect energy.'
+        }
+      },
+      '正官': {
+        strong: '强建议：宜守规矩、走体制与树权威，防患得患失。',
+        balanced: '平建议：按章办事、维护信用，稳步晋升。',
+        weak: '弱建议：宜防伤官见官与官杀混杂，先固本再求名。',
+        en: {
+          strong: 'Strong: Uphold governance & authority; avoid over-hesitation.',
+          balanced: 'Balanced: Follow standards & build trust steadily.',
+          weak: 'Weak: Avoid Hurting Officer & mixed pressure; build base first.'
+        }
+      },
+      '偏印': {
+        strong: '强建议：宜做研究、风控与冷门深耕，防多疑与内耗。',
+        balanced: '平建议：保留独立思考空间，按时落地验证。',
+        weak: '弱建议：宜防枭神夺食，多与现实反馈对齐。',
+        en: {
+          strong: 'Strong: Favor research, risk & niche depth; avoid overthinking.',
+          balanced: 'Balanced: Keep solo focus & validate with reality.',
+          weak: 'Weak: Guard against Indirect Resource drain; stay grounded in feedback.'
+        }
+      },
+      '正印': {
+        strong: '强建议：宜借平台、学习与贵人背书，防依赖与拖延。',
+        balanced: '平建议：保持阅读与复盘，兼顾行动执行。',
+        weak: '弱建议：宜防贪财坏印，先保口碑与底线。',
+        en: {
+          strong: 'Strong: Leverage platforms, study & mentors; avoid dependency.',
+          balanced: 'Balanced: Maintain study & review alongside execution.',
+          weak: 'Weak: Guard against Wealth breaking Resource; protect trust.'
+        }
+      }
     };
 
     const SS_PROFILE = {
       '比肩': { group: '比劫', yinYang: '同性', liuqin: '同辈、兄弟姐妹、朋友同行', combo: '喜 比劫生食伤 · 忌 比劫夺财', tip: '宜合作分工，防合伙散财与固执。', en: { group: 'Peer', yinYang: 'Same Polarity', liuqin: 'Peers, siblings, allies', combo: 'Fav: Peer→Output · Avoid: Peer drains Wealth', tip: 'Collaborate with clear roles; guard against shared losses & rigidity.' } },
-      '劫财': { group: '比劫', yinYang: '异性', liuqin: '异性同辈、竞争对手、合伙人', combo: '喜 劫财护身 · 忌 劫财见财', tip: '宜借势破局，防冲动消费与人情透支。', en: { group: 'Peer', yinYang: 'Opposite Polarity', liuqin: 'Opposite-polarity peers, rivals, partners', combo: 'Fav: Shielding DM · Avoid: Robbing Wealth', tip: 'Leverage momentum for breakthroughs; watch impulse spending.' } },
-      '食神': { group: '食伤', yinYang: '同性', liuqin: '女命女儿、晚辈下属、门生', combo: '喜 食神生财/制杀 · 忌 枭神夺食', tip: '宜稳步输出与专业积累，防拖延。', en: { group: 'Output', yinYang: 'Same Polarity', liuqin: 'Daughters (F), juniors, students', combo: 'Fav: Output→Wealth / Controls 7K · Avoid: Owl', tip: 'Build steady craft & reputation; avoid procrastination.' } },
-      '伤官': { group: '食伤', yinYang: '异性', liuqin: '女命儿子、晚辈、叛逆下属', combo: '喜 伤官配印/生财 · 忌 伤官见官', tip: '宜走创新与独立路线，防顶撞规则。', en: { group: 'Output', yinYang: 'Opposite Polarity', liuqin: 'Sons (F), juniors, outspoken staff', combo: 'Fav: Resource / Wealth · Avoid: vs Officer', tip: 'Favor innovation & autonomy; temper friction with authority.' } },
+      '劫财': { group: '比劫', yinYang: '异性', liuqin: '异性同辈、竞争对手、合伙人', combo: '喜 劫财护身 · 忌 劫财见财', tip: '宜借势破局，防冲动消费与人情透支。', en: { group: 'Peer', yinYang: 'Opposite Polarity', liuqin: 'Opposite-polarity peers, rivals, partners', combo: 'Fav: support for Day Master · Avoid: Rob Wealth draining Wealth', tip: 'Leverage momentum for breakthroughs; watch impulse spending.' } },
+      '食神': { group: '食伤', yinYang: '同性', liuqin: '女命女儿、晚辈下属、门生', combo: '喜 食神生财/制杀 · 忌 枭神夺食', tip: '宜稳步输出与专业积累，防拖延。', en: { group: 'Output', yinYang: 'Same Polarity', liuqin: 'Daughters (F), juniors, students', combo: 'Fav: Output→Wealth / Eating God controls Seven Seven Killings · Avoid: Indirect Resource suppresses Output', tip: 'Build steady craft & reputation; avoid procrastination.' } },
+      '伤官': { group: '食伤', yinYang: '异性', liuqin: '女命儿子、晚辈、叛逆下属', combo: '喜 伤官配印/生财 · 忌 伤官见官', tip: '宜走创新与独立路线，防顶撞规则。', en: { group: 'Output', yinYang: 'Opposite Polarity', liuqin: 'Sons (F), juniors, outspoken staff', combo: 'Fav: Resource support / Wealth generation · Avoid: conflict with Direct Officer', tip: 'Favor innovation & autonomy; temper friction with authority.' } },
       '偏财': { group: '财星', yinYang: '同性', liuqin: '男命父亲、情人/浪漫桃花', combo: '喜 食伤生偏财 · 忌 群比争财', tip: '宜抓周期与资源整合，防投机过度。', en: { group: 'Wealth', yinYang: 'Same Polarity', liuqin: 'Father (M), romance/windfall ties', combo: 'Fav: Output→Wealth · Avoid: Peer rivalry', tip: 'Capture cycles & integrate resources; avoid over-speculation.' } },
-      '正财': { group: '财星', yinYang: '异性', liuqin: '男命正妻、女命理财与父亲', combo: '喜 财官相生 · 忌 劫财夺财/财坏印', tip: '宜长期经营与预算管理，防过度保守。', en: { group: 'Wealth', yinYang: 'Opposite Polarity', liuqin: 'Spouse (M), budgeting & father (F)', combo: 'Fav: Wealth→Officer · Avoid: Rob/Breaks Res.', tip: 'Focus on steady operations & budgets; avoid over-hesitation.' } },
-      '七杀': { group: '官杀', yinYang: '同性', liuqin: '女命偏缘/强势伴侣、严苛上司', combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身', tip: '宜借印或食神转化压力，防过劳。', en: { group: 'Officer', yinYang: 'Same Polarity', liuqin: 'Assertive partner, strict superiors', combo: 'Fav: Controlled / Resource · Avoid: Overload', tip: 'Channel pressure via craft or mentors; prevent burnout.' } },
-      '正官': { group: '官杀', yinYang: '异性', liuqin: '女命正夫、直属领导/官方', combo: '喜 官印相生 · 忌 伤官见官/官杀混杂', tip: '宜守规矩与走正道，防患得患失。', en: { group: 'Officer', yinYang: 'Opposite Polarity', liuqin: 'Husband (F), direct manager, institutions', combo: 'Fav: Officer+Resource · Avoid: Hurting Officer', tip: 'Follow governance & structured paths; avoid overthinking.' } },
-      '偏印': { group: '印星', yinYang: '同性', liuqin: '继母/偏门长辈、冷门导师', combo: '喜 杀印相生/财制枭 · 忌 枭神夺食', tip: '宜做研究与风控，防多疑与内耗。', en: { group: 'Resource', yinYang: 'Same Polarity', liuqin: 'Stepmother, niche mentors, specialists', combo: 'Fav: 7K+Resource / Wealth · Avoid: Eats Food', tip: 'Suit research & risk control; guard against over-suspicion.' } },
+      '正财': { group: '财星', yinYang: '异性', liuqin: '男命正妻、女命理财与父亲', combo: '喜 财官相生 · 忌 劫财夺财/财坏印', tip: '宜长期经营与预算管理，防过度保守。', en: { group: 'Wealth', yinYang: 'Opposite Polarity', liuqin: 'Spouse (M), budgeting & father (F)', combo: 'Fav: Wealth→Officer · Avoid: Rob Wealth / Wealth undermining Resource', tip: 'Focus on steady operations & budgets; avoid over-hesitation.' } },
+      '七杀': { group: '官杀', yinYang: '同性', liuqin: '女命偏缘/强势伴侣、严苛上司', combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身', tip: '宜借印或食神转化压力，防过劳。', en: { group: 'Officer', yinYang: 'Same Polarity', liuqin: 'Assertive partner, strict superiors', combo: 'Fav: Eating God control / Resource support · Avoid: excessive pressure', tip: 'Channel pressure via craft or mentors; prevent burnout.' } },
+      '正官': { group: '官杀', yinYang: '异性', liuqin: '女命正夫、直属领导/官方', combo: '喜 官印相生 · 忌 伤官见官/官杀混杂', tip: '宜守规矩与走正道，防患得患失。', en: { group: 'Officer', yinYang: 'Opposite Polarity', liuqin: 'Husband (F), direct manager, institutions', combo: 'Fav: Direct Officer + Resource · Avoid: Hurting Officer conflict', tip: 'Follow governance & structured paths; avoid overthinking.' } },
+      '偏印': { group: '印星', yinYang: '同性', liuqin: '继母/偏门长辈、冷门导师', combo: '喜 杀印相生/财制枭 · 忌 枭神夺食', tip: '宜做研究与风控，防多疑与内耗。', en: { group: 'Resource', yinYang: 'Same Polarity', liuqin: 'Stepmother, niche mentors, specialists', combo: 'Fav: Seven Seven Killings supported by Resource / Wealth checks Indirect Resource · Avoid: Indirect Resource suppresses Eating God', tip: 'Suit research & risk control; guard against over-suspicion.' } },
       '正印': { group: '印星', yinYang: '异性', liuqin: '母亲、贵人长辈、恩师', combo: '喜 官印相生/伤官配印 · 忌 贪财坏印', tip: '宜借平台与学习蓄力，防依赖过重。', en: { group: 'Resource', yinYang: 'Opposite Polarity', liuqin: 'Mother, benefactors, teachers', combo: 'Fav: Officer+Resource · Avoid: Wealth breaks', tip: 'Build on platforms & study; avoid over-dependency.' } }
     };
 
@@ -763,6 +866,14 @@
     };
     const toRawScore = (weightedVal) => Number(weightedVal.toFixed(1));
 
+    function wxCardsToggleText(scope) {
+      const isCollapsed = wxSectionState[scope].info;
+      if (currentLang === 'en') {
+        return isCollapsed ? 'Show Five-Element Cards' : 'Hide Five-Element Cards';
+      }
+      return isCollapsed ? '打开五行卡' : '折叠五行卡';
+    }
+
     function setLang(lang) {
       currentLang = lang === 'en' ? 'en' : 'zh';
       document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
@@ -790,7 +901,7 @@
 
     function applyStaticI18n() {
       const L = t();
-      document.title = currentLang === 'en' ? 'BaZi Chart & Trend Analyzer (40 Dimensions)' : '八字排盘工具（40维度加权分层 + 中英文切换）';
+      document.title = currentLang === 'en' ? 'BaZi Life & Fortune Analyzer | 40 Life Dimensions' : '八字人生运势分析系统｜40项人生维度';
       document.getElementById('appTitle').textContent = L.title;
       document.getElementById('lblYear').textContent = L.year;
       document.getElementById('lblMonth').textContent = L.month;
@@ -1275,7 +1386,7 @@
     function hideBarTip() { const tip = document.getElementById('globalBarTip'); if (tip) tip.style.display = 'none'; }
     function renderAllTrends() { ['dy','ln','lm','lr','ls'].forEach(renderTrendSection); }
 
-    function mountWxCards() { const L = t(); ['yj','dy','ln','lm','lr','ls'].forEach(s => { const h = document.getElementById(`wxCard_${s}`); if(!h)return; const n = L.scopeCount[s]; const c1Lbl = currentLang==='en'?`${n} Base`:`${n}基础`; const c2Lbl = currentLang==='en'?`${n}+Hidden`:`${n}+藏干`; const c3Lbl = currentLang==='en'?`${n}+Hidden+Combine`:`${n}+藏干+合化`; h.innerHTML=`<div class="card"><div class="section-header"><h3>${currentLang==='en'?'Five Elements':'五行分布'} (${n})</h3><div class="toolbar-actions"><button type="button" class="mini-btn" id="${s}WxInfoBtn" onclick="toggleWxPart('${s}','info')">${wxSectionState[s].info?L.open:L.fold} ${currentLang==='en'?'Profiles':'档案'}</button><button type="button" class="mini-btn" id="${s}WxTblBtn" onclick="toggleWxPart('${s}','tbl')">${wxSectionState[s].tbl?L.open:L.fold} ${currentLang==='en'?'Table':'汇总表'}</button></div></div><div class="wx-charts-grid"><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c1Lbl}</span><button type="button" class="mini-btn" id="${s}WxC1Btn" onclick="toggleWxPart('${s}','c1')">${wxSectionState[s].c1?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart1" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c2Lbl}</span><button type="button" class="mini-btn" id="${s}WxC2Btn" onclick="toggleWxPart('${s}','c2')">${wxSectionState[s].c2?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart2" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c3Lbl}</span><button type="button" class="mini-btn" id="${s}WxC3Btn" onclick="toggleWxPart('${s}','c3')">${wxSectionState[s].c3?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart3" style="display:none;"></div></div></div><div class="wx-info-wrap" id="${s}WxInfoWrap" style="display:none;"><div class="wx-info-grid" id="${s}WxInfoGrid"></div></div><div id="${s}WxTableWrap" style="margin-top:12px;display:none;"><div class="table-scroll"><table class="data-table"><thead><tr><th>${currentLang==='en'?'Element':'五行'}</th><th>${currentLang==='en'?'Stem':'天干'}</th><th>${currentLang==='en'?'Combine':'合化'}</th><th>${currentLang==='en'?'Branch':'地支'}</th><th>${currentLang==='en'?'Hidden':'藏干'}</th><th>${currentLang==='en'?'Total':'总合'}</th><th>Δ</th></tr></thead><tbody id="${s}WxTableBody"></tbody></table></div><div class="summary-note" id="${s}WxNotes"></div></div></div>`; }); }
+    function mountWxCards() { const L = t(); ['yj','dy','ln','lm','lr','ls'].forEach(s => { const h = document.getElementById(`wxCard_${s}`); if(!h)return; const n = L.scopeCount[s]; const c1Lbl = currentLang==='en'?`${n} Base`:`${n}基础`; const c2Lbl = currentLang==='en'?`${n}+Hidden`:`${n}+藏干`; const c3Lbl = currentLang==='en'?`${n}+Hidden+Combine`:`${n}+藏干+合化`; h.innerHTML=`<div class="card"><div class="section-header"><h3>${currentLang==='en'?'Five Elements':'五行分布'} (${n})</h3><div class="toolbar-actions"><button type="button" class="mini-btn" id="${s}WxInfoBtn" onclick="toggleWxPart('${s}','info')">${wxCardsToggleText(s)}</button><button type="button" class="mini-btn" id="${s}WxTblBtn" onclick="toggleWxPart('${s}','tbl')">${wxSectionState[s].tbl?L.open:L.fold} ${currentLang==='en'?'Table':'汇总表'}</button></div></div><div class="wx-charts-grid"><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c1Lbl}</span><button type="button" class="mini-btn" id="${s}WxC1Btn" onclick="toggleWxPart('${s}','c1')">${wxSectionState[s].c1?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart1" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c2Lbl}</span><button type="button" class="mini-btn" id="${s}WxC2Btn" onclick="toggleWxPart('${s}','c2')">${wxSectionState[s].c2?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart2" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c3Lbl}</span><button type="button" class="mini-btn" id="${s}WxC3Btn" onclick="toggleWxPart('${s}','c3')">${wxSectionState[s].c3?L.open:L.fold}</button></div><div class="chart-list" id="${s}WxChart3" style="display:none;"></div></div></div><div class="wx-info-wrap" id="${s}WxInfoWrap" style="display:none;"><div class="wx-info-grid" id="${s}WxInfoGrid"></div></div><div id="${s}WxTableWrap" style="margin-top:12px;display:none;"><div class="table-scroll"><table class="data-table"><thead><tr><th>${currentLang==='en'?'Element':'五行'}</th><th>${currentLang==='en'?'Stem':'天干'}</th><th>${currentLang==='en'?'Combine':'合化'}</th><th>${currentLang==='en'?'Branch':'地支'}</th><th>${currentLang==='en'?'Hidden':'藏干'}</th><th>${currentLang==='en'?'Total':'总合'}</th><th>Δ</th></tr></thead><tbody id="${s}WxTableBody"></tbody></table></div><div class="summary-note" id="${s}WxNotes"></div></div></div>`; }); }
     function mountSsCards() { const L = t(); ['yj','dy','ln','lm','lr','ls'].forEach(s => { const h = document.getElementById(`ssCard_${s}`); if(!h)return; const n = L.scopeCount[s]; const c1Lbl = currentLang==='en'?`${n}·Main`:`${n}·主气`; const c2Lbl = currentLang==='en'?`${n}·Hidden`:`${n}·藏干`; const c3Lbl = currentLang==='en'?`${n}·Combine`:`${n}·合化`; h.innerHTML=`<div class="card"><div class="section-header"><h3>${currentLang==='en'?'Ten Gods':'十神分布'} (${n})</h3><div class="toolbar-actions"><button type="button" class="mini-btn" id="${s}SsInfoBtn" onclick="toggleSsPart('${s}','info')">${ssSectionState[s].info?L.open:L.fold} ${currentLang==='en'?'Cards':'十神卡'}</button><button type="button" class="mini-btn" id="${s}SsTblBtn" onclick="toggleSsPart('${s}','tbl')">${ssSectionState[s].tbl?L.open:L.fold} ${currentLang==='en'?'Table':'十神表'}</button></div></div><div class="wx-charts-grid"><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c1Lbl}</span><button type="button" class="mini-btn" id="${s}SsC1Btn" onclick="toggleSsPart('${s}','c1')">${ssSectionState[s].c1?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart1" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c2Lbl}</span><button type="button" class="mini-btn" id="${s}SsC2Btn" onclick="toggleSsPart('${s}','c2')">${ssSectionState[s].c2?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart2" style="display:none;"></div></div><div class="wx-chart-box"><div class="wx-chart-head"><span class="wx-chart-title">${c3Lbl}</span><button type="button" class="mini-btn" id="${s}SsC3Btn" onclick="toggleSsPart('${s}','c3')">${ssSectionState[s].c3?L.open:L.fold}</button></div><div class="chart-list" id="${s}SsChart3" style="display:none;"></div></div></div><div class="ss-cards-grid" id="${s}SsInfoGrid" style="display:none;"></div><div id="${s}SsTableWrap" style="margin-top:12px;display:none;"><div class="table-scroll"><table class="data-table"><thead><tr><th>${currentLang==='en'?'God':'十神'}</th><th>${currentLang==='en'?'Group':'大类'}</th><th>${currentLang==='en'?'Polarity':'阴阳'}</th><th>${currentLang==='en'?'Stem':'柱干'}</th><th>${currentLang==='en'?'Main':'支本气'}</th><th>${currentLang==='en'?'Hidden':'藏干'}</th><th>${currentLang==='en'?'Bonus':'合化'}</th><th>${currentLang==='en'?'Total':'总合'}</th><th>Δ</th></tr></thead><tbody id="${s}SsTableBody"></tbody></table></div><div class="summary-note" id="${s}SsNotes"></div></div></div>`; }); }
     function toggleWxPart(s,p){wxSectionState[s][p]=!wxSectionState[s][p];renderWxSection(s);}
     function toggleSsPart(s,p){ssSectionState[s][p]=!ssSectionState[s][p];renderSsSection(s);}
@@ -1307,6 +1418,10 @@
       document.getElementById(`${scope}WxChart3`).style.display=st.c3?'none':'flex';
       document.getElementById(`${scope}WxInfoWrap`).style.display=st.info?'none':'block';
       document.getElementById(`${scope}WxTableWrap`).style.display=st.tbl?'none':'block';
+      const infoBtn=document.getElementById(`${scope}WxInfoBtn`);
+      if(infoBtn)infoBtn.textContent=wxCardsToggleText(scope);
+      const tblBtn=document.getElementById(`${scope}WxTblBtn`);
+      if(tblBtn)tblBtn.textContent=`${st.tbl?t().open:t().fold} ${currentLang==='en'?'Table':'汇总表'}`;
       renderBarRows(`${scope}WxChart1`,chart1,Math.max(...WX_ORDER.map(w=>chart1[w]),1),WX_ORDER,false);
       renderBarRows(`${scope}WxChart2`,chart2,Math.max(...WX_ORDER.map(w=>chart2[w]),1),WX_ORDER,false);
       renderBarRows(`${scope}WxChart3`,chart3,Math.max(...WX_ORDER.map(w=>chart3[w]),1),WX_ORDER,false);
@@ -1376,8 +1491,11 @@
             <div><span>${isEn?'Kin':'六亲'}：</span>${isEn?ep.liuqin:p.liuqin}</div>
             <div><span>${isEn?'Combo':'组合'}：</span>${isEn?ep.combo:p.combo}</div>
           </div>
-          <div class="ss-tip">${isEn?ep.tip:p.tip}</div>
-          <div class="ss-role-tip">${isEn?rt.en:rt.zh}</div>
+          <div class="wx-adv-list">
+            <div class="wx-adv-item ${lvl.key==='strong'?'active':''}">${isEn?(SS_ADVICE[r.ss]?.en?.strong||''):(SS_ADVICE[r.ss]?.strong||'')}</div>
+            <div class="wx-adv-item ${lvl.key==='balanced'?'active':''}">${isEn?(SS_ADVICE[r.ss]?.en?.balanced||''):(SS_ADVICE[r.ss]?.balanced||'')}</div>
+            <div class="wx-adv-item ${lvl.key==='weak'?'active':''}">${isEn?(SS_ADVICE[r.ss]?.en?.weak||''):(SS_ADVICE[r.ss]?.weak||'')}</div>
+          </div>
         </div>`;
       }).join('');
       document.getElementById(`${scope}SsTableBody`).innerHTML=rows.map(r=>{
@@ -1769,4 +1887,3 @@
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02cb9841277c46e2a65225e1ba9aba94"}'></script>
 </body>
 </html>
-```[cite: 1]
