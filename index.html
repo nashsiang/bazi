@@ -154,6 +154,24 @@
     .ss-tip { font-size: 11.5px; color: #475569; line-height: 1.45; background: #fff; border: 1px solid #eef2f6; border-radius: 7px; padding: 6px 8px; }
     .ss-role-tip { font-size: 11.5px; line-height: 1.45; padding: 6px 8px; border-radius: 7px; border: 1px solid #eef2f6; background: #f8fafc; color: #334155; }
 
+    .lucky-wrap { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 14px; }
+    .lucky-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .lucky-title { font-size: 13.5px; font-weight: 800; color: #2c3e50; }
+    .lucky-sub { font-size: 12px; color: var(--muted); }
+    .lucky-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .lucky-card { border: 1px solid var(--border); border-left: 4px solid #3498db; border-radius: 10px; padding: 11px 12px; background: #fcfcfd; display: flex; flex-direction: column; gap: 6px; }
+    .lucky-card.wx-木 { border-left-color: var(--wood); }
+    .lucky-card.wx-火 { border-left-color: var(--fire); }
+    .lucky-card.wx-土 { border-left-color: var(--earth); }
+    .lucky-card.wx-金 { border-left-color: var(--metal); }
+    .lucky-card.wx-水 { border-left-color: var(--water); }
+    .lucky-card-title { font-size: 13px; font-weight: 800; color: #1e293b; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .lucky-tag { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; color: #fff; }
+    .lucky-list { margin: 0; padding-left: 16px; font-size: 12px; color: #334155; line-height: 1.55; }
+    .lucky-list li { margin-bottom: 2px; }
+    @media (max-width: 1100px) { .lucky-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .lucky-grid { grid-template-columns: 1fr; } }
+
     @media (max-width: 1240px) { .wx-info-grid, .ss-cards-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 1024px) { .wx-charts-grid { grid-template-columns: 1fr; } }
     @media (max-width: 820px) { .score-strip { grid-template-columns: repeat(2, 1fr); } .wx-info-grid, .ss-cards-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -714,6 +732,175 @@
       '水': { numbers: '1、6', zang: '肾', biaoli: '膀胱', industry: '航运、水务、冷链、软件数据、咨询', strong: '强建议：宜温阳化气与导流，防寒湿偏重。', balanced: '平建议：顺应蓄力与复盘节奏。', weak: '弱建议：宜补金生水、重视睡眠。', en: { numbers: '1, 6', zang: 'Kidneys', biaoli: 'Bladder', industry: 'Shipping, data/software, consulting', strong: 'Strong: Warm & channel flow; avoid cold/dampness.', balanced: 'Balanced: Pace accumulation & reflection.', weak: 'Weak: Support with Metal & rest.' } }
     };
 
+    const LUCKY_PROFILE = {
+      '木': {
+        zh: {
+          color: ['吉祥颜色是绿色、青色', '穿衣多用绿色系，佩戴木质或翡翠饰品也不错', '开绿色或深青色车子较平安顺遂'],
+          number: ['幸运数字：3、8', '手机尾号、楼层或座号可优先参考'],
+          direction: ['住朝东的房子较吉利', '睡房在房子的东方较佳', '睡房的东方有窗户较顺利', '办公桌朝东有助工作效率'],
+          month: ['寅月、卯月运气较好'],
+          time: ['凌晨三点至上午七点是吉时'],
+          year: ['虎年和兔年运气较好'],
+          bed: ['木质床架、天然棉麻寝具有利健康'],
+          health: ['注意肝胆保养，少熬夜、少动怒', '多做徒步、慢跑、瑜伽、森林散步等户外运动']
+        },
+        en: {
+          color: ['Lucky colors: green and teal', 'Wear green tones; jade or wooden accessories suit well', 'Green or dark teal cars favor smooth journeys'],
+          number: ['Lucky numbers: 3, 8', 'Good reference for phone endings, floors, or seat numbers'],
+          direction: ['East-facing homes are favorable', 'Bedroom on the east side is ideal', 'An east-facing window supports harmony', 'East-facing desk boosts productivity'],
+          month: ['Yin (Tiger) and Mao (Rabbit) months are favorable'],
+          time: ['3:00 AM – 7:00 AM is auspicious'],
+          year: ['Tiger and Rabbit years bring better luck'],
+          bed: ['Wooden bed frames and natural linen bedding support health'],
+          health: ['Care for liver & gallbladder; avoid staying up late', 'Favor hiking, jogging, yoga, and outdoor walks']
+        }
+      },
+      '火': {
+        zh: {
+          color: ['吉祥颜色是红色、紫色、橙色', '穿衣可搭配暖色系，佩戴红玛瑙、石榴石不错', '开红色、酒红或橙色系车子较旺运'],
+          number: ['幸运数字：2、7', '可优先用于日常选号与重要日程'],
+          direction: ['住朝南的房子较吉利', '睡房在房子的南方较佳', '睡房的南方有窗户较顺利', '办公桌朝南有助工作效率'],
+          month: ['巳月、午月运气较好'],
+          time: ['上午九点至下午一点是吉时'],
+          year: ['蛇年和马年运气较好'],
+          bed: ['暖色调床品、透气丝绸或棉质床具有利健康'],
+          health: ['注意心脏与眼部休息，清淡饮食降燥', '多做日间慢跑、羽毛球、骑行、登山等阳光运动']
+        },
+        en: {
+          color: ['Lucky colors: red, purple, orange', 'Warm tones and garnet/agate accessories work well', 'Red, burgundy, or orange vehicles support momentum'],
+          number: ['Lucky numbers: 2, 7', 'Useful for everyday number choices'],
+          direction: ['South-facing homes are favorable', 'Bedroom on the south side is ideal', 'A south-facing window brings clarity', 'South-facing desk boosts drive'],
+          month: ['Si (Snake) and Wu (Horse) months are favorable'],
+          time: ['9:00 AM – 1:00 PM is auspicious'],
+          year: ['Snake and Horse years bring better luck'],
+          bed: ['Warm-toned breathable cotton or silk bedding helps rest'],
+          health: ['Care for heart & eye strain; keep diet light', 'Favor daytime running, badminton, cycling, and sunlit sports']
+        }
+      },
+      '土': {
+        zh: {
+          color: ['吉祥颜色是黄色、米色、棕色', '穿衣多用大地色系，佩戴黄水晶、蜜蜡也不错', '开棕色、米白或香槟色车子较稳当平安'],
+          number: ['幸运数字：5、0', '适合作为长期稳健配置的参考数字'],
+          direction: ['住中宫稳固、方正通透的房子较吉利', '睡房宜选西南或东北方', '睡房西南/东北方有窗户较顺利', '办公桌靠实墙、面向西南或东北有助效率'],
+          month: ['辰月、戌月、丑月、未月运气较好'],
+          time: ['上午七点至九点、下午一点至三点是吉时'],
+          year: ['龙年、羊年、狗年、牛年运气较好'],
+          bed: ['实木厚重床架、稳固棕垫有利健康'],
+          health: ['规律三餐，注意脾胃与消化系统', '多做快走、爬山、太极、园艺等接地气的户外运动']
+        },
+        en: {
+          color: ['Lucky colors: yellow, beige, brown', 'Earth tones with citrine or amber accessories suit well', 'Brown, beige, or champagne cars favor stability'],
+          number: ['Lucky numbers: 5, 0', 'Helpful for steady, long-term choices'],
+          direction: ['Well-balanced square layouts are favorable', 'Southwest or northeast bedrooms are ideal', 'SW/NE windows support stability', 'Backed desk facing SW/NE boosts focus'],
+          month: ['Chen, Xu, Chou, and Wei months are favorable'],
+          time: ['7:00 AM – 9:00 AM & 1:00 PM – 3:00 PM are auspicious'],
+          year: ['Dragon, Goat, Dog, and Ox years bring better luck'],
+          bed: ['Sturdy wooden frame with firm mattress supports health'],
+          health: ['Eat on schedule; care for spleen & digestion', 'Favor brisk walking, hiking, tai chi, and grounding activities']
+        }
+      },
+      '金': {
+        zh: {
+          color: ['吉祥颜色是金色、白色、银色', '穿衣可用白、灰、米白系，佩戴金属或珍珠饰品也不错', '开白色、银色或香槟金车子较平安顺利'],
+          number: ['幸运数字：4、9', '选号、楼层或密码尾数可优先参考'],
+          direction: ['住朝西的房子较吉利', '睡房在房子的西方较佳', '睡房的西方有窗户较顺利', '办公桌朝西有助工作效率'],
+          month: ['申月、酉月运气较好'],
+          time: ['下午三点至晚上七点是吉时'],
+          year: ['猴年和鸡年运气较好'],
+          bed: ['金属床架、简洁利落的浅色寝具有利健康'],
+          health: ['注意肺部与呼吸系统，秋冬留意润燥', '多做球类、登山、拳击、深呼吸拉伸等运动']
+        },
+        en: {
+          color: ['Lucky colors: gold, white, silver', 'White, grey, and metal/pearl jewelry suit well', 'White, silver, or gold cars favor safety'],
+          number: ['Lucky numbers: 4, 9', 'Good reference for floors and number choices'],
+          direction: ['West-facing homes are favorable', 'Bedroom on the west side is ideal', 'A west-facing window brings clarity', 'West-facing desk boosts execution'],
+          month: ['Shen (Monkey) and You (Rooster) months are favorable'],
+          time: ['3:00 PM – 7:00 PM is auspicious'],
+          year: ['Monkey and Rooster years bring better luck'],
+          bed: ['Metal bed frame with crisp light bedding helps rest'],
+          health: ['Care for lungs & respiratory system; stay hydrated', 'Favor ball sports, climbing, boxing, and breathing drills']
+        }
+      },
+      '水': {
+        zh: {
+          color: ['吉祥颜色是金色（生水）、黑色、深蓝', '穿衣用黑色系列，戴珠宝或金属饰品也不错', '开黑色车子较平安易发财'],
+          number: ['幸运数字：1、6（若兼取金木则可参考 7、8）', '日常选号、楼层可优先参考'],
+          direction: ['住朝北的房子较吉利', '睡房在房子的北方较好', '睡房的北方有窗户较顺利', '办公桌朝北有助工作效率'],
+          month: ['亥月、子月运气较好'],
+          time: ['晚上九点至上午一点是吉时'],
+          year: ['猪年和鼠年运气较好'],
+          bed: ['金属床或水床有利健康'],
+          health: ['多喝水，注意肾脏与泌尿系统', '多做游泳、潜水、滑雪、钓鱼、溜冰等户外运动']
+        },
+        en: {
+          color: ['Lucky colors: gold (supports Water), black, navy', 'Wear black series; jewelry or metal accessories work well', 'Black cars favor safety and wealth flow'],
+          number: ['Lucky numbers: 1, 6 (or 7, 8 when pairing accents)', 'Good reference for daily number choices'],
+          direction: ['North-facing homes are favorable', 'Bedroom on the north side is ideal', 'A north-facing window brings smooth progress', 'North-facing desk boosts efficiency'],
+          month: ['Hai (Pig) and Zi (Rat) months are favorable'],
+          time: ['9:00 PM – 1:00 AM is auspicious'],
+          year: ['Pig and Rat years bring better luck'],
+          bed: ['Metal bed or waterbed supports health'],
+          health: ['Drink plenty of water; care for kidney health', 'Favor swimming, diving, skiing, fishing, and skating']
+        }
+      }
+    };
+
+    const luckySectionState = { yj: false, dy: false, ln: false, lm: false, lr: false, ls: false };
+
+    function toggleLuckyCards(scope) {
+      luckySectionState[scope] = !luckySectionState[scope];
+      renderLuckyCards(scope);
+    }
+
+    function renderLuckyCards(scope) {
+      const wrap = document.getElementById(`${scope}LuckyWrap`);
+      const grid = document.getElementById(`${scope}LuckyGrid`);
+      const btn = document.getElementById(`${scope}LuckyBtn`);
+      const sub = document.getElementById(`${scope}LuckySub`);
+      if (!wrap || !grid || !btn) return;
+
+      const isCollapsed = !!luckySectionState[scope];
+      const isEn = currentLang === 'en';
+      btn.textContent = isCollapsed ? (isEn ? 'Open Lucky Cards' : '打开开运建议卡') : (isEn ? 'Fold Lucky Cards' : '折叠开运建议卡');
+      grid.style.display = isCollapsed ? 'none' : 'grid';
+
+      const { pillars } = buildScopedPillars(scope);
+      const wxRes = computeWxBreakdown(pillars);
+      const roles = computeWxRoles(dayGan, wxRes.rows);
+      const xiWx = WX_ORDER.find(w => roles[w]?.key === 'xi') || '水';
+      const fuWx = WX_ORDER.find(w => roles[w]?.key === 'fu') || WX_SHENG[xiWx] || '金';
+
+      if (sub) {
+        sub.textContent = isEn
+          ? `Based on Favorable (${fmtWx(xiWx)}) & Support (${fmtWx(fuWx)})`
+          : `依据喜神「${xiWx}」· 辅神「${fuWx}」生成`;
+      }
+
+      const data = LUCKY_PROFILE[xiWx]?.[isEn ? 'en' : 'zh'] || LUCKY_PROFILE['水'].zh;
+      const cards = [
+        { key: 'color',     zh: '幸运颜色建议卡', en: 'Lucky Color' },
+        { key: 'number',    zh: '幸运数字建议卡', en: 'Lucky Numbers' },
+        { key: 'direction', zh: '幸运方向建议卡', en: 'Lucky Directions' },
+        { key: 'month',     zh: '幸运月份',       en: 'Lucky Months' },
+        { key: 'time',      zh: '幸运时间',       en: 'Lucky Hours' },
+        { key: 'year',      zh: '幸运年份',       en: 'Lucky Years' },
+        { key: 'bed',       zh: '幸运床',         en: 'Lucky Bed' },
+        { key: 'health',    zh: '健康卡',         en: 'Health Tips' }
+      ];
+
+      grid.innerHTML = cards.map(c => `
+        <div class="lucky-card wx-${xiWx}">
+          <div class="lucky-card-title">
+            <span>${isEn ? c.en : c.zh}</span>
+            <span class="lucky-tag bg-${xiWx}">${fmtWx(xiWx)}</span>
+          </div>
+          <ul class="lucky-list">
+            ${(data[c.key] || []).map(line => `<li>${line}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
     const ZHI_CHONG = { '子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳' };
     const ZHI_LIU = { '子':'丑','丑':'子','寅':'亥','亥':'寅','卯':'戌','戌':'卯','辰':'酉','酉':'辰','巳':'申','申':'巳','午':'未','未':'午' };
     const ZHI_HAI = { '子':'未','未':'子','丑':'午','午':'丑','寅':'巳','巳':'寅','卯':'辰','辰':'卯','申':'亥','亥':'申','酉':'戌','戌':'酉' };
@@ -833,11 +1020,11 @@
     const ssSectionState = { yj:{c1:true,c2:true,c3:true,tbl:true,info:true}, dy:{c1:true,c2:true,c3:true,tbl:true,info:true}, ln:{c1:true,c2:true,c3:true,tbl:true,info:true}, lm:{c1:true,c2:true,c3:true,tbl:true,info:true}, lr:{c1:true,c2:true,c3:true,tbl:true,info:true}, ls:{c1:true,c2:true,c3:true,tbl:true,info:true} };
     const tableState = {
       yj:{mode:'only',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
-      dy:{mode:'only',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
-      ln:{mode:'only',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
-      lm:{mode:'only',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
-      lr:{mode:'only',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
-      ls:{mode:'only',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false}
+      dy:{mode:'dy',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
+      ln:{mode:'ln',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
+      lm:{mode:'lm',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
+      lr:{mode:'lr',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false},
+      ls:{mode:'ls',collapsed:{g1:true,g2:true,g3:true},onlyHit:true,menuOpen:false}
     };
 
     const t = () => I18N[currentLang] || I18N.zh;
@@ -1507,7 +1694,7 @@
     function renderAllWxSections(){['yj','dy','ln','lm','lr','ls'].forEach(renderWxSection);}
     function renderAllSsSections(){['yj','dy','ln','lm','lr','ls'].forEach(renderSsSection);}
 
-    function mountCheckCards(){const L=t();['yj','dy','ln','lm','lr','ls'].forEach(scope=>{const h=document.getElementById(`checkCard_${scope}`);if(!h)return;const btns=SCOPE_BUTTONS[scope]||[];const seg=btns.length>1?`<div class="seg-group">${btns.map((b,i)=>`<button type="button" class="seg-btn ${i===0?'active':''}" data-mode="${b.key}" onclick="setScopeMode('${scope}','${b.key}')">${currentLang==='en'?b.en:b.zh}</button>`).join('')}</div>`:'';h.innerHTML=`<div class="card"><div class="section-header"><h3 id="${scope}CheckTitle">${L.scopeTitles[scope]}</h3><div class="toolbar-actions">${seg}<span id="${scope}RelCount" style="font-size:12.5px;color:#6c7a89;"></span><div class="filter-dropdown" data-scope="${scope}"><button type="button" class="mode-btn active" id="${scope}OnlyHitMenuBtn" onclick="toggleFilterMenu('${scope}')">${currentLang==='en'?'Filter ▾':'只看命中：折叠 ▾'}</button><div class="filter-popover" id="${scope}FilterPopover" style="display:none;"><button type="button" class="filter-opt" id="${scope}OptOnlyHitOn" onclick="setOnlyHitMode('${scope}',true)">${currentLang==='en'?'Hits Only':'ON（只看命中）'}</button><button type="button" class="filter-opt" id="${scope}OptOnlyHitOff" onclick="setOnlyHitMode('${scope}',false)">${currentLang==='en'?'Show All':'OFF（显示全部）'}</button><button type="button" class="filter-opt active" id="${scope}OptFoldAll" onclick="collapseAllGroups('${scope}')">${currentLang==='en'?'Fold All':'折叠（全部折叠分组）'}</button></div></div></div></div><div class="score-strip"><div class="score-box"><div class="score-label">${currentLang==='en'?'Total Score':'综合打分'}</div><div class="score-val score-neu" id="${scope}ScoreTotal">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Positive':'吉格/流通加分'}</div><div class="score-val score-pos" id="${scope}ScorePos">+0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Penalty':'刑冲/凶格扣分'}</div><div class="score-val score-neg" id="${scope}ScoreNeg">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Rating':'结构评级'}</div><div class="score-val score-neu" id="${scope}ScoreGrade">—</div></div></div><table class="data-table"><thead><tr><th style="width:165px;">${currentLang==='en'?'Item':'检测项'}</th><th style="width:72px;text-align:center;">${currentLang==='en'?'Hit':'结果'}</th><th style="width:82px;text-align:center;">${currentLang==='en'?'Pts':'得分'}</th><th style="width:230px;">${currentLang==='en'?'Matches':'命中详情'}</th><th style="width:240px;">${currentLang==='en'?'Rule':'命中条件'}</th><th>${currentLang==='en'?'Note':'白话解释'}</th></tr></thead><tbody id="${scope}CheckTableBody"></tbody></table><div class="summary-note" id="${scope}RelNote"></div></div>`;});}
+    function mountCheckCards(){const L=t();['yj','dy','ln','lm','lr','ls'].forEach(scope=>{const h=document.getElementById(`checkCard_${scope}`);if(!h)return;const btns=SCOPE_BUTTONS[scope]||[];const curMode=tableState[scope].mode;const seg=btns.length>1?`<div class="seg-group">${btns.map(b=>`<button type="button" class="seg-btn ${b.key===curMode?'active':''}" data-mode="${b.key}" onclick="setScopeMode('${scope}','${b.key}')">${currentLang==='en'?b.en:b.zh}</button>`).join('')}</div>`:'';h.innerHTML=`<div class="card"><div class="section-header"><h3 id="${scope}CheckTitle">${L.scopeTitles[scope]}</h3><div class="toolbar-actions">${seg}<span id="${scope}RelCount" style="font-size:12.5px;color:#6c7a89;"></span><div class="filter-dropdown" data-scope="${scope}"><button type="button" class="mode-btn active" id="${scope}OnlyHitMenuBtn" onclick="toggleFilterMenu('${scope}')">${currentLang==='en'?'Filter ▾':'只看命中：折叠 ▾'}</button><div class="filter-popover" id="${scope}FilterPopover" style="display:none;"><button type="button" class="filter-opt" id="${scope}OptOnlyHitOn" onclick="setOnlyHitMode('${scope}',true)">${currentLang==='en'?'Hits Only':'ON（只看命中）'}</button><button type="button" class="filter-opt" id="${scope}OptOnlyHitOff" onclick="setOnlyHitMode('${scope}',false)">${currentLang==='en'?'Show All':'OFF（显示全部）'}</button><button type="button" class="filter-opt active" id="${scope}OptFoldAll" onclick="collapseAllGroups('${scope}')">${currentLang==='en'?'Fold All':'折叠（全部折叠分组）'}</button></div></div></div></div><div class="score-strip"><div class="score-box"><div class="score-label">${currentLang==='en'?'Total Score':'综合打分'}</div><div class="score-val score-neu" id="${scope}ScoreTotal">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Positive':'吉格/流通加分'}</div><div class="score-val score-pos" id="${scope}ScorePos">+0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Penalty':'刑冲/凶格扣分'}</div><div class="score-val score-neg" id="${scope}ScoreNeg">0</div></div><div class="score-box"><div class="score-label">${currentLang==='en'?'Rating':'结构评级'}</div><div class="score-val score-neu" id="${scope}ScoreGrade">—</div></div></div><table class="data-table"><thead><tr><th style="width:165px;">${currentLang==='en'?'Item':'检测项'}</th><th style="width:72px;text-align:center;">${currentLang==='en'?'Hit':'结果'}</th><th style="width:82px;text-align:center;">${currentLang==='en'?'Pts':'得分'}</th><th style="width:230px;">${currentLang==='en'?'Matches':'命中详情'}</th><th style="width:240px;">${currentLang==='en'?'Rule':'命中条件'}</th><th>${currentLang==='en'?'Note':'白话解释'}</th></tr></thead><tbody id="${scope}CheckTableBody"></tbody></table><div class="summary-note" id="${scope}RelNote"></div><div class="lucky-wrap" id="${scope}LuckyWrap"><div class="lucky-head"><div><span class="lucky-title">${currentLang==='en'?'Lucky & Health Suggestion Cards':'开运与健康建议卡'}</span><span class="lucky-sub" id="${scope}LuckySub" style="margin-left:8px;"></span></div><button type="button" class="mini-btn" id="${scope}LuckyBtn" onclick="toggleLuckyCards('${scope}')">${currentLang==='en'?'Open Lucky Cards':'打开开运建议卡'}</button></div><div class="lucky-grid" id="${scope}LuckyGrid" style="display:none;"></div></div></div>`;});}
     function getShiShen(dg,og){const dW=GAN_WX[dg],oW=GAN_WX[og];if(!dW||!oW)return'';const s=GAN_YY[dg]===GAN_YY[og];if(oW===dW)return s?'比肩':'劫财';if(WX_GEN[dW]===oW)return s?'食神':'伤官';if(WX_KE[dW]===oW)return s?'偏财':'正财';if(WX_KE[oW]===dW)return s?'七杀':'正官';if(WX_SHENG[dW]===oW)return s?'偏印':'正印';return'';}
     function colorGz(gz){const safe=(gz&&gz.length>=2)?gz:'甲子',g=safe[0],z=safe[1];return `<span class="el-${GAN_WX[g]||''}">${fmtGan(g)}</span><span class="el-${ZHI_WX[z]||''}">${fmtZhi(z)}</span>`;}
     function fmtYmd(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;}
@@ -1575,7 +1762,7 @@
       ];
       return{groups,ganRel,selfStrong,biJie,yin};
     }
-    function renderCheckTable(scope){const L=t(),st=tableState[scope],weight=MODE_WEIGHT[st.mode]||MODE_WEIGHT.only,{pillars,modeLabel}=buildScopedPillars(scope),{groups,ganRel,selfStrong,biJie,yin}=evaluateChecksForPillars(pillars);document.getElementById(`${scope}CheckTitle`).textContent=`${L.scopeTitles[scope]}（${modeLabel}）`;let totalItems=0,hitCount=0,posScore=0,negScore=0,html='';groups.forEach(g=>{let gHits=0,gPts=0;const enriched=g.items.map(r=>{const meta=ITEM_META[r.name]||{pts:0,cond:'—',plain:''};let pts=0;if(r.ok){gHits++;let raw=meta.pts;if(r.name==='天干四冲'&&ganRel.adjBonus<0)raw+=ganRel.adjBonus;pts=Math.round(raw*weight.mult);if(pts>=0)posScore+=pts;else negScore+=pts;gPts+=pts;}return{...r,pts,cond:fmtCheckCond(r.name,meta.cond),plain:fmtCheckPlain(r.name,meta.plain),dispName:fmtCheckName(r.name),dispDetail:fmtCheckDetail(r.detail)};});totalItems+=g.items.length;hitCount+=gHits;const isC=!!st.collapsed[g.gid];html+=`<tr class="cat-row" onclick="toggleGroup('${scope}','${g.gid}')"><td colspan="6"><span class="cat-arrow">${isC?'▸':'▾'}</span>${g.title} · ${gHits}/${g.items.length} · ${gPts>0?'+'+gPts:gPts}</td></tr>`;if(!isC){const fl=st.onlyHit?enriched.filter(x=>x.ok):enriched;if(!fl.length)html+=`<tr><td colspan="6" style="color:#7f8c8d;text-align:center;">—</td></tr>`;else fl.forEach(r=>{const pc=r.pts>0?'pts-pos':(r.pts<0?'pts-neg':'pts-zero');html+=`<tr><td><strong>${r.dispName}</strong></td><td style="text-align:center;"><span class="${r.ok?'badge-yes':'badge-no'}">${r.ok?(currentLang==='en'?'Yes':'有'):(currentLang==='en'?'No':'没有')}</span></td><td style="text-align:center;" class="${pc}">${r.ok?(r.pts>0?'+'+r.pts:r.pts):'0'}</td><td>${r.dispDetail}</td><td class="cond-text">${r.cond}</td><td class="plain-text">${r.plain}</td></tr>`;});}});const ts=posScore+negScore;document.getElementById(`${scope}ScoreTotal`).textContent=ts>0?`+${ts}`:`${ts}`;document.getElementById(`${scope}ScorePos`).textContent=`+${posScore}`;document.getElementById(`${scope}ScoreNeg`).textContent=`${negScore}`;document.getElementById(`${scope}ScoreGrade`).textContent=scoreGradeFromTotal(ts);document.getElementById(`${scope}CheckTableBody`).innerHTML=html;syncTableControlsUI(scope);document.getElementById(`${scope}RelCount`).textContent=`${hitCount}/${totalItems}`;const wLabel=currentLang==='en'?weight.enLabel:weight.label;document.getElementById(`${scope}RelNote`).textContent=`${modeLabel} (${wLabel}) · ${selfStrong?(currentLang==='en'?'Strong':'偏旺'):(currentLang==='en'?'Weak':'偏弱')} (${(biJie+yin).toFixed(1)})`;}
+    function renderCheckTable(scope){const L=t(),st=tableState[scope],weight=MODE_WEIGHT[st.mode]||MODE_WEIGHT.only,{pillars,modeLabel}=buildScopedPillars(scope),{groups,ganRel,selfStrong,biJie,yin}=evaluateChecksForPillars(pillars);document.getElementById(`${scope}CheckTitle`).textContent=`${L.scopeTitles[scope]}（${modeLabel}）`;let totalItems=0,hitCount=0,posScore=0,negScore=0,html='';groups.forEach(g=>{let gHits=0,gPts=0;const enriched=g.items.map(r=>{const meta=ITEM_META[r.name]||{pts:0,cond:'—',plain:''};let pts=0;if(r.ok){gHits++;let raw=meta.pts;if(r.name==='天干四冲'&&ganRel.adjBonus<0)raw+=ganRel.adjBonus;pts=Math.round(raw*weight.mult);if(pts>=0)posScore+=pts;else negScore+=pts;gPts+=pts;}return{...r,pts,cond:fmtCheckCond(r.name,meta.cond),plain:fmtCheckPlain(r.name,meta.plain),dispName:fmtCheckName(r.name),dispDetail:fmtCheckDetail(r.detail)};});totalItems+=g.items.length;hitCount+=gHits;const isC=!!st.collapsed[g.gid];html+=`<tr class="cat-row" onclick="toggleGroup('${scope}','${g.gid}')"><td colspan="6"><span class="cat-arrow">${isC?'▸':'▾'}</span>${g.title} · ${gHits}/${g.items.length} · ${gPts>0?'+'+gPts:gPts}</td></tr>`;if(!isC){const fl=st.onlyHit?enriched.filter(x=>x.ok):enriched;if(!fl.length)html+=`<tr><td colspan="6" style="color:#7f8c8d;text-align:center;">—</td></tr>`;else fl.forEach(r=>{const pc=r.pts>0?'pts-pos':(r.pts<0?'pts-neg':'pts-zero');html+=`<tr><td><strong>${r.dispName}</strong></td><td style="text-align:center;"><span class="${r.ok?'badge-yes':'badge-no'}">${r.ok?(currentLang==='en'?'Yes':'有'):(currentLang==='en'?'No':'没有')}</span></td><td style="text-align:center;" class="${pc}">${r.ok?(r.pts>0?'+'+r.pts:r.pts):'0'}</td><td>${r.dispDetail}</td><td class="cond-text">${r.cond}</td><td class="plain-text">${r.plain}</td></tr>`;});}});const ts=posScore+negScore;document.getElementById(`${scope}ScoreTotal`).textContent=ts>0?`+${ts}`:`${ts}`;document.getElementById(`${scope}ScorePos`).textContent=`+${posScore}`;document.getElementById(`${scope}ScoreNeg`).textContent=`${negScore}`;document.getElementById(`${scope}ScoreGrade`).textContent=scoreGradeFromTotal(ts);document.getElementById(`${scope}CheckTableBody`).innerHTML=html;syncTableControlsUI(scope);document.getElementById(`${scope}RelCount`).textContent=`${hitCount}/${totalItems}`;const wLabel=currentLang==='en'?weight.enLabel:weight.label;document.getElementById(`${scope}RelNote`).textContent=`${modeLabel} (${wLabel}) · ${selfStrong?(currentLang==='en'?'Strong':'偏旺'):(currentLang==='en'?'Weak':'偏弱')} (${(biJie+yin).toFixed(1)})`;renderLuckyCards(scope);}
     function renderAllCheckTables(){['yj','dy','ln','lm','lr','ls'].forEach(renderCheckTable);}
     function renderYuanju(lunar){const L=t();document.getElementById('basicInfo').innerHTML=`<strong>${L.lunarLbl}:</strong> ${lunar?lunar.toString():'—'} | <strong>${L.dayMasterLbl}:</strong> <span class="el-${GAN_WX[dayGan]}">${fmtGan(dayGan)} (${fmtWx(GAN_WX[dayGan])})</span> | <strong>${L.genderLbl}:</strong> ${Number(currentGender)===1?L.maleShort:L.femaleShort}`;document.getElementById('baziGrid').innerHTML=currentPillars.map(p=>`<div class="pillar"><div class="pillar-title">${L.pillarTitles[p.title]||p.title}</div><div class="shishen-main">${fmtSs(p.ss)}</div><div class="gan el-${GAN_WX[p.gan]}">${fmtGan(p.gan)}</div><div class="zhi el-${ZHI_WX[p.zhi]}">${fmtZhi(p.zhi)}</div><div class="meta-row">${p.naYin||''}</div></div>`).join('');renderWxSection('yj');renderSsSection('yj');renderCheckTable('yj');}
 
