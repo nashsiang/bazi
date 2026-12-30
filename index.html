@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg: #f4f6f9; --card-bg: #ffffff; --text: #2c3e50; --muted: #7f8c8d; --border: #e9ecef;
-      --wood: #27ae60; --fire: #e74c3c; --earth: #d4a017; --metal: #b7950b; --water: #2980b9;
+      --wood: #27ae60; --fire: #e74c3c; --earth: #d4a017; --metal: #7b8a97; --water: #2980b9;
       --ss: #8e44ad;
     }
     * { box-sizing: border-box; }
@@ -134,14 +134,25 @@
     .wx-adv-item.active { border-color: #2c3e50; background: #f2f7fc; color: #1e293b; font-weight: 600; }
 
     .ss-cards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
-    .ss-card { border: 1px solid var(--border); border-top: 4px solid var(--ss); border-radius: 10px; padding: 12px; background: #fcfcfd; display: flex; flex-direction: column; gap: 7px; }
-    .ss-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .ss-card-name { font-size: 15px; font-weight: 800; color: #6c3483; }
-    .ss-role-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #f5eef8; color: #7d3c98; }
+    .ss-card { border: 1px solid var(--border); border-top: 4px solid var(--ss); border-radius: 10px; padding: 12px; background: #fcfcfd; display: flex; flex-direction: column; gap: 8px; }
+    .ss-card.wx-木 { border-top-color: var(--wood); } .ss-card.wx-火 { border-top-color: var(--fire); } .ss-card.wx-土 { border-top-color: var(--earth); } .ss-card.wx-金 { border-top-color: var(--metal); } .ss-card.wx-水 { border-top-color: var(--water); }
+    .ss-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ss-card-name { font-size: 15px; font-weight: 800; color: #2c3e50; }
+    .ss-card-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .ss-wx-pill { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; color: #fff; }
     .ss-src-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; background: #eef2f7; color: #475569; vertical-align: middle; }
     .ss-meta-kv { display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 12px; color: #334155; background: #f8fafc; padding: 8px; border-radius: 8px; }
     .ss-meta-kv span { color: var(--muted); }
+    .ss-status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 11px; }
+    .ss-status-chip { padding: 1px 6px; border-radius: 4px; font-weight: 700; border: 1px solid #e2e8f0; background: #f8fafc; color: #94a3b8; }
+    .ss-status-chip.active-strong { background: #fdecea; color: #c0392b; border-color: #f5b7b1; }
+    .ss-status-chip.active-weak { background: #eaf2f8; color: #2980b9; border-color: #aed6f1; }
+    .ss-status-chip.active-balanced { background: #e8f8f5; color: #117864; border-color: #a3e4d7; }
+    .ss-status-chip.active-xi { background: #e8f8f5; color: #0e6251; border-color: #16a085; }
+    .ss-status-chip.active-ji { background: #fdedec; color: #78281f; border-color: #e74c3c; }
+    .ss-status-chip.active-xian { background: #ebedef; color: #2c3e50; border-color: #95a5a6; }
     .ss-tip { font-size: 11.5px; color: #475569; line-height: 1.45; background: #fff; border: 1px solid #eef2f6; border-radius: 7px; padding: 6px 8px; }
+    .ss-role-tip { font-size: 11.5px; line-height: 1.45; padding: 6px 8px; border-radius: 7px; border: 1px solid #eef2f6; background: #f8fafc; color: #334155; }
 
     @media (max-width: 1240px) { .wx-info-grid, .ss-cards-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 1024px) { .wx-charts-grid { grid-template-columns: 1fr; } }
@@ -1316,10 +1327,58 @@
       renderBarRows(`${scope}SsChart2`,chart2,Math.max(...SS_ORDER.map(s=>chart2[s]),1),SS_ORDER,true);
       renderBarRows(`${scope}SsChart3`,chart3,Math.max(...SS_ORDER.map(s=>chart3[s]),1),SS_ORDER,true);
       const avg=rows.reduce((a,r)=>a+r.total,0)/Math.max(rows.length,1),isEn=currentLang==='en';
+      const wxResForRoles=computeWxBreakdown(pillars),wxRoles=computeWxRoles(dayGan,wxResForRoles.rows);
+      const dmWx=GAN_WX[dayGan]||'木';
+      const ssToWx={
+        '比肩':dmWx,'劫财':dmWx,
+        '食神':WX_GEN[dmWx],'伤官':WX_GEN[dmWx],
+        '偏财':WX_KE[dmWx],'正财':WX_KE[dmWx],
+        '七杀':WX_ORDER.find(w=>WX_KE[w]===dmWx)||'金','正官':WX_ORDER.find(w=>WX_KE[w]===dmWx)||'金',
+        '偏印':WX_SHENG[dmWx],'正印':WX_SHENG[dmWx]
+      };
+      const roleTipMap={
+        xi:{zh:'喜用提示：当前为喜用十神，宜顺势借力与放大优势。',en:'Status: Favorable — lean into this energy.'},
+        fu:{zh:'喜用提示：当前为辅神，可作为喜用之助，稳健推进。',en:'Status: Supportive — reinforces favorable flow.'},
+        ji:{zh:'喜用提示：当前为忌神，宜克制与设防，避免过度消耗。',en:'Status: Unfavorable — moderate & set guardrails.'},
+        xian:{zh:'喜用提示：当前为闲神，影响力相对中性，视组合而定。',en:'Status: Neutral — balanced, depends on context.'}
+      };
       document.getElementById(`${scope}SsInfoGrid`).innerHTML=rows.map(r=>{
         const p=SS_PROFILE[r.ss],ep=p.en||p,d=fmtNum(r.total-(baseMap[r.ss]||0));
-        const lvlTxt=r.total>=avg*1.4?(isEn?'Strong':'偏旺'):(r.total<=0.3?(isEn?'Weak':'偏弱'):(isEn?'Mid':'适中'));
-        return `<div class="ss-card"><div class="ss-card-head"><div class="ss-card-name">${fmtSs(r.ss)}</div><span class="ss-role-tag">${lvlTxt}</span></div><div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${d>0?'+'+d:d}<span class="ss-src-tag">[${fmtSrcTag(r.srcTag)}]</span></div><div class="ss-meta-kv"><div><span>${isEn?'Kin':'六亲'}：</span>${isEn?ep.liuqin:p.liuqin}</div><div><span>${isEn?'Combo':'组合'}：</span>${isEn?ep.combo:p.combo}</div></div><div class="ss-tip">${isEn?ep.tip:p.tip}</div></div>`;
+        const wx=ssToWx[r.ss]||'木';
+        const lvl=getEnergyLevel(r.total,avg);
+        const role=wxRoles[wx]||{key:'xian',label:isEn?'Neutral':'闲神'};
+        const roleShort=role.key==='xi'?(isEn?'Fav':'喜'):role.key==='fu'?(isEn?'Sup':'辅'):role.key==='ji'?(isEn?'Unfav':'忌'):(isEn?'Neu':'闲');
+        const lvlShort=lvl.key==='strong'?(isEn?'Str':'强'):lvl.key==='weak'?(isEn?'Wk':'弱'):(isEn?'Bal':'平');
+        const chips=`
+          <span class="ss-status-chip ${lvl.key==='strong'?'active-strong':''}">${isEn?'Strong':'强'}</span>
+          <span class="ss-status-chip ${lvl.key==='weak'?'active-weak':''}">${isEn?'Weak':'弱'}</span>
+          <span class="ss-status-chip ${lvl.key==='balanced'?'active-balanced':''}">${isEn?'Bal':'平'}</span>
+          <span class="ss-status-chip ${(role.key==='xi'||role.key==='fu')?'active-xi':''}">${isEn?'Fav':'喜'}</span>
+          <span class="ss-status-chip ${role.key==='ji'?'active-ji':''}">${isEn?'Unfav':'忌'}</span>
+          <span class="ss-status-chip ${role.key==='xian'?'active-xian':''}">${isEn?'Neu':'闲'}</span>`;
+        const rt=roleTipMap[role.key]||roleTipMap.xian;
+        return `<div class="ss-card wx-${wx}">
+          <div class="ss-card-head">
+            <div>
+              <div class="ss-card-name el-${wx}">${fmtSs(r.ss)}</div>
+              <div class="ss-card-sub">${isEn?ep.group+' · '+ep.yinYang:p.group+' · '+p.yinYang}</div>
+            </div>
+            <div class="wx-badge-group">
+              <span class="ss-wx-pill bg-${wx}">${fmtWx(wx)}</span>
+              <span class="wx-role-badge role-${role.key}">${roleShort}</span>
+              <span class="wx-badge ${lvl.key}">${lvlShort}</span>
+            </div>
+          </div>
+          <div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${d>0?'+'+d:d}<span class="ss-src-tag">[${fmtSrcTag(r.srcTag)}]</span></div>
+          <div class="ss-status-strip">${chips}</div>
+          <div class="ss-meta-kv">
+            <div><span>${isEn?'Element':'所属五行'}：</span><strong class="el-${wx}">${fmtWx(wx)}</strong></div>
+            <div><span>${isEn?'Kin':'六亲'}：</span>${isEn?ep.liuqin:p.liuqin}</div>
+            <div><span>${isEn?'Combo':'组合'}：</span>${isEn?ep.combo:p.combo}</div>
+          </div>
+          <div class="ss-tip">${isEn?ep.tip:p.tip}</div>
+          <div class="ss-role-tip">${isEn?rt.en:rt.zh}</div>
+        </div>`;
       }).join('');
       document.getElementById(`${scope}SsTableBody`).innerHTML=rows.map(r=>{
         const p=SS_PROFILE[r.ss],ep=p.en||p,d=fmtNum(r.total-(baseMap[r.ss]||0));
