@@ -152,7 +152,13 @@
     .ss-status-chip.active-ji { background: #fdedec; color: #78281f; border-color: #e74c3c; }
     .ss-status-chip.active-xian { background: #ebedef; color: #2c3e50; border-color: #95a5a6; }
     .ss-tip { font-size: 11.5px; color: #475569; line-height: 1.45; background: #fff; border: 1px solid #eef2f6; border-radius: 7px; padding: 6px 8px; }
-    .ss-role-tip { font-size: 11.5px; line-height: 1.45; padding: 6px 8px; border-radius: 7px; border: 1px solid #eef2f6; background: #f8fafc; color: #334155; }
+    .ss-role-tip { font-size: 11.5px; line-height: 1.5; padding: 7px 10px; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; background: #f8fafc; color: #334155; font-weight: 600; margin-top: 2px; }
+    .ss-role-tip.role-xi { background: #ecfdf5; border-color: #a7f3d0; border-left-color: #059669; color: #065f46; }
+    .ss-role-tip.role-fu { background: #eff6ff; border-color: #bfdbfe; border-left-color: #2563eb; color: #1e40af; }
+    .ss-role-tip.role-ji { background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; color: #991b1b; }
+    .ss-role-tip.role-xian { background: #f8fafc; border-color: #cbd5e1; border-left-color: #64748b; color: #475569; }
+    .ss-detail-box { font-size: 11.5px; line-height: 1.5; padding: 7px 9px; border-radius: 8px; background: #f8fafc; border: 1px solid #eef2f6; color: #334155; display: flex; flex-direction: column; gap: 4px; }
+    .ss-detail-box strong { color: #1e293b; }
 
     .lucky-wrap { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 14px; }
     .lucky-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -712,16 +718,247 @@
     };
 
     const SS_PROFILE = {
-      '比肩': { group: '比劫', yinYang: '同性', liuqin: '同辈、兄弟姐妹、朋友同行', combo: '喜 比劫生食伤 · 忌 比劫夺财', tip: '宜合作分工，防合伙散财与固执。', en: { group: 'Peer', yinYang: 'Same Polarity', liuqin: 'Peers, siblings, allies', combo: 'Fav: Peer→Output · Avoid: Peer drains Wealth', tip: 'Collaborate with clear roles; guard against shared losses & rigidity.' } },
-      '劫财': { group: '比劫', yinYang: '异性', liuqin: '异性同辈、竞争对手、合伙人', combo: '喜 劫财护身 · 忌 劫财见财', tip: '宜借势破局，防冲动消费与人情透支。', en: { group: 'Peer', yinYang: 'Opposite Polarity', liuqin: 'Opposite-polarity peers, rivals, partners', combo: 'Fav: support for Day Master · Avoid: Rob Wealth draining Wealth', tip: 'Leverage momentum for breakthroughs; watch impulse spending.' } },
-      '食神': { group: '食伤', yinYang: '同性', liuqin: '女命女儿、晚辈下属、门生', combo: '喜 食神生财/制杀 · 忌 枭神夺食', tip: '宜稳步输出与专业积累，防拖延。', en: { group: 'Output', yinYang: 'Same Polarity', liuqin: 'Daughters (F), juniors, students', combo: 'Fav: Output→Wealth / Eating God controls Seven Seven Killings · Avoid: Indirect Resource suppresses Output', tip: 'Build steady craft & reputation; avoid procrastination.' } },
-      '伤官': { group: '食伤', yinYang: '异性', liuqin: '女命儿子、晚辈、叛逆下属', combo: '喜 伤官配印/生财 · 忌 伤官见官', tip: '宜走创新与独立路线，防顶撞规则。', en: { group: 'Output', yinYang: 'Opposite Polarity', liuqin: 'Sons (F), juniors, outspoken staff', combo: 'Fav: Resource support / Wealth generation · Avoid: conflict with Direct Officer', tip: 'Favor innovation & autonomy; temper friction with authority.' } },
-      '偏财': { group: '财星', yinYang: '同性', liuqin: '男命父亲、情人/浪漫桃花', combo: '喜 食伤生偏财 · 忌 群比争财', tip: '宜抓周期与资源整合，防投机过度。', en: { group: 'Wealth', yinYang: 'Same Polarity', liuqin: 'Father (M), romance/windfall ties', combo: 'Fav: Output→Wealth · Avoid: Peer rivalry', tip: 'Capture cycles & integrate resources; avoid over-speculation.' } },
-      '正财': { group: '财星', yinYang: '异性', liuqin: '男命正妻、女命理财与父亲', combo: '喜 财官相生 · 忌 劫财夺财/财坏印', tip: '宜长期经营与预算管理，防过度保守。', en: { group: 'Wealth', yinYang: 'Opposite Polarity', liuqin: 'Spouse (M), budgeting & father (F)', combo: 'Fav: Wealth→Officer · Avoid: Rob Wealth / Wealth undermining Resource', tip: 'Focus on steady operations & budgets; avoid over-hesitation.' } },
-      '七杀': { group: '官杀', yinYang: '同性', liuqin: '女命偏缘/强势伴侣、严苛上司', combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身', tip: '宜借印或食神转化压力，防过劳。', en: { group: 'Officer', yinYang: 'Same Polarity', liuqin: 'Assertive partner, strict superiors', combo: 'Fav: Eating God control / Resource support · Avoid: excessive pressure', tip: 'Channel pressure via craft or mentors; prevent burnout.' } },
-      '正官': { group: '官杀', yinYang: '异性', liuqin: '女命正夫、直属领导/官方', combo: '喜 官印相生 · 忌 伤官见官/官杀混杂', tip: '宜守规矩与走正道，防患得患失。', en: { group: 'Officer', yinYang: 'Opposite Polarity', liuqin: 'Husband (F), direct manager, institutions', combo: 'Fav: Direct Officer + Resource · Avoid: Hurting Officer conflict', tip: 'Follow governance & structured paths; avoid overthinking.' } },
-      '偏印': { group: '印星', yinYang: '同性', liuqin: '继母/偏门长辈、冷门导师', combo: '喜 杀印相生/财制枭 · 忌 枭神夺食', tip: '宜做研究与风控，防多疑与内耗。', en: { group: 'Resource', yinYang: 'Same Polarity', liuqin: 'Stepmother, niche mentors, specialists', combo: 'Fav: Seven Seven Killings supported by Resource / Wealth checks Indirect Resource · Avoid: Indirect Resource suppresses Eating God', tip: 'Suit research & risk control; guard against over-suspicion.' } },
-      '正印': { group: '印星', yinYang: '异性', liuqin: '母亲、贵人长辈、恩师', combo: '喜 官印相生/伤官配印 · 忌 贪财坏印', tip: '宜借平台与学习蓄力，防依赖过重。', en: { group: 'Resource', yinYang: 'Opposite Polarity', liuqin: 'Mother, benefactors, teachers', combo: 'Fav: Officer+Resource · Avoid: Wealth breaks', tip: 'Build on platforms & study; avoid over-dependency.' } }
+      '比肩': {
+        group: '比劫', yinYang: '同性',
+        core: '同气连枝·自我主见',
+        liuqin: '同辈、兄弟姐妹、朋友同行、同门',
+        career: '团队协作、带队统筹、平行竞争、合伙制项目',
+        wealth: '靠同辈/圈层联动进财，合伙分账需先定契约',
+        health: '偏肝胆与筋骨负荷，防过劳与固执憋气',
+        combo: '喜 比劫生食伤 · 忌 比劫夺财',
+        tip: '宜合作分工，防合伙散财与固执。',
+        trait: '自我意识强、重义气、讲原则，独立感高。',
+        careerOld: '适合带队、合伙制或独立操盘，忌单打独斗不听劝。',
+        rel: '同辈缘佳但易争面子，边界清晰更长久。',
+        en: {
+          group: 'Peer', yinYang: 'Same Polarity',
+          core: 'Shared Qi · Self-Direction',
+          liuqin: 'Peers, siblings, allies, fellow disciples',
+          career: 'Teamwork, leading cohorts, parallel rivalry, partnerships',
+          wealth: 'Gains via peer/network synergy; define contracts upfront',
+          health: 'Watch liver/gallbladder & tendon load; avoid overwork',
+          combo: 'Fav: Peer→Output · Avoid: Peer drains Wealth',
+          tip: 'Collaborate with clear roles; guard against shared losses & rigidity.',
+          trait: 'Strong self-drive, loyal, principled, independent.',
+          rel: 'Good peer rapport; clear boundaries prevent rivalry.'
+        }
+      },
+      '劫财': {
+        group: '比劫', yinYang: '异性',
+        core: '破局竞逐·豪爽机动',
+        liuqin: '异性同辈、竞争对手、合伙人、兄弟朋友',
+        career: '市场开拓、商务公关、短平快攻坚、资源撮合',
+        wealth: '动中求财与借势放大，严防冲动支出与人情耗财',
+        health: '偏筋骨拉伤、急躁上火与熬夜透支',
+        combo: '喜 劫财护身 · 忌 劫财见财',
+        tip: '宜借势破局，防冲动消费与人情透支。',
+        trait: '行动力快、敢赌敢拼、社交敏锐但情绪易冲动。',
+        rel: '聚散快，合作需白纸黑字与风控条款。',
+        en: {
+          group: 'Peer', yinYang: 'Opposite Polarity',
+          core: 'Breakthrough · Bold Agility',
+          liuqin: 'Opposite-polarity peers, rivals, partners',
+          career: 'Outreach, PR, rapid sprints, deal brokering',
+          wealth: 'Active gains via momentum; cap impulse & social spending',
+          health: 'Watch strains, irritability & late-night burnout',
+          combo: 'Fav: support for Day Master · Avoid: Rob Wealth draining Wealth',
+          tip: 'Leverage momentum for breakthroughs; watch impulse spending.',
+          trait: 'Fast-moving, bold, socially sharp, prone to impulses.',
+          rel: 'Dynamic ties; written terms protect trust.'
+        }
+      },
+      '食神': {
+        group: '食伤', yinYang: '同性',
+        core: '温润泄秀·沉淀享受',
+        liuqin: '女命女儿、晚辈下属、门生、创意伙伴',
+        career: '内容创作、技术研发、教育培训、餐饮审美与服务',
+        wealth: '靠手艺、口碑与复利持续变现，细水长流',
+        health: '偏脾胃消化与代谢负担，防贪吃懒散与作息失衡',
+        combo: '喜 食神生财/制杀 · 忌 枭神夺食',
+        tip: '宜稳步输出与专业积累，防拖延。',
+        trait: '温和有品味、重体验、擅长持续沉淀与表达。',
+        rel: '包容度高，易吸引欣赏你才华的伙伴。',
+        en: {
+          group: 'Output', yinYang: 'Same Polarity',
+          core: 'Gentle Expression · Steady Craft',
+          liuqin: 'Daughters (F), juniors, students, creative peers',
+          career: 'Content, R&D, education, culinary, aesthetics & service',
+          wealth: 'Steady compounding gains via craft & reputation',
+          health: 'Watch digestion & metabolism; avoid indulgence & inertia',
+          combo: 'Fav: Output→Wealth / controls Seven Killings · Avoid: Indirect Resource suppresses Output',
+          tip: 'Build steady craft & reputation; avoid procrastination.',
+          trait: 'Warm, tasteful, expressive, steady builder.',
+          rel: 'Generous tone attracts appreciative allies.'
+        }
+      },
+      '伤官': {
+        group: '食伤', yinYang: '异性',
+        core: '锋芒破格·灵动创新',
+        liuqin: '女命儿子、晚辈、叛逆下属、才艺同好',
+        career: '产品创新、自媒体、咨询策划、高溢价专业技术',
+        wealth: '凭稀缺创意与突破口获利，防情绪化决策与违约口舌',
+        health: '偏神经紧张、咽喉耗损与情绪波动内耗',
+        combo: '喜 伤官配印/生财 · 忌 伤官见官',
+        tip: '宜走创新与独立路线，防顶撞规则。',
+        trait: '敏锐反叛、脑洞大、追求突破与话语权。',
+        rel: '锋芒较露，沟通时先给结论再谈细节。',
+        en: {
+          group: 'Output', yinYang: 'Opposite Polarity',
+          core: 'Sharp Originality · Disruption',
+          liuqin: 'Sons (F), juniors, outspoken staff',
+          career: 'Product innovation, media, consulting, high-margin craft',
+          wealth: 'High-upside gains via uniqueness; avoid rash disputes',
+          health: 'Watch nervous tension, throat strain & mood swings',
+          combo: 'Fav: Resource support / Wealth generation · Avoid: conflict with Direct Officer',
+          tip: 'Favor innovation & autonomy; temper friction with authority.',
+          trait: 'Sharp, unconventional, originality-driven.',
+          rel: 'Direct edge; lead with outcomes in discussions.'
+        }
+      },
+      '偏财': {
+        group: '财星', yinYang: '同性',
+        core: '广角整合·灵活流通',
+        liuqin: '男命父亲、情人/浪漫桃花、商机伙伴',
+        career: '商务拓展、渠道整合、投资贸易、跨界项目与副业',
+        wealth: '善抓周期与波动红利，防过度投机与现金流分散',
+        health: '偏精力透支、饮食不节与肝肾负荷',
+        combo: '喜 食伤生偏财 · 忌 群比争财',
+        tip: '宜抓周期与资源整合，防投机过度。',
+        trait: '眼光开阔、善于撮合、对机会与现金流敏感。',
+        rel: '人脉广但感情易分散，需重视承诺。',
+        en: {
+          group: 'Wealth', yinYang: 'Same Polarity',
+          core: 'Broad Integration · Fluid Flow',
+          liuqin: 'Father (M), romance/windfall ties, deal partners',
+          career: 'BD, channels, trade, cross-sector deals, side ventures',
+          wealth: 'Captures cycles & windfalls; avoid over-leverage',
+          health: 'Watch fatigue, irregular diet & liver/kidney load',
+          combo: 'Fav: Output→Wealth · Avoid: Peer rivalry',
+          tip: 'Capture cycles & integrate resources; avoid over-speculation.',
+          trait: 'Broad-minded, deal-oriented, cash-flow aware.',
+          rel: 'Wide network; consistency anchors relationships.'
+        }
+      },
+      '正财': {
+        group: '财星', yinYang: '异性',
+        core: '务实积淀·守正经营',
+        liuqin: '男命正妻、女命理财与父亲、稳定搭档',
+        career: '财务运营、实业管理、长期项目、固定薪资与资产配置',
+        wealth: '重预算、攒本金与稳健复利，忌盲目加杠杆',
+        health: '偏久坐劳累、脾胃调养与筋骨僵硬',
+        combo: '喜 财官相生 · 忌 劫财夺财/财坏印',
+        tip: '宜长期经营与预算管理，防过度保守。',
+        trait: '务实克制、重信用、擅长账目与长期积累。',
+        rel: '重视家庭责任与长期安全感。',
+        en: {
+          group: 'Wealth', yinYang: 'Opposite Polarity',
+          core: 'Pragmatic Building · Stewardship',
+          liuqin: 'Spouse (M), budgeting & father (F)',
+          career: 'Finance, ops, steady management, core salary & assets',
+          wealth: 'Disciplined budgets & compounding; avoid heavy leverage',
+          health: 'Watch sedentary stiffness & spleen/stomach care',
+          combo: 'Fav: Wealth→Officer · Avoid: Rob Wealth / Wealth undermines Resource',
+          tip: 'Focus on steady operations & budgets; avoid over-hesitation.',
+          trait: 'Pragmatic, reliable, strong at budgets & retention.',
+          rel: 'Values responsibility and long-term security.'
+        }
+      },
+      '七杀': {
+        group: '官杀', yinYang: '同性',
+        core: '刚决承压·雷厉破局',
+        liuqin: '女命偏缘/强势伴侣、严苛上司、外部劲敌',
+        career: '风控安全、危机处理、高强度攻坚、创业与带兵管理',
+        wealth: '险中求成、凭执行力拿高回报，须配风控与退路',
+        health: '偏高压心脑负担、失眠焦虑与外伤/手术风险',
+        combo: '喜 食神制杀/杀印相生 · 忌 七杀攻身',
+        tip: '宜借印或食神转化压力，防过劳。',
+        trait: '果决刚烈、危机感强、自带压迫感与破局力。',
+        rel: '张力大，需以规则与信任缓冲摩擦。',
+        en: {
+          group: 'Officer', yinYang: 'Same Polarity',
+          core: 'Decisive Pressure · Breakthrough',
+          liuqin: 'Assertive partner, strict superiors, rivals',
+          career: 'Risk control, turnaround ops, high-stakes leads, ventures',
+          wealth: 'High-reward execution; pair with risk limits & exits',
+          health: 'Watch high stress, insomnia & injury/surgery alert',
+          combo: 'Fav: Eating God control / Resource support · Avoid: excessive pressure',
+          tip: 'Channel pressure via craft or mentors; prevent burnout.',
+          trait: 'Decisive, crisis-ready, high-impact.',
+          rel: 'High tension; rules and trust keep ties healthy.'
+        }
+      },
+      '正官': {
+        group: '官杀', yinYang: '异性',
+        core: '自律守序·名望立身',
+        liuqin: '女命正夫、直属领导/官方、规章背书',
+        career: '公职体制、合规审计、品牌管理、标准制定与中高层岗',
+        wealth: '靠职级信用、平台资源与稳健合约进财',
+        health: '偏精神绷紧、肩颈疲劳与睡眠浅',
+        combo: '喜 官印相生 · 忌 伤官见官/官杀混杂',
+        tip: '宜守规矩与走正道，防患得患失。',
+        trait: '自律守序、重名声、具备体制化与治理意识。',
+        rel: '重礼仪与责任，忌过度压抑真实诉求。',
+        en: {
+          group: 'Officer', yinYang: 'Opposite Polarity',
+          core: 'Order & Discipline · Standing',
+          liuqin: 'Husband (F), direct manager, institutions',
+          career: 'Public sector, compliance, enterprise leads, governance',
+          wealth: 'Gains via rank, platform trust & steady contracts',
+          health: 'Watch mental tension, neck/shoulder strain & light sleep',
+          combo: 'Fav: Direct Officer + Resource · Avoid: Hurting Officer conflict',
+          tip: 'Follow governance & structured paths; avoid overthinking.',
+          trait: 'Disciplined, reputation-conscious, governance-minded.',
+          rel: 'Respectful and dutiful; keep space for honest needs.'
+        }
+      },
+      '偏印': {
+        group: '印星', yinYang: '同性',
+        core: '幽微洞察·冷门深耕',
+        liuqin: '继母/偏门长辈、冷门导师、幕后智囊',
+        career: '数据算法、安全情报、心理/命理研究、审计与独立研发',
+        wealth: '凭冷门壁垒与专业方案变现，忌想多做少空耗',
+        health: '偏多思内耗、肠胃寒弱与作息颠倒',
+        combo: '喜 杀印相生/财制枭 · 忌 枭神夺食',
+        tip: '宜做研究与风控，防多疑与内耗。',
+        trait: '直觉敏锐、偏冷门、善于拆解底层逻辑与风险。',
+        rel: '慢热且防备心强，主动表达能减少误解。',
+        en: {
+          group: 'Resource', yinYang: 'Same Polarity',
+          core: 'Deep Insight · Niche Mastery',
+          liuqin: 'Stepmother, niche mentors, backstage advisors',
+          career: 'Algorithms, security, research, audit, psychology',
+          wealth: 'Monetizes niche expertise; avoid overthinking without action',
+          health: 'Watch rumination, cold digestion & irregular sleep',
+          combo: 'Fav: Seven Killings + Resource / Wealth checks Indirect Resource · Avoid: suppresses Eating God',
+          tip: 'Suit research & risk control; guard against over-suspicion.',
+          trait: 'Intuitive, analytical, drawn to niche mechanics.',
+          rel: 'Guarded at first; clear check-ins reduce friction.'
+        }
+      },
+      '正印': {
+        group: '印星', yinYang: '异性',
+        core: '厚德承载·贵人庇护',
+        liuqin: '母亲、贵人长辈、恩师、平台靠山',
+        career: '教育教学、智库顾问、文化出版、平台型与支持型岗位',
+        wealth: '靠资质背书、品牌信誉与长期积累稳步得财',
+        health: '偏水湿代谢、精力懒散与缺乏运动',
+        combo: '喜 官印相生/伤官配印 · 忌 贪财坏印',
+        tip: '宜借平台与学习蓄力，防依赖过重。',
+        trait: '温和厚道、重传承、擅长整合知识与口碑。',
+        rel: '易得长辈与贵人照拂，注意避免拖延落地。',
+        en: {
+          group: 'Resource', yinYang: 'Opposite Polarity',
+          core: 'Steady Backing · Patronage',
+          liuqin: 'Mother, benefactors, teachers, institutions',
+          career: 'Academia, advisory, culture, platform support roles',
+          wealth: 'Gains via credentials, goodwill & steady trust',
+          health: 'Watch dampness/metabolism, sluggishness & low activity',
+          combo: 'Fav: Officer+Resource · Avoid: Wealth breaks Resource',
+          tip: 'Build on platforms & study; avoid over-dependency.',
+          trait: 'Supportive, studious, reputation-focused.',
+          rel: 'Strong mentor backing; pair reflection with action.'
+        }
+      }
     };
 
     const WX_PROFILE = {
@@ -1728,7 +1965,7 @@
               ? `${fmtWx(shengWo)}→${fmtWx(r.wx)}→${fmtWx(woSheng)} ｜ ${fmtWx(keWo)}⊣${fmtWx(r.wx)}⊣${fmtWx(woKe)}`
               : `${shengWo}生${r.wx} · ${r.wx}生${woSheng} ｜ ${keWo}克${r.wx} · ${r.wx}克${woKe}`}</div>
           </div>
-          <div class="ss-role-tip">${isEn?rt.en:rt.zh}</div>
+          <div class="ss-role-tip role-${role.key}">${isEn?rt.en:rt.zh}</div>
           <div class="wx-adv-list">
             <div class="wx-adv-item ${lvl.key==='strong'?'active':''}">${isEn?ep.strong:p.strong}</div>
             <div class="wx-adv-item ${lvl.key==='balanced'?'active':''}">${isEn?ep.balanced:p.balanced}</div>
@@ -1814,10 +2051,17 @@
           <div class="wx-info-score">${isEn?'Sum':'总合'} <strong>${fmtNum(r.total)}</strong> · Δ ${d>0?'+'+d:d}<span class="ss-src-tag" title="${r.srcTag==='透+藏'?(isEn?'Stem + Hidden (rooted, strongest)':'天干透出且地支有藏干（通根，力量最稳）'):(r.srcTag==='透干'?(isEn?'Heavenly Stem only (outward, visible)':'仅见于天干（外显、公开，无根偏浮）'):(r.srcTag==='暗藏'?(isEn?'Hidden stem only (internal, latent)':'仅藏于地支藏干（内在、隐蔽，权重0.5）'):''))}" style="cursor:help;">[${fmtSrcTag(r.srcTag)}]</span></div>
           <div class="ss-status-strip">${chips}</div>
           <div class="ss-meta-kv">
+            <div><span>${isEn?'Core':'核心'}：</span><strong>${isEn?ep.core:p.core}</strong></div>
             <div><span>${isEn?'Element':'所属五行'}：</span><strong class="el-${wx}">${fmtWx(wx)}</strong></div>
             <div><span>${isEn?'Kin':'六亲'}：</span>${isEn?ep.liuqin:p.liuqin}</div>
+            <div><span>${isEn?'Career':'事业'}：</span>${isEn?ep.career:p.career}</div>
+            <div><span>${isEn?'Wealth':'财运'}：</span>${isEn?ep.wealth:p.wealth}</div>
+            <div><span>${isEn?'Health':'健康'}：</span>${isEn?ep.health:p.health}</div>
             <div><span>${isEn?'Combo':'组合'}：</span>${isEn?ep.combo:p.combo}</div>
-          </div>
+			<div><span>${isEn?'Trait':'性格特质'}：</span>${isEn?ep.trait:p.trait}</div>
+			<div><span>${isEn?'Relations':'人际互动'}：<span>${isEn?ep.rel:p.rel}</div>
+		  </div>
+          <div class="ss-role-tip role-${role.key}">${isEn?rt.en:rt.zh}</div>
           <div class="wx-adv-list">
             <div class="wx-adv-item ${lvl.key==='strong'?'active':''}">${isEn?(SS_ADVICE[r.ss]?.en?.strong||''):(SS_ADVICE[r.ss]?.strong||'')}</div>
             <div class="wx-adv-item ${lvl.key==='balanced'?'active':''}">${isEn?(SS_ADVICE[r.ss]?.en?.balanced||''):(SS_ADVICE[r.ss]?.balanced||'')}</div>
